@@ -1,6 +1,6 @@
 # batch_pending — Cologne correction queue
 
-_Created: 12-07-2026 · Last updated: 10-10-2026_
+_Created: 12-07-2026 · Last updated: 01-12-2026_
 
 Staging area for validated csl-orig corrections awaiting the next monthly
 `/cologne-batch-pr`. Drained into `batch_YYYYMMDD/` when shipped. Empty = queue clear.
@@ -22,14 +22,17 @@ Full recipe: [docs/BATCH_PENDING_DURABILITY.md](https://github.com/sanskrit-lexi
 
 ## Current queue (dict codes with change files)
 
-**Two repo_housekeeping items queued 04-09-2026** —
+**One repo_housekeeping item remains queued (04-09-2026)** —
 [`repo_housekeeping/etymology_stats_redteam_rows34/`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/repo_housekeeping/etymology_stats_redteam_rows34/readme.txt)
 (patch for csl-orig `v02/etymology_stats/` — PAPER_DRAFT set-equality column + strict
 redefinition, rows R3–R4 of review sheet `h3537-delta-redteam_26-08-26`, prepared by
 Uprava H4073 / OxAlpha; base `30b2ae7`; re-verify against the delivery base at drain
-time) and
-[`repo_housekeeping/csl-pyutil_decided_at/`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/repo_housekeeping/csl-pyutil_decided_at/readme.txt)
-(patch adding a `decided_at` vote timestamp to csl-pyutil's downloaded `decisions.json`).
+time). Two earlier `repo_housekeeping` items are **completed and archived** (verified
+01-12-2026): `csl-pyutil_decided_at` landed in
+[csl-pyutil PR #58](https://github.com/sanskrit-lexicon/csl-pyutil/pull/58), and all
+22/22 changelog-casing normalization PRs in
+[`repo_housekeeping/readme.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/repo_housekeeping/readme.txt)
+are merged.
 One dictionary change file is queued:
 [`dictionaries/pw/change_pw_h3152_link_splitting.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/pw/change_pw_h3152_link_splitting.txt)
 (pw link-splitting, 141 lines / +181 `<ls>` addresses, clean pass 19-08-2026 —
