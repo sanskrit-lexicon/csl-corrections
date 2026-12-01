@@ -12,12 +12,6 @@ type_labels = {
 sev_labels = {'minor','medium','hard'}
 
 # Actual milestone numbers from API
-ms_title_to_num = {
-    'Dictionary to Book': 1,
-    'Digitization Quality': 2,
-    'Structured Data': 3,
-    'Major Enhancements': 4,
-}
 type_to_ms = {
     'link-target': 1, 'link-splitting': 1,
     'text-correction': 2, 'encoding': 2, 'bug': 2, 'scan-quality': 2,

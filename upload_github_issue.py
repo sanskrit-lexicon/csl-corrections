@@ -72,7 +72,7 @@ def create_issue(entry):
     s = requests.Session()
     #s.auth = (username, password)
     s.auth = (username, token)
-    r = s.post('https://api.github.com/repos/sanskrit-lexicon/csl-orig/issues', json.dumps(entry))
+    r = s.post('https://api.github.com/repos/sanskrit-lexicon/csl-orig/issues', json.dumps(entry), timeout=30)
     #print('status code returns:',r.status_code)
     #if r.status_code == requests.codes.created:
     #    print(r.text)

@@ -13,14 +13,47 @@ import codecs
 import requests
 import json
 
-def read_pending_entries(tsvfile, lastcfrline):
-    lstfin = codecs.open(lastcfrline, 'r', 'utf-8')
+def _read_last_cfr_line(lastcfrline, tsvfile):
+    """Return the saved counter for tsvfile without clobbering other batch keys."""
+    if not os.path.exists(lastcfrline):
+        return 0
     lst = 0
-    for lin in lstfin:
-        print(lin)
-        if lin.startswith(tsvfile):
-            prt = lin.rstrip().split(':')
-            lst = int(prt[1])
+    with open(lastcfrline, 'r', encoding='utf-8') as lstfin:
+        for lin in lstfin:
+            print(lin)
+            stripped = lin.rstrip('\r\n')
+            if ':' in stripped:
+                key, count_str = stripped.rsplit(':', 1)
+                if key == tsvfile:
+                    lst = int(count_str)
+    return lst
+
+
+def _write_last_cfr_line(lastcfrline, tsvfile, next_count):
+    """Update or append tsvfile:next_count while preserving all other batch lines."""
+    entries = []
+    replaced = False
+    if os.path.exists(lastcfrline):
+        with open(lastcfrline, 'r', encoding='utf-8') as f:
+            for raw in f:
+                line = raw.rstrip('\r\n')
+                if not line:
+                    continue
+                key = line.rsplit(':', 1)[0] if ':' in line else line
+                if key == tsvfile:
+                    if not replaced:
+                        entries.append('%s:%d' % (tsvfile, next_count))
+                        replaced = True
+                else:
+                    entries.append(line)
+    if not replaced:
+        entries.append('%s:%d' % (tsvfile, next_count))
+    with open(lastcfrline, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(entries) + '\n')
+
+
+def read_pending_entries(tsvfile, lastcfrline):
+    lst = _read_last_cfr_line(lastcfrline, tsvfile)
     print('lst=',lst)
     counter = 0
     result = []
@@ -81,7 +114,7 @@ def create_issue(entry):
     s = requests.Session()
     #s.auth = (username, password)
     s.auth = (username, token)
-    r = s.post('https://api.github.com/repos/sanskrit-lexicon/csl-orig/issues', json.dumps(entry))
+    r = s.post('https://api.github.com/repos/sanskrit-lexicon/csl-orig/issues', json.dumps(entry), timeout=30)
     #print('status code returns:',r.status_code)
     #if r.status_code == requests.codes.created:
     #    print(r.text)
@@ -111,7 +144,7 @@ if __name__ == "__main__":
                 print('uploaded issue',entry['title'])
             except:
                 print('uploaded issue at line',counter+1)
-            codecs.open(lastcfrline, 'w', 'utf-8').write(tsvfile + ':' + str(counter+1))
+            _write_last_cfr_line(lastcfrline, tsvfile, counter+1)
         else:
             # some problem
             # usually this is a 403, as there is a limit to how many

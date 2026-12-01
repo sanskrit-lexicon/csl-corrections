@@ -93,12 +93,12 @@ class CFR(object):
    m = int(timeparts[4])
    s = int(timeparts[5])
    self.sorttime = "%4d%02d%02d-%02d%02d%02d-%06d" %(yyyy,mm,dd,h,m,s,n)
-  except:
+  except (ValueError, IndexError):
    if n != 1:
-    print("ERROR time='%s'" % self.time)
-    print(n,line.encode('utf-8'))
-    print(re.split(r'[/: ]',self.time))
-    exit()
+    print("ERROR time='%s'" % self.time, file=sys.stderr)
+    print(n,line.encode('utf-8'), file=sys.stderr)
+    print(re.split(r'[/: ]',self.time), file=sys.stderr)
+    sys.exit(1)
    else: # case n=1
     (mm,dd,yyyy,h,m,s) = (0,0,0,0,0,0)
     self.sorttime = "%4d%02d%02d-%02d%02d%02d-%06d" %(yyyy,mm,dd,h,m,s,n)
