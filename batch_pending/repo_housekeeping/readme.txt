@@ -2,9 +2,17 @@ repo_housekeeping queue — non-dictionary housekeeping for sanskrit-lexicon rep
 Filed per /cologne-correction-queue durability contract (H2086): validated, queued, pushed.
 Delivered at the monthly batch window alongside dictionary corrections.
 
-## Batch 2026-08-24 — changelog filename casing normalization
+## Completed / archived (verified 01-12-2026)
 
-> DELIVERED 25-08-2026: 22/22 rename PRs open (one branch `chore-changelog-casing` + one PR per repo); DCS verified no-op with written verdict on its row. Monthly-window merge set.
+- **csl-pyutil_decided_at (queued 04-09-2026):** LANDED 01-12-2026 via
+  https://github.com/sanskrit-lexicon/csl-pyutil/pull/58 (squashed on `main` at
+  `148c353`; `_add_decided_at` + `tests/test_decided_at.py` preserving `extras=False`
+  donor parity and `context` payloads). Queued directory removed from `batch_pending/`.
+
+## Batch 2026-08-24 — changelog filename casing normalization (ARCHIVED — 22/22 MERGED)
+
+> DELIVERED 25-08-2026 · ARCHIVED 01-12-2026: all 22/22 rename PRs below verified
+> MERGED (`OPEN: 0`, `CLOSED: 0`); DCS verified no-op (`leave-upstream-alone`).
 
 MG ruling 24-08-2026 («go» on ox-alpha close): normalize every lowercase
 `changelog.md` to `CHANGELOG.md` across gasyoun-owned repos was executed same-day
