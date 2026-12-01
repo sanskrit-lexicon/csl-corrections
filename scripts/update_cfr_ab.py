@@ -2,6 +2,23 @@ import os
 import sys
 from datetime import datetime
 
+def parse_cfr_timestamp(timestamp_str, *, date_only=False):
+    """Parse CFR timestamps supporting both zero-padded and single-digit M/D."""
+    ts = timestamp_str.strip()
+    if not ts:
+        return None
+    if not date_only:
+        try:
+            return datetime.strptime(ts, '%m/%d/%Y %H:%M:%S')
+        except ValueError:
+            pass
+    date_token = ts.split(None, 1)[0]
+    try:
+        return datetime.strptime(date_token, '%m/%d/%Y')
+    except ValueError:
+        return None
+
+
 def update_cfr_ab():
     cfr_ab_path = 'cfr_ab/cfr_ab.tsv'
     daily_dir = 'daily'
@@ -23,16 +40,8 @@ def update_cfr_ab():
                 if not line.strip():
                     continue
                 parts = line.split('\t')
-                timestamp_str = parts[0].strip()
-                try:
-                    # Timestamp format: MM/DD/YYYY HH:MM:SS
-                    # We only care about the date part for comparison
-                    dt = datetime.strptime(timestamp_str[:10], '%m/%d/%Y')
-                    if dt < start_dt:
-                        output_lines.append(line)
-                except (ValueError, IndexError):
-                    # If it doesn't match the timestamp format, it's either an older entry with different format
-                    # or some other data we want to preserve.
+                dt = parse_cfr_timestamp(parts[0], date_only=True)
+                if dt is None or dt < start_dt:
                     output_lines.append(line)
     else:
         # If the file doesn't exist, we start with a header
@@ -90,18 +99,8 @@ def update_cfr_ab():
         parts = line.split('\t')
         if not parts:
             return datetime.min
-        timestamp_str = parts[0].strip()
-        try:
-            # Full format: MM/DD/YYYY HH:MM:SS
-            return datetime.strptime(timestamp_str, '%m/%d/%Y %H:%M:%S')
-        except ValueError:
-            try:
-                # Just date: MM/DD/YYYY
-                return datetime.strptime(timestamp_str[:10], '%m/%d/%Y')
-            except ValueError:
-                # If everything fails, put it at the very beginning (after header)
-                # but before valid dates.
-                return datetime.min
+        dt = parse_cfr_timestamp(parts[0])
+        return dt if dt is not None else datetime.min
 
     # Preserve header, sort the rest
     header = deduped_lines[0]

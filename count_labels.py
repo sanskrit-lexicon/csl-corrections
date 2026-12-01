@@ -15,6 +15,11 @@ def fetch_issues_with_label(label, state='all'):
              '-f', 'per_page=100', '-f', f'page={page}',
              '--jq', '[.[] | {number:.number, state:.state}]'],
             capture_output=True, encoding='utf-8')
+        if r.returncode != 0:
+            print(f'API error ({label}, page {page}): {r.stderr.strip()[:200]}', file=sys.stderr)
+            sys.exit(1)
+        if not r.stdout.strip():
+            break
         batch = json.loads(r.stdout)
         if not batch:
             break

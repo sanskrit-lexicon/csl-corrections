@@ -23,8 +23,8 @@
  $lnum = $lnum_default;
  if (isset($_GET['lnum'])) {
   $lnuma = $_GET['lnum'];
-  $lnumb = preg_replace('|[^A-Za-z0-9]|','',$lnuma);
-  if(strlen($lnumb) > 20) {
+  $lnumb = preg_replace('/[^A-Za-z0-9.\-_]/','',$lnuma);
+  if($lnumb === null || strlen($lnumb) > 20) {
    $lnumb = $lnum_default;
   }
   $lnum = $lnumb;
@@ -34,8 +34,9 @@
  $hw = $hw_default;
  if (isset($_GET['hw'])) {
   $hwa = $_GET['hw'];
-  $hwb = preg_replace('|[^A-Za-z0-9]|','',$hwa);
-  if(strlen($hwb) > 100) {
+  $hwb = preg_replace('/[^\p{L}\p{M}\p{N}._\- ]/u','',$hwa);
+  $hw_len = ($hwb === null) ? 0 : (function_exists('mb_strlen') ? mb_strlen($hwb, 'UTF-8') : strlen($hwb));
+  if($hwb === null || $hw_len > 100) {
    $hwb = $hw_default;
   }
   $hw = $hwb;
@@ -193,7 +194,8 @@ onsubmit="return cfr_on_submit();">
    Leave 'name' field unchanged from the one originally used by Google
 */
  //$val = "<input type=\"text\" name=\"entry.1072768805\" value=\"$dict\" class=\"ss-q-short\" id=\"entry_1072768805\" dir=\"auto\" aria-label=\"Which Dictionary?  \" aria-required=\"true\" required=\"\" style=\"width:80px;position:relative;left:50px;\"  ></input>";
- $val = "<input type=\"text\" name=\"entry_dict\" value=\"$dict\" class=\"ss-q-short\" id=\"entry_dict\" dir=\"auto\" aria-label=\"Which Dictionary?  \" aria-required=\"true\" required=\"\" style=\"width:80px;position:relative;left:50px;\"  ></input>";
+ $dict_esc = htmlspecialchars($dict, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+ $val = "<input type=\"text\" name=\"entry_dict\" value=\"$dict_esc\" class=\"ss-q-short\" id=\"entry_dict\" dir=\"auto\" aria-label=\"Which Dictionary?  \" aria-required=\"true\" required=\"\" style=\"width:80px;position:relative;left:50px;\"  ></input>";
  echo $val;
 ?>
 <div class="error-message"></div>
@@ -217,7 +219,7 @@ onsubmit="return cfr_on_submit();">
  if ($dict == 'APES'){
   echo "0(NA)";
  }else {
-  echo $lnum;
+  echo htmlspecialchars($lnum, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
  }
 ?>
   " 
@@ -236,7 +238,7 @@ onsubmit="return cfr_on_submit();">
   <div class="ss-q-help ss-secondary-text" dir="ltr" style="display:none;">The headword under which you are submitting a correction</div>
  </label>
 &nbsp;&nbsp;
-<input type="text" name="entry_hw" value="<?php echo $hw; ?>" class="ss-q-short" id="entry_hw" dir="auto" aria-label="Headword The headword under which you are submitting a correction " aria-required="true" required="" title="" style="width:80px;position:relative;left:48px;">
+<input type="text" name="entry_hw" value="<?php echo htmlspecialchars($hw, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?>" class="ss-q-short" id="entry_hw" dir="auto" aria-label="Headword The headword under which you are submitting a correction " aria-required="true" required="" title="" style="width:80px;position:relative;left:48px;">
 <div class="error-message"></div>
 <div class="required-message" style="display:none;">This is a required question</div>
 </div>

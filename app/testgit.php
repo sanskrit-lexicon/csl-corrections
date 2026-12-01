@@ -23,11 +23,15 @@ if (!is_file($script)) {
 }
 
 // Fixed path only — no user input. escapeshellarg for the path is defense-in-depth.
-$cmd = 'sh ' . escapeshellarg($script);
-$out = shell_exec($cmd);
-if ($out === null) {
-  fwrite(STDERR, "shell_exec failed for gitupdate.sh\n");
-  exit(1);
+$cmd = 'sh ' . escapeshellarg($script) . ' 2>&1';
+$lines = [];
+$rc = 0;
+exec($cmd, $lines, $rc);
+if ($lines) {
+  echo implode("\n", $lines) . "\n";
 }
-echo $out;
+if ($rc !== 0) {
+  fwrite(STDERR, "gitupdate.sh failed (exit $rc)\n");
+  exit($rc);
+}
 ?>
