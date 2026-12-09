@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""C4 — OCR/print-vs-digital character confusion signatures per dictionary.
+
+Reads data/derived/correction_loci.tsv, extracts character-level substitutions
+inside <s>...</s> (tag_context == 's') per dictionary, and reports top
+reported-error confusion pairs.
+"""
+
+from __future__ import annotations
+
+import csv
+import difflib
+import re
+from collections import Counter, defaultdict
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+LOCI_TSV = REPO_ROOT / "data" / "derived" / "correction_loci.tsv"
+OUT_MD = REPO_ROOT / "reports" / "C4_CONFUSION_SIGNATURES_RESULTS.md"
+
+S_SPAN_RE = re.compile(r"<s>(.*?)</s>", re.DOTALL)
+
+
+def char_subs(old_s: str, new_s: str) -> list[tuple[str, str]]:
+    sm = difflib.SequenceMatcher(None, old_s, new_s, autojunk=False)
+    subs: list[tuple[str, str]] = []
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "replace" and (i2 - i1) <= 2 and (j2 - j1) <= 2:
+            subs.append((old_s[i1:i2], new_s[j1:j2]))
+    return subs
+
+
+def main() -> int:
+    dict_pairs: dict[str, Counter[tuple[str, str]]] = defaultdict(Counter)
+    global_pairs: Counter[tuple[str, str]] = Counter()
+
+    with LOCI_TSV.open("r", encoding="utf-8", newline="") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            if row["tag_context"] != "s":
+                continue
+            d = row["dict"]
+            old_m = S_SPAN_RE.findall(row["old"] or "")
+            new_m = S_SPAN_RE.findall(row["new"] or "")
+            if not old_m or not new_m or len(old_m) != len(new_m):
+                continue
+            for o_s, n_s in zip(old_m, new_m):
+                if o_s == n_s:
+                    continue
+                for oc, nc in char_subs(o_s, n_s):
+                    dict_pairs[d][(oc, nc)] += 1
+                    global_pairs[(oc, nc)] += 1
+
+    lines = [
+        "# C4 — Reported-Error Character Confusion Signatures",
+        "",
+        f"Source: `{LOCI_TSV.relative_to(REPO_ROOT)}` (`tag_context == 's'`, recomputable via `python scripts/eval_c4_confusion_signatures.py`).",
+        "",
+        "## Global Top 15 Confusion Pairs",
+        "",
+        "| Old | New | Count |",
+        "| :--- | :--- | ---: |",
+    ]
+    for (oc, nc), cnt in global_pairs.most_common(15):
+        lines.append(f"| `{oc}` | `{nc}` | {cnt:,} |")
+
+    lines.extend([
+        "",
+        "## Per-Dictionary Top Confusion Pairs (Top 10 Dicts)",
+        "",
+        "| Dict | Total `<s>` Subs | Top 3 Pairs |",
+        "| :--- | ---: | :--- |",
+    ])
+    top_dicts = sorted(dict_pairs.items(), key=lambda kv: sum(kv[1].values()), reverse=True)[:10]
+    for d, cnts in top_dicts:
+        top3 = ", ".join(f"`{o}->{n}` ({c})" for (o, n), c in cnts.most_common(3))
+        lines.append(f"| `{d}` | {sum(cnts.values()):,} | {top3} |")
+
+    OUT_MD.parent.mkdir(parents=True, exist_ok=True)
+    OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Wrote {OUT_MD.relative_to(REPO_ROOT)}: {sum(global_pairs.values()):,} <s> substitutions")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
