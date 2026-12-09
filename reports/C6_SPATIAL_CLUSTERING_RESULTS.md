@@ -14,3 +14,18 @@ Source: `data\derived\correction_loci.tsv` (recomputable via `python scripts/eva
 | `human` | `gra` | 60 | 54 | -0.002 |
 | `bulk` | `bor` | 21,990 | 772 | 0.189 |
 | `bulk` | `lrv` | 8,063 | 794 | 0.020 |
+
+## Column (`pc_col`) Distribution by Process
+
+| Process | Column | Records |
+| :--- | :--- | ---: |
+| `human` | `none` | 22,105 |
+| `human` | `b` | 1,814 |
+| `human` | `a` | 1,781 |
+| `human` | `2` | 1,554 |
+| `human` | `1` | 1,542 |
+| `bulk` | `none` | 21,990 |
+| `bulk` | `01` | 402 |
+| `bulk` | `08` | 396 |
+| `bulk` | `09` | 388 |
+| `bulk` | `07` | 380 |
