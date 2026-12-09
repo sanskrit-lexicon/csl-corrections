@@ -70,6 +70,17 @@ def main() -> int:
             r = lag1_autocorr(cnts)
             lines.append(f"| `{proc}` | `{d}` | {sum(cnts.values()):,} | {len(cnts):,} | {r:.3f} |")
 
+    lines.extend([
+        "",
+        "## Column (`pc_col`) Distribution by Process",
+        "",
+        "| Process | Column | Records |",
+        "| :--- | :--- | ---: |",
+    ])
+    for proc in ("human", "bulk"):
+        for col, cnt in cols_by_proc[proc].most_common(5):
+            lines.append(f"| `{proc}` | `{col}` | {cnt:,} |")
+
     OUT_MD.parent.mkdir(parents=True, exist_ok=True)
     OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Wrote {OUT_MD.relative_to(REPO_ROOT)}")
