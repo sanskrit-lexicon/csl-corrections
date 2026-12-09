@@ -5,8 +5,8 @@ Recomputable via `python scripts/eval_c3_shared_errors.py`.
 ## Summary
 
 - `slp1_form_key` active: **False**
-- Headword-anchored `(k1_norm, old_word, new_word)` shared across >= 2 dicts: **327** (across **73** dict pairs)
-- Headword-free `(old_word, new_word)` (len >= 2) shared across >= 2 dicts: **178** (across **84** dict pairs)
+- Headword-anchored `(k1_norm, old_word, new_word)` shared across >= 2 dicts: **329** (across **75** dict pairs)
+- Headword-free `(old_word, new_word)` (len >= 2) shared across >= 2 dicts: **179** (across **85** dict pairs)
 - Character-level `(k1_norm, old_char, new_char)` shared across >= 2 dicts: **266** (across **65** dict pairs)
 
 ## Top Dictionary Pairs (Headword-Anchored)

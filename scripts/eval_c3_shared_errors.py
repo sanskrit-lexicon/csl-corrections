@@ -26,6 +26,7 @@ LOCI_TSV = REPO_ROOT / "data" / "derived" / "correction_loci.tsv"
 CFR_AB = REPO_ROOT / "cfr_ab" / "cfr_ab.tsv"
 CORR_FORM = REPO_ROOT / "correctionform.txt"
 DAILY_DIR = REPO_ROOT / "daily"
+ATLAS_SHARED = REPO_ROOT.parent / "csl-atlas" / "data" / "forensic" / "shared_corrections.csv"
 OUT_MD = REPO_ROOT / "reports" / "C3_SHARED_ERRORS_RESULTS.md"
 
 TAG_RE = re.compile(r"<[^>]+>")
@@ -112,6 +113,16 @@ def iter_records():
                             if k1_val and old_line != new_line:
                                 yield dict_name, k1_val, old_line, new_line
                             old_line = ""
+
+    if ATLAS_SHARED.is_file():
+        with ATLAS_SHARED.open("r", encoding="utf-8", newline="") as fh:
+            for row in csv.DictReader(fh):
+                hw = row.get("headword", "")
+                pdict = row.get("pet_dict", "")
+                if pdict and row.get("pet_old") and row.get("pet_new"):
+                    yield pdict, hw, row["pet_old"], row["pet_new"]
+                if row.get("mw_old") and row.get("mw_new"):
+                    yield "mw", hw, row["mw_old"], row["mw_new"]
 
 
 def extract_char_edits(old_w: str, new_w: str) -> list[tuple[str, str]]:
