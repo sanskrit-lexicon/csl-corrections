@@ -21,6 +21,7 @@ CORR_FORM = REPO_ROOT / "correctionform.txt"
 OUT_MD = REPO_ROOT / "reports" / "C4_CONFUSION_SIGNATURES_RESULTS.md"
 
 S_SPAN_RE = re.compile(r"<s>(.*?)</s>", re.DOTALL)
+TAG_RE = re.compile(r"<[^>]+>")
 
 
 def char_subs(old_s: str, new_s: str) -> list[tuple[str, str]]:
@@ -52,16 +53,14 @@ def main() -> int:
     global_pairs: Counter[tuple[str, str]] = Counter()
 
     for d, old, new in iter_rows():
-        if not d or "<s>" not in old or "<s>" not in new:
+        if not d or old == new:
             continue
-        old_m = S_SPAN_RE.findall(old)
-        new_m = S_SPAN_RE.findall(new)
-        if not old_m or not new_m or len(old_m) != len(new_m):
+        o_clean = TAG_RE.sub(" ", old).strip()
+        n_clean = TAG_RE.sub(" ", new).strip()
+        if not o_clean or not n_clean or o_clean == n_clean:
             continue
-        for o_s, n_s in zip(old_m, new_m):
-            if o_s == n_s:
-                continue
-            for oc, nc in char_subs(o_s, n_s):
+        for oc, nc in char_subs(o_clean, n_clean):
+            if oc.strip() and nc.strip():
                 dict_pairs[d][(oc, nc)] += 1
                 global_pairs[(oc, nc)] += 1
 
