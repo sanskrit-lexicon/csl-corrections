@@ -91,6 +91,28 @@ def iter_records():
                 if len(parts) >= 6:
                     yield parts[1], parts[3], parts[4], parts[5]
 
+    for pattern in ("batch_*", "batches/*"):
+        for bdir in sorted(REPO_ROOT.glob(pattern)):
+            if not bdir.is_dir():
+                continue
+            for cfile in sorted(bdir.rglob("change_*.txt")):
+                dict_name = cfile.parent.name
+                old_line = ""
+                k1_val = ""
+                with cfile.open("r", encoding="utf-8", errors="replace") as fh:
+                    for raw in fh:
+                        line = raw.rstrip("\r\n")
+                        if line.startswith("; <L>"):
+                            m = re.search(r"<k1>([^<]+)<", line)
+                            k1_val = m.group(1) if m else ""
+                        elif line.startswith("; old:"):
+                            old_line = line[6:].strip()
+                        elif line.startswith("; new:") and old_line:
+                            new_line = line[6:].strip()
+                            if k1_val and old_line != new_line:
+                                yield dict_name, k1_val, old_line, new_line
+                            old_line = ""
+
 
 def extract_char_edits(old_w: str, new_w: str) -> list[tuple[str, str]]:
     """Extract minimal character-level substitutions between two words."""
