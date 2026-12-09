@@ -104,9 +104,13 @@ def main() -> int:
         if not (k1 and old and new and d) or old == new:
             continue
         for o_span, n_span in extract_word_edits(old, new):
-            k1_locus_dicts[(k1, o_span, n_span)].add(d)
-            if len(o_span) >= 2 and len(n_span) >= 2 and "<" not in o_span and "<" not in n_span:
-                word_edit_dicts[(o_span, n_span)].add(d)
+            o_key = norm_k1(o_span) if "<" not in o_span else o_span
+            n_key = norm_k1(n_span) if "<" not in n_span else n_span
+            if o_key == n_key:
+                continue
+            k1_locus_dicts[(k1, o_key, n_key)].add(d)
+            if len(o_key) >= 2 and len(n_key) >= 2 and "<" not in o_key and "<" not in n_key:
+                word_edit_dicts[(o_key, n_key)].add(d)
 
     shared_k1 = {k: sorted(ds) for k, ds in k1_locus_dicts.items() if len(ds) >= 2}
     pair_k1: Counter[tuple[str, str]] = Counter()
