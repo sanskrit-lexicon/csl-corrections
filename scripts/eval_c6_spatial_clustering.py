@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import csv
 import math
+import random
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -29,6 +30,21 @@ def lag1_autocorr(page_counts: Counter[int]) -> float:
     ys = [page_counts.get(p + 1, 0) for p in range(min_p, max_p)]
     mx = sum(xs) / len(xs)
     my = sum(ys) / len(ys)
+    num = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    den = math.sqrt(sum((x - mx) ** 2 for x in xs) * sum((y - my) ** 2 for y in ys))
+    return num / den if den > 0 else 0.0
+
+
+def shuffled_lag1_null(page_counts: Counter[int], seed: int = 42) -> float:
+    if len(page_counts) < 5:
+        return 0.0
+    max_p, min_p = max(page_counts.keys()), min(page_counts.keys())
+    if max_p - min_p < 5:
+        return 0.0
+    seq = [page_counts.get(p, 0) for p in range(min_p, max_p + 1)]
+    random.Random(seed).shuffle(seq)
+    xs, ys = seq[:-1], seq[1:]
+    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
     num = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
     den = math.sqrt(sum((x - mx) ** 2 for x in xs) * sum((y - my) ** 2 for y in ys))
     return num / den if den > 0 else 0.0
@@ -57,8 +73,8 @@ def main() -> int:
         "",
         "## Lag-1 Page Autocorrelation (Human vs Bulk Control, dicts with >= 50 paged records)",
         "",
-        "| Process | Dict | Paged Records | Distinct Pages | Lag-1 Autocorr |",
-        "| :--- | :--- | ---: | ---: | ---: |",
+        "| Process | Dict | Paged Records | Distinct Pages | Lag-1 Autocorr | Shuffled Null |",
+        "| :--- | :--- | ---: | ---: | ---: | ---: |",
     ]
     for proc in ("human", "bulk"):
         eligible = [
@@ -68,7 +84,8 @@ def main() -> int:
         eligible.sort(key=lambda kv: sum(kv[1].values()), reverse=True)
         for d, cnts in eligible[:10]:
             r = lag1_autocorr(cnts)
-            lines.append(f"| `{proc}` | `{d}` | {sum(cnts.values()):,} | {len(cnts):,} | {r:.3f} |")
+            r_null = shuffled_lag1_null(cnts)
+            lines.append(f"| `{proc}` | `{d}` | {sum(cnts.values()):,} | {len(cnts):,} | {r:.3f} | {r_null:.3f} |")
 
     lines.extend([
         "",

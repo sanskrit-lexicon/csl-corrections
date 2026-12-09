@@ -13,6 +13,8 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from _eval_common import wilson_ci
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 LOCI_TSV = REPO_ROOT / "data" / "derived" / "correction_loci.tsv"
 CFR_AB = REPO_ROOT / "cfr_ab" / "cfr_ab.tsv"
@@ -66,9 +68,14 @@ def main() -> int:
     reverts = 0
     refinements = 0
 
+    seen_events: set[tuple[str, str, str, str]] = set()
     for d, L, batch, proc, tag, old, new in iter_events():
         if not (d and L and batch):
             continue
+        ev_key = (d, L, old, new)
+        if ev_key in seen_events:
+            continue
+        seen_events.add(ev_key)
         locus_events[(d, L)].append((batch, proc, tag, old, new))
         dict_loci[d].add(L)
 
@@ -92,14 +99,15 @@ def main() -> int:
     total_loci = len(locus_events)
     total_retouched = sum(dict_retouched.values())
     rate = (total_retouched / total_loci * 100.0) if total_loci else 0.0
+    lo, hi = wilson_ci(total_retouched, total_loci)
 
     lines = [
         "# C7 — Fix-Regression Rate Results",
         "",
-        "Recomputable via `python scripts/eval_c7_fix_regression.py`.",
+        "Recomputable via `python scripts/eval_c7_fix_regression.py` (deduplicated by `(dict, L, old, new)`).",
         "",
         f"- Total distinct `(dict, L)` loci: **{total_loci:,}**",
-        f"- Loci touched in >= 2 distinct batches/dates: **{total_retouched:,}** (**{rate:.2f}%**)",
+        f"- Loci touched in >= 2 distinct batches/dates: **{total_retouched:,}** (**{rate:.2f}%**, 95% Wilson CI [{lo*100:.2f}%, {hi*100:.2f}%])",
         f"- Reverts vs refinements: **{reverts:,}** reverts / **{refinements:,}** refinements",
         "",
         "## Re-Touch Rate by Process",
@@ -124,15 +132,18 @@ def main() -> int:
 
     lines.extend([
         "",
-        "## Top Dictionaries by Re-Touched `(dict, L)` Loci",
+        "## Top Dictionaries by Re-Touched `(dict, L)` Loci (n >= 30 loci)",
         "",
-        "| Dict | Distinct Loci | Re-Touched | Rate |",
-        "| :--- | ---: | ---: | ---: |",
+        "| Dict | Distinct Loci | Re-Touched | Rate | 95% Wilson CI |",
+        "| :--- | ---: | ---: | ---: | :--- |",
     ])
     for d, cnt in dict_retouched.most_common(15):
         tot = len(dict_loci[d])
+        if tot < 30:
+            continue
         r = cnt / tot * 100.0 if tot else 0.0
-        lines.append(f"| `{d}` | {tot:,} | {cnt:,} | {r:.2f}% |")
+        d_lo, d_hi = wilson_ci(cnt, tot)
+        lines.append(f"| `{d}` | {tot:,} | {cnt:,} | {r:.2f}% | [{d_lo*100:.2f}%, {d_hi*100:.2f}%] |")
 
     OUT_MD.parent.mkdir(parents=True, exist_ok=True)
     OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
