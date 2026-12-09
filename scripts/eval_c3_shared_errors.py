@@ -12,9 +12,14 @@ from __future__ import annotations
 import csv
 import difflib
 import re
+import warnings
 from collections import Counter, defaultdict
 from itertools import combinations
 from pathlib import Path
+
+from _eval_common import trim_common
+
+warnings.filterwarnings("ignore")
 
 try:
     from sanskrit_util import slp1_form_key  # type: ignore
@@ -51,8 +56,9 @@ def norm_k1(k1: str) -> str:
 
 def extract_word_edits(old: str, new: str) -> list[tuple[str, str]]:
     """Extract minimal single-word and 1<->2 split/merge edit pairs."""
-    old_toks = clean_tokens(old)
-    new_toks = clean_tokens(new)
+    old_t, new_t = trim_common(old, new)
+    old_toks = clean_tokens(old_t)
+    new_toks = clean_tokens(new_t)
     sm = difflib.SequenceMatcher(None, old_toks, new_toks, autojunk=False)
     edits: list[tuple[str, str]] = []
     for tag, i1, i2, j1, j2 in sm.get_opcodes():
