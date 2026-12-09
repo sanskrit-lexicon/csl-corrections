@@ -5,8 +5,8 @@ Recomputable via `python scripts/eval_c3_shared_errors.py`.
 ## Summary
 
 - `slp1_form_key` active: **False**
-- Headword-anchored `(k1_norm, old_word, new_word)` shared across >= 2 dicts: **329** (across **73** dict pairs)
-- Headword-free `(old_word, new_word)` (len >= 2) shared across >= 2 dicts: **179** (across **84** dict pairs)
+- Headword-anchored `(k1_norm, old_word, new_word)` shared across >= 2 dicts: **327** (across **73** dict pairs)
+- Headword-free `(old_word, new_word)` (len >= 2) shared across >= 2 dicts: **178** (across **84** dict pairs)
 
 ## Top Dictionary Pairs (Headword-Anchored)
 
@@ -15,7 +15,7 @@ Recomputable via `python scripts/eval_c3_shared_errors.py`.
 | `lrv` | `shs` | 165 |
 | `cae` | `ccs` | 52 |
 | `mw` | `shs` | 29 |
-| `lrv` | `mw` | 28 |
+| `lrv` | `mw` | 26 |
 | `shs` | `wil` | 15 |
 | `wil` | `yat` | 8 |
 | `pw` | `pwg2013` | 7 |
@@ -39,7 +39,7 @@ Recomputable via `python scripts/eval_c3_shared_errors.py`.
 | `shs` | `wil` | 13 |
 | `lrv` | `mw` | 11 |
 | `ap` | `shs` | 10 |
-| `ap` | `mw` | 9 |
+| `ap` | `mw` | 8 |
 | `wil` | `yat` | 8 |
 | `pw` | `pwg2013` | 7 |
 | `ccs` | `wil` | 5 |

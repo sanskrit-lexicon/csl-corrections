@@ -33,10 +33,10 @@ PUNCT_RE = re.compile(r"[^\w\s'-]+", re.UNICODE)
 
 
 def clean_tokens(text: str) -> list[str]:
-    """Strip XML tags and punctuation, returning clean word tokens."""
+    """Strip XML tags and punctuation, returning clean word tokens (case-preserved for SLP1)."""
     no_tags = TAG_RE.sub(" ", text).replace("¦", " ")
     no_punct = PUNCT_RE.sub(" ", no_tags)
-    return [t.lower() for t in no_punct.split() if t]
+    return [t for t in no_punct.split() if t]
 
 
 def norm_k1(k1: str) -> str:
