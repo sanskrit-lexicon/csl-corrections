@@ -11,6 +11,11 @@ ready for a dated entry.
 ## [Unreleased]
 <!-- entries land in changelog_queue/ -- appended via tools/changelog_queue_consume.py, consumed by cut_release.py at release-cut (H3355); direct bullets here are hook-blocked -->
 
+## [1.0.3] - 2026-12-09
+### Added
+- **Automation & CI** (`PR #480`, `PR #492`): `docs/AUTOMATION_PLAN_2026-12.md`, GitHub Actions workflows (`rebuild-derived-loci-viz.yml`, `check-batch-pending.yml`, `issue-taxonomy-weekly.yml`), `scripts/preflight_old_issue.py`, and `tests/test_eval_scripts.py`.
+- **ACL-uplift `C1`–`C7` studies** (`PR #481`–`#491`): committed evaluation scripts (`scripts/eval_c1_locus_typology.py` through `scripts/eval_c7_fix_regression.py`), persisted results in `reports/C*_RESULTS.md`, `reports/ACL_METHOD_TRANSFER_C1_C7.md`, and `viz_tag_context()` in `scripts/build_correction_viz.py`.
+
 ## [1.0.2] - 2026-11-18
 ### Changed
 
