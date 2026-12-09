@@ -14,6 +14,8 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from _eval_common import trim_common
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 LOCI_TSV = REPO_ROOT / "data" / "derived" / "correction_loci.tsv"
 CFR_AB = REPO_ROOT / "cfr_ab" / "cfr_ab.tsv"
@@ -25,11 +27,14 @@ TAG_RE = re.compile(r"<[^>]+>")
 
 
 def char_subs(old_s: str, new_s: str) -> list[tuple[str, str]]:
-    sm = difflib.SequenceMatcher(None, old_s, new_s, autojunk=False)
+    o_t, n_t = trim_common(old_s, new_s)
+    if not o_t or not n_t:
+        return []
+    sm = difflib.SequenceMatcher(None, o_t, n_t, autojunk=False)
     subs: list[tuple[str, str]] = []
     for tag, i1, i2, j1, j2 in sm.get_opcodes():
         if tag == "replace" and (i2 - i1) <= 2 and (j2 - j1) <= 2:
-            subs.append((old_s[i1:i2], new_s[j1:j2]))
+            subs.append((o_t[i1:i2], n_t[j1:j2]))
     return subs
 
 
