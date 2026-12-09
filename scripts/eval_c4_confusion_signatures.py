@@ -16,6 +16,8 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 LOCI_TSV = REPO_ROOT / "data" / "derived" / "correction_loci.tsv"
+CFR_AB = REPO_ROOT / "cfr_ab" / "cfr_ab.tsv"
+CORR_FORM = REPO_ROOT / "correctionform.txt"
 OUT_MD = REPO_ROOT / "reports" / "C4_CONFUSION_SIGNATURES_RESULTS.md"
 
 S_SPAN_RE = re.compile(r"<s>(.*?)</s>", re.DOTALL)
@@ -30,25 +32,38 @@ def char_subs(old_s: str, new_s: str) -> list[tuple[str, str]]:
     return subs
 
 
+def iter_rows():
+    if LOCI_TSV.is_file():
+        with LOCI_TSV.open("r", encoding="utf-8", newline="") as fh:
+            for row in csv.DictReader(fh, delimiter="\t"):
+                yield row["dict"], row["old"] or "", row["new"] or ""
+    for path in (CFR_AB, CORR_FORM):
+        if not path.is_file():
+            continue
+        with path.open("r", encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                parts = line.rstrip("\r\n").split("\t")
+                if len(parts) >= 6:
+                    yield parts[1].strip().lower(), parts[4], parts[5]
+
+
 def main() -> int:
     dict_pairs: dict[str, Counter[tuple[str, str]]] = defaultdict(Counter)
     global_pairs: Counter[tuple[str, str]] = Counter()
 
-    with LOCI_TSV.open("r", encoding="utf-8", newline="") as fh:
-        for row in csv.DictReader(fh, delimiter="\t"):
-            if row["tag_context"] != "s":
+    for d, old, new in iter_rows():
+        if not d or "<s>" not in old or "<s>" not in new:
+            continue
+        old_m = S_SPAN_RE.findall(old)
+        new_m = S_SPAN_RE.findall(new)
+        if not old_m or not new_m or len(old_m) != len(new_m):
+            continue
+        for o_s, n_s in zip(old_m, new_m):
+            if o_s == n_s:
                 continue
-            d = row["dict"]
-            old_m = S_SPAN_RE.findall(row["old"] or "")
-            new_m = S_SPAN_RE.findall(row["new"] or "")
-            if not old_m or not new_m or len(old_m) != len(new_m):
-                continue
-            for o_s, n_s in zip(old_m, new_m):
-                if o_s == n_s:
-                    continue
-                for oc, nc in char_subs(o_s, n_s):
-                    dict_pairs[d][(oc, nc)] += 1
-                    global_pairs[(oc, nc)] += 1
+            for oc, nc in char_subs(o_s, n_s):
+                dict_pairs[d][(oc, nc)] += 1
+                global_pairs[(oc, nc)] += 1
 
     lines = [
         "# C4 — Reported-Error Character Confusion Signatures",
