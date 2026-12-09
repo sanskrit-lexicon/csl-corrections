@@ -27,6 +27,7 @@ CFR_AB = REPO_ROOT / "cfr_ab" / "cfr_ab.tsv"
 CORR_FORM = REPO_ROOT / "correctionform.txt"
 DAILY_DIR = REPO_ROOT / "daily"
 ATLAS_SHARED = REPO_ROOT.parent / "csl-atlas" / "data" / "forensic" / "shared_corrections.csv"
+ATLAS_TYPO_COUNTS = REPO_ROOT.parent / "csl-atlas" / "data" / "forensic" / "pair_shared_typo_counts.csv"
 OUT_MD = REPO_ROOT / "reports" / "C3_SHARED_ERRORS_RESULTS.md"
 
 TAG_RE = re.compile(r"<[^>]+>")
@@ -205,6 +206,21 @@ def main() -> int:
     ])
     for (a, b), cnt in pair_word.most_common(15):
         lines.append(f"| `{a}` | `{b}` | {cnt:,} |")
+
+    if ATLAS_TYPO_COUNTS.is_file():
+        with ATLAS_TYPO_COUNTS.open("r", encoding="utf-8", newline="") as fh:
+            typo_rows = list(csv.DictReader(fh))
+        if typo_rows:
+            cols = list(typo_rows[0].keys())[:4]
+            lines.extend([
+                "",
+                "## csl-atlas Full-Dictionary Shared Typo Counts",
+                "",
+                "| " + " | ".join(cols) + " |",
+                "| " + " | ".join(["---"] * len(cols)) + " |",
+            ])
+            for r in typo_rows[:15]:
+                lines.append("| " + " | ".join(str(r.get(c, "")) for c in cols) + " |")
 
     OUT_MD.parent.mkdir(parents=True, exist_ok=True)
     OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
