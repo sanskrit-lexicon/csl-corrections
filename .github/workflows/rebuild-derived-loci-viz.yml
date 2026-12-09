@@ -35,14 +35,24 @@ jobs:
       - name: Rebuild correction figures
         run: python scripts/build_correction_viz.py
 
+      - name: Refresh C1-C7 evaluation reports
+        run: |
+          python scripts/eval_c1_locus_typology.py
+          python scripts/eval_c2_dynamics.py
+          python scripts/eval_c3_shared_errors.py
+          python scripts/eval_c4_confusion_signatures.py
+          python scripts/eval_c5_corrector_stylometry.py
+          python scripts/eval_c6_spatial_clustering.py
+          python scripts/eval_c7_fix_regression.py
+
       - name: Commit updated derived outputs
         run: |
-          if git diff --quiet -- data/derived/ docs/img/; then
-            echo "No changes to data/derived/ or docs/img/"
+          if git diff --quiet -- data/derived/ docs/img/ reports/; then
+            echo "No changes to data/derived/, docs/img/, or reports/"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/derived/ docs/img/
-          git commit -m "chore: rebuild derived correction loci and figures"
+          git add data/derived/ docs/img/ reports/
+          git commit -m "chore: rebuild derived correction loci, figures, and C1-C7 reports"
           git push
