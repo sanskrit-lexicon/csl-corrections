@@ -92,9 +92,20 @@ def iter_records():
                     yield parts[1], parts[3], parts[4], parts[5]
 
 
+def extract_char_edits(old_w: str, new_w: str) -> list[tuple[str, str]]:
+    """Extract minimal character-level substitutions between two words."""
+    sm = difflib.SequenceMatcher(None, old_w, new_w, autojunk=False)
+    edits: list[tuple[str, str]] = []
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "replace" and (i2 - i1) <= 2 and (j2 - j1) <= 2:
+            edits.append((old_w[i1:i2], new_w[j1:j2]))
+    return edits
+
+
 def main() -> int:
     k1_locus_dicts: dict[tuple[str, str, str], set[str]] = defaultdict(set)
     word_edit_dicts: dict[tuple[str, str], set[str]] = defaultdict(set)
+    char_locus_dicts: dict[tuple[str, str, str], set[str]] = defaultdict(set)
 
     for d_raw, k1_raw, old_raw, new_raw in iter_records():
         k1 = norm_k1(k1_raw or "")
@@ -111,6 +122,8 @@ def main() -> int:
             k1_locus_dicts[(k1, o_key, n_key)].add(d)
             if len(o_key) >= 2 and len(n_key) >= 2 and "<" not in o_key and "<" not in n_key:
                 word_edit_dicts[(o_key, n_key)].add(d)
+                for oc, nc in extract_char_edits(o_key, n_key):
+                    char_locus_dicts[(k1, oc, nc)].add(d)
 
     shared_k1 = {k: sorted(ds) for k, ds in k1_locus_dicts.items() if len(ds) >= 2}
     pair_k1: Counter[tuple[str, str]] = Counter()
@@ -124,6 +137,12 @@ def main() -> int:
         for a, b in combinations(ds, 2):
             pair_word[(a, b)] += 1
 
+    shared_char = {k: sorted(ds) for k, ds in char_locus_dicts.items() if len(ds) >= 2}
+    pair_char: Counter[tuple[str, str]] = Counter()
+    for ds in shared_char.values():
+        for a, b in combinations(ds, 2):
+            pair_char[(a, b)] += 1
+
     lines = [
         "# C3 — Shared-Error Copy Detection Results",
         "",
@@ -134,6 +153,7 @@ def main() -> int:
         f"- `slp1_form_key` active: **{slp1_form_key is not None}**",
         f"- Headword-anchored `(k1_norm, old_word, new_word)` shared across >= 2 dicts: **{len(shared_k1):,}** (across **{len(pair_k1):,}** dict pairs)",
         f"- Headword-free `(old_word, new_word)` (len >= 2) shared across >= 2 dicts: **{len(shared_word):,}** (across **{len(pair_word):,}** dict pairs)",
+        f"- Character-level `(k1_norm, old_char, new_char)` shared across >= 2 dicts: **{len(shared_char):,}** (across **{len(pair_char):,}** dict pairs)",
         "",
         "## Top Dictionary Pairs (Headword-Anchored)",
         "",
@@ -158,7 +178,8 @@ def main() -> int:
     print(
         f"Wrote {OUT_MD.relative_to(REPO_ROOT)}: "
         f"k1-anchored={len(shared_k1):,} ({len(pair_k1):,} pairs), "
-        f"word-edits={len(shared_word):,} ({len(pair_word):,} pairs)"
+        f"word-edits={len(shared_word):,} ({len(pair_word):,} pairs), "
+        f"char-edits={len(shared_char):,} ({len(pair_char):,} pairs)"
     )
     return 0
 
