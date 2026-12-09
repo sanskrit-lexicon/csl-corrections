@@ -1,0 +1,30 @@
+name: Check batch_pending Durability
+
+on:
+  pull_request:
+    paths:
+      - 'batch_pending/**'
+  push:
+    branches:
+      - main
+    paths:
+      - 'batch_pending/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-batch-pending:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verify batch_pending tracked state
+        run: python scripts/check_batch_pending_tracked.py
