@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """C3 — Shared-error copy detection via correction loci (ACL uplift).
 
-Reads data/derived/correction_loci.tsv plus cfr_ab/cfr_ab.tsv and
-correctionform.txt (when present), strips XML/markup and punctuation,
-normalizes k1 (using sanskrit_util.slp1_form_key when available), decomposes
-aligned multi-word replacements into single-word pairs, and reports both
-headword-anchored (k1, old, new) and headword-free (old, new) shared errors.
+Reads data/derived/correction_loci.tsv, cfr_ab/cfr_ab.tsv, correctionform.txt,
+and daily/*/*.tsv, strips XML/markup and punctuation, normalizes k1 with
+sanskrit_util.slp1_form_key, extracts word-level edits (including 1<->2
+splits/merges), and reports both headword-anchored and headword-free shared loci.
 """
 
 from __future__ import annotations
@@ -26,6 +25,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 LOCI_TSV = REPO_ROOT / "data" / "derived" / "correction_loci.tsv"
 CFR_AB = REPO_ROOT / "cfr_ab" / "cfr_ab.tsv"
 CORR_FORM = REPO_ROOT / "correctionform.txt"
+DAILY_DIR = REPO_ROOT / "daily"
 OUT_MD = REPO_ROOT / "reports" / "C3_SHARED_ERRORS_RESULTS.md"
 
 TAG_RE = re.compile(r"<[^>]+>")
@@ -48,7 +48,7 @@ def norm_k1(k1: str) -> str:
 
 
 def extract_word_edits(old: str, new: str) -> list[tuple[str, str]]:
-    """Extract minimal single-word (or short-span) edit pairs."""
+    """Extract minimal single-word and 1<->2 split/merge edit pairs."""
     old_toks = clean_tokens(old)
     new_toks = clean_tokens(new)
     sm = difflib.SequenceMatcher(None, old_toks, new_toks, autojunk=False)
@@ -61,7 +61,7 @@ def extract_word_edits(old: str, new: str) -> list[tuple[str, str]]:
                 for o_w, n_w in zip(o_seg, n_seg):
                     if o_w != n_w:
                         edits.append((o_w, n_w))
-            else:
+            elif max(len(o_seg), len(n_seg)) <= 3:
                 o = " ".join(o_seg)
                 n = " ".join(n_seg)
                 if o and n and o != n:
@@ -74,20 +74,21 @@ def extract_word_edits(old: str, new: str) -> list[tuple[str, str]]:
 
 
 def iter_records():
-    """Yield (dict, k1, old, new) from correction_loci.tsv, cfr_ab, correctionform."""
+    """Yield (dict, k1, old, new) from loci, cfr_ab, correctionform, and daily."""
     if LOCI_TSV.is_file():
         with LOCI_TSV.open("r", encoding="utf-8", newline="") as fh:
             for row in csv.DictReader(fh, delimiter="\t"):
                 yield row["dict"], row["k1"], row["old"], row["new"]
 
-    for path in (CFR_AB, CORR_FORM):
-        if not path.is_file():
-            continue
+    tsv_paths = [p for p in (CFR_AB, CORR_FORM) if p.is_file()]
+    if DAILY_DIR.is_dir():
+        tsv_paths.extend(sorted(DAILY_DIR.rglob("*.tsv")))
+
+    for path in tsv_paths:
         with path.open("r", encoding="utf-8", errors="replace") as fh:
             for line in fh:
                 parts = line.rstrip("\r\n").split("\t")
                 if len(parts) >= 6:
-                    # Typical CFR layout: ts, dict, L, k1, old, new, ...
                     yield parts[1], parts[3], parts[4], parts[5]
 
 
@@ -104,7 +105,7 @@ def main() -> int:
             continue
         for o_span, n_span in extract_word_edits(old, new):
             k1_locus_dicts[(k1, o_span, n_span)].add(d)
-            if len(o_span) >= 3 and len(n_span) >= 3 and "<" not in o_span and "<" not in n_span:
+            if len(o_span) >= 2 and len(n_span) >= 2 and "<" not in o_span and "<" not in n_span:
                 word_edit_dicts[(o_span, n_span)].add(d)
 
     shared_k1 = {k: sorted(ds) for k, ds in k1_locus_dicts.items() if len(ds) >= 2}
@@ -126,8 +127,9 @@ def main() -> int:
         "",
         "## Summary",
         "",
+        f"- `slp1_form_key` active: **{slp1_form_key is not None}**",
         f"- Headword-anchored `(k1_norm, old_word, new_word)` shared across >= 2 dicts: **{len(shared_k1):,}** (across **{len(pair_k1):,}** dict pairs)",
-        f"- Headword-free `(old_word, new_word)` (len >= 3) shared across >= 2 dicts: **{len(shared_word):,}** (across **{len(pair_word):,}** dict pairs)",
+        f"- Headword-free `(old_word, new_word)` (len >= 2) shared across >= 2 dicts: **{len(shared_word):,}** (across **{len(pair_word):,}** dict pairs)",
         "",
         "## Top Dictionary Pairs (Headword-Anchored)",
         "",
