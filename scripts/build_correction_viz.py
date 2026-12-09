@@ -192,6 +192,34 @@ def viz_treemap(rows):
     plt.close(fig)
 
 
+def viz_tag_context(rows):
+    """C1 tag-context distribution split by human vs bulk."""
+    h_counts = Counter(r['tag_context'] or 'plain' for r in rows if r['process'] == 'human')
+    b_counts = Counter(r['tag_context'] or 'plain' for r in rows if r['process'] != 'human')
+    tags = [t for t, _ in (h_counts + b_counts).most_common(8)]
+    tags.reverse()
+
+    fig, ax = plt.subplots(figsize=(7.2, 3.8))
+    y = range(len(tags))
+    h_vals = [h_counts[t] for t in tags]
+    b_vals = [b_counts[t] for t in tags]
+
+    ax.barh(y, h_vals, color=HUMAN, label='human')
+    ax.barh(y, b_vals, left=h_vals, color=BULK, hatch='///', edgecolor=SURFACE, label='bulk')
+    ax.set_yticks(list(y))
+    ax.set_yticklabels(tags, fontsize=8.5)
+    ax.set_xlabel('Correction records', fontsize=9)
+    ax.set_title('Corrections by markup tag context (human vs bulk)', fontsize=10.5, loc='left')
+    ax.grid(axis='x', color=GRID, linewidth=0.6)
+    ax.set_axisbelow(True)
+    ax.spines['top'].set_visible(False)
+    ax.spines['right'].set_visible(False)
+    ax.legend(frameon=False, fontsize=8, loc='lower right')
+    fig.tight_layout()
+    fig.savefig(IMG / 'correction_tag_context.svg', bbox_inches='tight')
+    plt.close(fig)
+
+
 def main():
     IMG.mkdir(parents=True, exist_ok=True)
     rows = load_rows()
@@ -199,7 +227,8 @@ def main():
     viz_timeline(rows)
     viz_density(rows, entries)
     viz_treemap(rows)
-    print(f'wrote 3 SVGs to {IMG.relative_to(REPO)} from {len(rows):,} rows')
+    viz_tag_context(rows)
+    print(f'wrote 4 SVGs to {IMG.relative_to(REPO)} from {len(rows):,} rows')
 
 
 if __name__ == '__main__':
