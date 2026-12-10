@@ -43,6 +43,7 @@ def main() -> int:
     if DAILY_DIR.is_dir():
         paths.extend(sorted(DAILY_DIR.rglob("*.tsv")))
 
+    seen: set[tuple[str, str, str, str]] = set()
     for path in paths:
         with path.open("r", encoding="utf-8", errors="replace") as fh:
             for line in fh:
@@ -50,11 +51,16 @@ def main() -> int:
                 if len(parts) < 8:
                     continue
                 d = parts[1].strip().lower()
+                L = parts[2].strip()
                 old = parts[4].strip()
                 new = parts[5].strip()
                 user = pseudo_id(parts[7])
                 if not d:
                     continue
+                ev_key = (d, L, old, new)
+                if ev_key in seen:
+                    continue
+                seen.add(ev_key)
                 corr_dicts[user][d] += 1
                 corr_tags[user][detect_tag_context(old)] += 1
                 corr_sizes[user].append(abs(len(new) - len(old)))

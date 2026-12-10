@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import csv
 import difflib
+import random
 import re
 import warnings
 from collections import Counter, defaultdict
@@ -189,6 +190,15 @@ def main() -> int:
         for a, b in combinations(ds, 2):
             pair_k1[(a, b)] += 1
 
+    # Permutation null: shuffle dict labels across all (k1, o_key, n_key) records
+    all_keys = [k for k, ds in k1_locus_dicts.items() for _ in ds]
+    all_dicts = [d for ds in k1_locus_dicts.values() for d in ds]
+    random.Random(42).shuffle(all_dicts)
+    null_map: dict[tuple[str, str, str], set[str]] = defaultdict(set)
+    for k, d in zip(all_keys, all_dicts):
+        null_map[k].add(d)
+    null_shared_k1 = sum(1 for ds in null_map.values() if len(ds) >= 2)
+
     shared_word = {k: sorted(ds) for k, ds in word_edit_dicts.items() if len(ds) >= 2}
     pair_word: Counter[tuple[str, str]] = Counter()
     for ds in shared_word.values():
@@ -224,7 +234,7 @@ def main() -> int:
         "## Summary",
         "",
         f"- `slp1_form_key` active: **{slp1_form_key is not None}**",
-        f"- Headword-anchored `(k1_norm, old_word, new_word)` shared across >= 2 dicts: **{len(shared_k1):,}** (across **{len(pair_k1):,}** dict pairs)",
+        f"- Headword-anchored `(k1_norm, old_word, new_word)` shared across >= 2 dicts: **{len(shared_k1):,}** (across **{len(pair_k1):,}** dict pairs; shuffled-dict null: **{null_shared_k1:,}**)",
         f"- Headword-free `(old_word, new_word)` (len >= 2) shared across >= 2 dicts: **{len(shared_word):,}** (across **{len(pair_word):,}** dict pairs)",
         f"- Character-level `(k1_norm, old_char, new_char)` shared across >= 2 dicts: **{len(shared_char):,}** (across **{len(pair_char):,}** dict pairs)",
         f"- Fuzzy `k1` (edit-dist <= 1) `(k1_fuzzy, old_word, new_word)`: **{len(shared_k1) + fuzzy_k1_loci:,}** (across **{len(pair_k1 | fuzzy_k1_pairs):,}** dict pairs)",
