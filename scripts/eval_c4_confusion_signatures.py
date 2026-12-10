@@ -109,7 +109,10 @@ def main() -> int:
         "| Dict | Total Subs | Split-Half Cosine | Top 3 Pairs |",
         "| :--- | ---: | ---: | :--- |",
     ])
-    top_dicts = sorted(dict_pairs.items(), key=lambda kv: sum(kv[1].values()), reverse=True)[:10]
+    top_dicts = [
+        (d, cnts) for d, cnts in sorted(dict_pairs.items(), key=lambda kv: sum(kv[1].values()), reverse=True)
+        if sum(cnts.values()) >= 30
+    ][:10]
     for d, cnts in top_dicts:
         top3 = ", ".join(f"`{o}->{n}` ({c})" for (o, n), c in cnts.most_common(3))
         sim = cosine_sim(dict_even[d], dict_odd[d])

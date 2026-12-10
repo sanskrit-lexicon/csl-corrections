@@ -35,6 +35,31 @@ class TestEvalScripts(unittest.TestCase):
             mod = importlib.import_module(mod_name)
             self.assertTrue(hasattr(mod, "main"), f"{mod_name} missing main()")
 
+    def test_eval_common_helpers(self) -> None:
+        sys.path.insert(0, str(REPO_ROOT / "scripts"))
+        from _eval_common import trim_common, wilson_ci
+
+        self.assertEqual(trim_common("abcXYZdef", "abcUVWdef"), ("XYZ", "UVW"))
+        self.assertEqual(trim_common("same", "same"), ("", ""))
+        lo, hi = wilson_ci(50, 100)
+        self.assertGreater(lo, 0.39)
+        self.assertLess(hi, 0.61)
+        self.assertEqual(wilson_ci(0, 0), (0.0, 0.0))
+
+    def test_chi2_and_lag1(self) -> None:
+        sys.path.insert(0, str(REPO_ROOT / "scripts"))
+        from eval_c1_locus_typology import chi2_cramers_v
+        from eval_c6_spatial_clustering import lag1_autocorr
+        from collections import Counter
+
+        chi2, df, v = chi2_cramers_v([[30, 0], [0, 30]])
+        self.assertAlmostEqual(chi2, 60.0, places=3)
+        self.assertEqual(df, 1)
+        self.assertAlmostEqual(v, 1.0, places=3)
+
+        r = lag1_autocorr(Counter({1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}))
+        self.assertGreater(r, 0.9)
+
 
 if __name__ == "__main__":
     unittest.main()
