@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import csv
 import difflib
+import math
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -53,13 +54,28 @@ def iter_rows():
                     yield parts[1].strip().lower(), parts[4], parts[5]
 
 
+def cosine_sim(a: Counter[tuple[str, str]], b: Counter[tuple[str, str]]) -> float:
+    keys = set(a.keys()) & set(b.keys())
+    num = sum(a[k] * b[k] for k in keys)
+    da = math.sqrt(sum(v * v for v in a.values()))
+    db = math.sqrt(sum(v * v for v in b.values()))
+    return num / (da * db) if (da > 0 and db > 0) else 0.0
+
+
 def main() -> int:
     dict_pairs: dict[str, Counter[tuple[str, str]]] = defaultdict(Counter)
+    dict_even: dict[str, Counter[tuple[str, str]]] = defaultdict(Counter)
+    dict_odd: dict[str, Counter[tuple[str, str]]] = defaultdict(Counter)
     global_pairs: Counter[tuple[str, str]] = Counter()
+    seen: set[tuple[str, str, str]] = set()
 
-    for d, old, new in iter_rows():
+    for idx, (d, old, new) in enumerate(iter_rows()):
         if not d or old == new:
             continue
+        key = (d, old, new)
+        if key in seen:
+            continue
+        seen.add(key)
         o_clean = TAG_RE.sub(" ", old).strip()
         n_clean = TAG_RE.sub(" ", new).strip()
         if not o_clean or not n_clean or o_clean == n_clean:
@@ -68,6 +84,10 @@ def main() -> int:
             if oc.strip() and nc.strip():
                 dict_pairs[d][(oc, nc)] += 1
                 global_pairs[(oc, nc)] += 1
+                if idx % 2 == 0:
+                    dict_even[d][(oc, nc)] += 1
+                else:
+                    dict_odd[d][(oc, nc)] += 1
 
     lines = [
         "# C4 — Reported-Error Character Confusion Signatures",
@@ -86,13 +106,14 @@ def main() -> int:
         "",
         "## Per-Dictionary Top Confusion Pairs (Top 10 Dicts)",
         "",
-        "| Dict | Total `<s>` Subs | Top 3 Pairs |",
-        "| :--- | ---: | :--- |",
+        "| Dict | Total Subs | Split-Half Cosine | Top 3 Pairs |",
+        "| :--- | ---: | ---: | :--- |",
     ])
     top_dicts = sorted(dict_pairs.items(), key=lambda kv: sum(kv[1].values()), reverse=True)[:10]
     for d, cnts in top_dicts:
         top3 = ", ".join(f"`{o}->{n}` ({c})" for (o, n), c in cnts.most_common(3))
-        lines.append(f"| `{d}` | {sum(cnts.values()):,} | {top3} |")
+        sim = cosine_sim(dict_even[d], dict_odd[d])
+        lines.append(f"| `{d}` | {sum(cnts.values()):,} | {sim:.3f} | {top3} |")
 
     OUT_MD.parent.mkdir(parents=True, exist_ok=True)
     OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
