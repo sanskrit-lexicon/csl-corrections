@@ -65,7 +65,10 @@ def main() -> int:
                 corr_tags[user][detect_tag_context(old)] += 1
                 corr_sizes[user].append(abs(len(new) - len(old)))
 
-    top_corrs = sorted(corr_dicts.items(), key=lambda kv: sum(kv[1].values()), reverse=True)[:15]
+    top_corrs = [
+        (cid, dc) for cid, dc in sorted(corr_dicts.items(), key=lambda kv: sum(kv[1].values()), reverse=True)
+        if sum(dc.values()) >= 30
+    ][:15]
 
     lines = [
         "# C5 — Corrector-Signature Stylometry Results",
