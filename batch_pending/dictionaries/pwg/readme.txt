@@ -16,3 +16,17 @@ This pwg/ path is named per the handoff text and carries pass records only.
   pass report: Uprava docs/REPORT_H3486_allvspwg_correction_queue_pass_04-09-2026.md ·
   issue: sanskrit-lexicon/csl-corrections#386 ·
   OxAlpha (opencode/z-ai/glm-5.3-flash) H3486
+
+---
+
+## ZDP — PWG W4 Vārttika composite split (2026-12-12)
+
+🔵 2026-12-12 · PWG W4 Vārttika composite split (issue160): 2042 safe sites
+(PR https://github.com/sanskrit-lexicon/PWG/pull/277) + 44 adjudicated
+irreducibles (PR https://github.com/sanskrit-lexicon/PWG/pull/278), combined
+into ONE pristine-base change file because the drain applies queued files in a
+single pass · validated: All records parsed by ET (xmllint --noout --valid rc=0)
+· base: c82bdaf875b2 (origin/main:v02/pwg/pwg.txt; sha256 430c910f…bb62166)
+· file: change_pwg_zdp_varttika.txt (2079 transactions; applies to the pristine
+base and reproduces the final text byte-for-byte) · SubQ Savant 1.4 Free
+(opencode-go/subq-savant-1.4-free)
