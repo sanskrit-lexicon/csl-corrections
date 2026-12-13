@@ -1,12 +1,13 @@
 # batch_pending — Cologne correction queue
 
-_Created: 12-07-2026 · Last updated: 01-12-2026_
+_Created: 12-07-2026 · Last updated: 13-12-2026_
 
 Staging area for validated csl-orig corrections awaiting the next monthly
 `/cologne-batch-pr`. Drained into `batch_YYYYMMDD/` when shipped. Empty = queue clear.
 
-Last drained: 2026-08-04 -> `batch_20260804` (csl-orig [PR #2884](https://github.com/sanskrit-lexicon/csl-orig/pull/2884), ap90 + mw72 + pwg, 57 changes).
-Previously: 2026-07-12 -> `batch_20260712` (csl-orig [PR #2879](https://github.com/sanskrit-lexicon/csl-orig/pull/2879)).
+Last drained: 2026-12-13 -> `batch_20261213` (csl-orig [PR #2927](https://github.com/sanskrit-lexicon/csl-orig/pull/2927), pw + pwg, 2,220 changes).
+Previously: 2026-08-04 -> `batch_20260804` (csl-orig [PR #2884](https://github.com/sanskrit-lexicon/csl-orig/pull/2884), ap90 + mw72 + pwg, 57 changes).
+Before that: 2026-07-12 -> `batch_20260712` (csl-orig [PR #2879](https://github.com/sanskrit-lexicon/csl-orig/pull/2879)).
 
 ## Durability (H2086) — mandatory
 
