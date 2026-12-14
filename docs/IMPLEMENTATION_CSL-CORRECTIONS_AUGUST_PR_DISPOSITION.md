@@ -7,7 +7,7 @@ _Dr. Mārcis Gasūns_
 Companion to
 [PLAN_CSL-CORRECTIONS_AUGUST_PR_DISPOSITION_2026-12.md](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/docs/PLAN_CSL-CORRECTIONS_AUGUST_PR_DISPOSITION_2026-12.md).
 
-## W1 — verify, packet, re-queue, hygiene drafts (DeepSeek, medium — retiered from GLM at mint)
+## W1 — verify, packet, re-queue, hygiene drafts (GLM, medium (glm-5.4) — re-tiered back 14-12-2026)
 
 1. Extract both August payloads read-only (`csl-orig` PR #2885/#2884 diffs
    and branch trees) without checking them into this repo's history.

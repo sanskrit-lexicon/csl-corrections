@@ -39,7 +39,7 @@ changes route through the monthly batch flow only.
 
 | Handoff slug | Model tier | Deliverable |
 |---|---|---|
-| `csl-corrections-august-pr-disposition` | DeepSeek (medium, retiered from GLM at mint 14-12-2026 — GLM lane DEAD) | CO-F1 verification + disposition packet for #2885/#2884 with per-change evidence; still-owed items entered into the `csl-corrections` queue for the next monthly batch; CC-F2 close-as-batched drafts for verified November daily issues |
+| `csl-corrections-august-pr-disposition` | GLM (medium, glm-5.4 — re-tiered back by MG ruling 14-12-2026) | CO-F1 verification + disposition packet for #2885/#2884 with per-change evidence; still-owed items entered into the `csl-corrections` queue for the next monthly batch; CC-F2 close-as-batched drafts for verified November daily issues |
 
 Later waves (not minted by this batch): the next monthly batch PR carrying
 still-owed items (standing cadence, hosts merge); eval-design continuation
