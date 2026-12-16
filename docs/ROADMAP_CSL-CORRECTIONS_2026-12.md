@@ -1,6 +1,6 @@
 # ROADMAP — csl-corrections (2026-12 window; csl-orig audit-only pair)
 
-_Created: 14-12-2026 · Last updated: 14-12-2026_
+_Created: 14-12-2026 · Last updated: 16-12-2026_
 
 _Dr. Mārcis Gasūns_
 
@@ -11,7 +11,7 @@ Nothing in this plan lands to `sanskrit-lexicon/csl-orig` directly.
 
 | Wave | Content | Gate / trigger | State |
 |---|---|---|---|
-| W1 | August PR disposition: verify #2885/#2884 vs queue + Dec batch, packet, re-queue still-owed, Nov-daily close drafts (CO-F1, CC-F2) | queued handoff launched by a human | 🟡 queued |
+| W1 | Compare [#2885](https://github.com/sanskrit-lexicon/csl-orig/pull/2885) and [#2884](https://github.com/sanskrit-lexicon/csl-orig/pull/2884) against the merged December batch [#2927](https://github.com/sanskrit-lexicon/csl-orig/pull/2927) | Both August PRs are open. Prepare a per-PR disposition and re-queue only items still owed on the consumer side | 🟡 Consumer-side review pending; no direct csl-orig change |
 | Batch | Next monthly batch PR carrying still-owed items + queued ZDP split | standing monthly cadence; hosts merge | ⏸ standing cadence |
 | Lane | Eval-design continuation C3–C5 (CC-F1) | standing bounded lane | ⏸ standing |
 | Human | Nearest-root audit sample review (CO-F2) | human reviewer marks the sample | ⏸ external-input |
