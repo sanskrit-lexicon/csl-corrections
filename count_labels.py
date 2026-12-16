@@ -10,7 +10,7 @@ def fetch_issues_with_label(label, state='all'):
     page = 1
     while True:
         r = subprocess.run(
-            ['gh', 'api', f'repos/{ORG}/{REPO}/issues',
+            ['gh', 'api', '-X', 'GET', f'repos/{ORG}/{REPO}/issues',
              '-f', f'state={state}', '-f', f'labels={label}',
              '-f', 'per_page=100', '-f', f'page={page}',
              '--jq', '[.[] | {number:.number, state:.state}]'],
