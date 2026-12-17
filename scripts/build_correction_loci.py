@@ -11,20 +11,18 @@ Columns:
     dict, L, pc_page, pc_col, k1, k2, line, batch, batch_date, process,
     directive, tag_context, old, new
 
-Scope: every change_*.txt under batch_*/ and batches/*/ (35 files as of
-2026-07-07). The daily/ CFR stream is layer 5.2 and deliberately NOT
+Scope: every change_*.txt under batch_*/ and batches/*/ (47 files as of
+2026-12-17). The daily/ CFR stream is layer 5.2 and deliberately NOT
 processed here. csl-orig is never touched.
 
-Census notes (measured 2026-07-07, frozen in --selftest):
+Census notes (measured 2026-12-17, frozen in --selftest):
   - 39,606 meta-headers `; <L>...<pc>...`, 100% carrying <pc>.
-  - 39,540 records = 39,536 old->new pairs + 4 old->del pairs (all four
-    del in batch_20260626/dictionaries/stc/). The memo §1 figure 39,544
-    counted the 4 del lines in addition to their own old lines; the
-    honest record count is 39,540.
-  - Header/record delta of 66 = 75 commented-out records in
-    batch_20240623/change_1.txt (headers present, directives `;`-disabled)
-    minus 1 headerless `; None` record in batch_20250418 ap minus 8
-    headerless records in batch_20260626 stc.
+  - 63,650 records = 63,592 new + 4 del + 54 ins (all four del in
+    batch_20260626/dictionaries/stc/; all 54 ins in batch_20260804).
+  - 24,119 records without <pc>: 21,817 headerless MW rows in the
+    batch_20260804 markup changes, 2,079 headerless pwg rows in
+    batch_20261213, 141 pw rows (batch_20261213 link splitting), plus
+    1 ap + 18 ap90 + 54 mw72 + 1 pwg (batch_20260804) + 8 stc.
   - batch_20240623/change_1.txt sits at the batch root without a
     dictionaries/ folder; its readme_install.txt shows it is MW.
 
@@ -186,16 +184,16 @@ def parse_file(path):
     return rows, headers_seen, headers_with_pc
 
 
-EXPECTED = {  # census snapshot 2026-08-28 (G14 bump) — update when new batches land
-    'files': 46,
-    'rows': 61571,
+EXPECTED = {  # census snapshot 2026-12-17 (H3477 bump) — update when new batches land
+    'files': 47,
+    'rows': 63650,
     'headers': 39606,
-    'new': 61513,
+    'new': 63592,
     'del': 4,
     'ins': 54,
     'bor_bulk': 21990,
     'lrv_markhom_bulk': 8063,
-    'rows_without_pc': 22040,  # 1 ap + 18 ap90 + 21817 mw (batch_pending bulk) + 54 mw72 + 1 pwg + 8 stc
+    'rows_without_pc': 24119,  # 1 ap + 18 ap90 + 21817 mw (batch_20260804 markup changes) + 54 mw72 + 141 pw + 2080 pwg + 8 stc
 }
 
 
