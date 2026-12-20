@@ -1,6 +1,6 @@
 # C2 — Two-Process Correction Dynamics Results
 
-Source: `data\derived\correction_loci.tsv` (recomputable via `python scripts/eval_c2_dynamics.py`).
+Source: `data/derived/correction_loci.tsv` (recomputable via `python scripts/eval_c2_dynamics.py`).
 
 ## Two-Process Summary
 

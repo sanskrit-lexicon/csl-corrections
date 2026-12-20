@@ -1,6 +1,6 @@
 # C6 — Intra-Edition Spatial Clustering Results
 
-Source: `data\derived\correction_loci.tsv` (recomputable via `python scripts/eval_c6_spatial_clustering.py`).
+Source: `data/derived/correction_loci.tsv` (recomputable via `python scripts/eval_c6_spatial_clustering.py`).
 
 ## Lag-1 Page Autocorrelation (Human vs Bulk Control, dicts with >= 50 paged records)
 

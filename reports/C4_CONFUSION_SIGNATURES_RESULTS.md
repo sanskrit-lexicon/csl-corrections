@@ -1,6 +1,6 @@
 # C4 — Reported-Error Character Confusion Signatures
 
-Source: `data\derived\correction_loci.tsv` (`tag_context == 's'`, recomputable via `python scripts/eval_c4_confusion_signatures.py`).
+Source: `data/derived/correction_loci.tsv` (`tag_context == 's'`, recomputable via `python scripts/eval_c4_confusion_signatures.py`).
 
 ## Global Top 15 Confusion Pairs
 

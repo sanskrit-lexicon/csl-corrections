@@ -1,6 +1,6 @@
 # C1 — Locus-Resolved Error Typology Results
 
-Source: `data\derived\correction_loci.tsv` (recomputable via `python scripts/eval_c1_locus_typology.py`).
+Source: `data/derived/correction_loci.tsv` (recomputable via `python scripts/eval_c1_locus_typology.py`).
 
 ## Process Split
 
