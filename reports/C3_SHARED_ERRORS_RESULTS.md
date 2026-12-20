@@ -5,10 +5,10 @@ Recomputable via `python scripts/eval_c3_shared_errors.py`.
 ## Summary
 
 - `slp1_form_key` active: **False**
-- Headword-anchored `(k1_norm, old_word, new_word)` shared across >= 2 dicts: **346** (across **85** dict pairs; shuffled-dict null: **306**)
-- Headword-free `(old_word, new_word)` (len >= 2) shared across >= 2 dicts: **67** (across **100** dict pairs)
+- Headword-anchored `(k1_norm, old_word, new_word)` shared across >= 2 dicts: **344** (across **81** dict pairs; shuffled-dict null: **288**)
+- Headword-free `(old_word, new_word)` (len >= 2) shared across >= 2 dicts: **66** (across **99** dict pairs)
 - Character-level `(k1_norm, old_char, new_char)` shared across >= 2 dicts: **9** (across **3** dict pairs)
-- Fuzzy `k1` (edit-dist <= 1) `(k1_fuzzy, old_word, new_word)`: **1,066** (across **114** dict pairs)
+- Fuzzy `k1` (edit-dist <= 1) `(k1_fuzzy, old_word, new_word)`: **1,049** (across **110** dict pairs)
 
 ## Top Dictionary Pairs (Headword-Anchored)
 
@@ -49,23 +49,3 @@ Recomputable via `python scripts/eval_c3_shared_errors.py`.
 | `skd` | `yat` | 3 |
 | `bur` | `pd` | 3 |
 | `bur` | `ccs` | 3 |
-
-## csl-atlas Full-Dictionary Shared Typo Counts
-
-| dict_a | dict_b | shared_anomalies | shared_doublets |
-| --- | --- | --- | --- |
-| MW | PW | 12113 | 11506 |
-| PW | PWG | 9451 | 8685 |
-| MW | PWG | 8195 | 7714 |
-| MW | MW72 | 5335 | 4992 |
-| MW72 | PWG | 2977 | 2647 |
-| MW72 | PW | 2787 | 2485 |
-| AP | MW | 3466 | 2302 |
-| LRV | MW | 1595 | 1412 |
-| MW | VCP | 1618 | 1365 |
-| CAE | PW | 1674 | 1304 |
-| SHS | WIL | 2169 | 1270 |
-| MW | STC | 1809 | 1242 |
-| CAE | MW | 1440 | 1133 |
-| AP | AP90 | 6998 | 1119 |
-| PWG | VCP | 1145 | 966 |

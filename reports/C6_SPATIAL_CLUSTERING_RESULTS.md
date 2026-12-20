@@ -19,7 +19,7 @@ Source: `data\derived\correction_loci.tsv` (recomputable via `python scripts/eva
 
 | Process | Column | Records |
 | :--- | :--- | ---: |
-| `human` | `none` | 22,105 |
+| `human` | `none` | 24,184 |
 | `human` | `b` | 1,814 |
 | `human` | `a` | 1,781 |
 | `human` | `2` | 1,554 |
