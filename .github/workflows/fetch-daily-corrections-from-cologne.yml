@@ -3,7 +3,15 @@ name: Fetch Daily Corrections from Cologne
 on:
   schedule:
     - cron: '0 0 * * *'
+    # H9286 (23-12-2026): the Cologne server has answered HTTP 500 inside the
+    # ~03-13 UTC window since 12-01 while serving 200 later in the day (22+
+    # red runs, December lost). The second slot retries the same date after
+    # the window; every step below is idempotent across the two runs.
+    - cron: '0 12 * * *'
   workflow_dispatch:
+  concurrency:
+    group: daily-corrections-fetch
+    cancel-in-progress: false
 
 jobs:
   fetch-and-commit:
@@ -50,7 +58,10 @@ jobs:
         if: success()
         run: |
           CORRECTION_FILE="daily/${{ steps.date.outputs.date }}/correctionform-${{ steps.date.outputs.date }}.txt"
-          if [ -s "$CORRECTION_FILE" ]; then
+          # H9286 policy (a) (MG 23-12, GTD ZR12): cfr_adj.py now filters
+          # blank/spam submissions from the human-facing file, so a
+          # junk-only day has no 'Case' blocks — no issue for it.
+          if [ -s "$CORRECTION_FILE" ] && grep -q '^Case ' "$CORRECTION_FILE"; then
             TITLE="Daily Corrections - ${{ steps.date.outputs.date_formatted }}"
             EXISTING=$(curl -s "https://api.github.com/repos/${{ github.repository }}/issues?state=all&labels=daily-corrections" \
               -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
@@ -68,5 +79,5 @@ jobs:
               echo "Created issue: $TITLE"
             fi
           else
-            echo "No corrections to create issue for"
+            echo "No genuine corrections (empty day, or blank/spam-only day after the policy-(a) filter) - no issue"
           fi
