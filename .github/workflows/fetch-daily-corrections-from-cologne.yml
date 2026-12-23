@@ -9,9 +9,10 @@ on:
     # the window; every step below is idempotent across the two runs.
     - cron: '0 12 * * *'
   workflow_dispatch:
-  concurrency:
-    group: daily-corrections-fetch
-    cancel-in-progress: false
+
+concurrency:
+  group: daily-corrections-fetch
+  cancel-in-progress: false
 
 jobs:
   fetch-and-commit:
