@@ -25,6 +25,79 @@ funderburkjim@gmail.com Oct 18, 2014: Use 'dictionaries' subdirectory.
 from __future__ import print_function
 import re,sys,os
 
+# Dec 23, 2026 (H9286, policy (a) GTD ZR12, MG ruling): the human-facing
+# correctionform output drops junk submissions — the Cologne form accepts
+# fully-empty submits (12-02/03/11/17-2026: timestamp-only rows) and spam-bot
+# rows (25-11-2026: 8 porn-link rows). The raw cfr-<date>.tsv and cfr_ab.tsv
+# stay untouched: the filter is presentation-only, never data loss.
+JUNK_URL_RE = re.compile(r'https?://|www\.|<a\s+href', re.IGNORECASE)
+
+def is_blank_submission(rec):
+ """ Every content field empty -> a form artifact, not a correction. """
+ return not any((rec.dict, rec.lnum, rec.hw, rec.old, rec.new, rec.comment))
+
+def is_url_junk_submission(rec):
+ """ URLs in the dictionary/headword/line fields are spam payload. """
+ return bool(JUNK_URL_RE.search(' '.join((rec.dict, rec.lnum, rec.hw))))
+
+def payload_key(rec):
+ """ Content identity for exact-duplicate dedupe (time excluded). """
+ return (rec.dict, rec.lnum, rec.hw, rec.old, rec.new, rec.comment,
+         rec.useradj)
+
+def public_recs(recs):
+ """ Filtered view for the human-facing correctionform files.
+
+     Drops blank and URL-junk submissions, collapses exact duplicate
+     payloads (bots resubmit the same form), keeps submission order.
+     Returns (filtered_recs, nblank, njunk, ndup).
+ """
+ out = []
+ seen = set()
+ nblank = njunk = ndup = 0
+ for rec in recs:
+  if is_blank_submission(rec):
+   nblank = nblank + 1
+   continue
+  if is_url_junk_submission(rec):
+   njunk = njunk + 1
+   continue
+  key = payload_key(rec)
+  if key in seen:
+   ndup = ndup + 1
+   continue
+  seen.add(key)
+  out.append(rec)
+ return out, nblank, njunk, ndup
+
+def selftest():
+ """ Synthetic end-to-end check of the policy-(a) filter. Exit 0 = pass. """
+ import tempfile, shutil
+ lines = ["Which Dictionary?\tWhich L code?\tHeadword\tOld \tNew\tComment\tYour Email Address",
+  "12/01/2026 10:00:00\t\t\t\t\t\t\t",                    # blank submit
+  "12/01/2026 10:01:00\txxx www.spam.example\tL1\thw\told\tnew\tc\ts@example.com:PENDING",
+  "12/01/2026 10:02:00\tMW\t239709\tsavyeSTha\told\tnew\tc\tsrhodes@example.com:PENDING",
+  "12/01/2026 10:03:00\tMW\t239709\tsavyeSTha\told\tnew\tc\tsrhodes@example.com:PENDING",
+  "12/01/2026 10:04:00\tAP90\t029a\tatandrita\t-\t-\tmeaning\tsanaatani@example.com:PENDING",
+ ]
+ d = tempfile.mkdtemp()
+ cwd = os.getcwd()
+ try:
+  os.chdir(d)  # generate_output() writes dictionaries/ relative to CWD
+  with open('c.tsv', 'w') as f:
+   f.write('\n'.join(lines) + '\n')
+  adjust('c.tsv', 'correctionform.txt')
+  with open('correctionform.txt') as f:
+   text = f.read()
+  cases = text.count('Case ')
+  assert 'www.spam.example' not in text, 'URL junk reached the public file'
+  assert cases == 2, 'expected 2 public cases (dup collapsed), got %s' % cases
+  assert '1 correction records' not in text  # header counts post-filter
+  print('selftest: PASS (blank+url-junk dropped, duplicate collapsed, 2 cases)')
+ finally:
+  os.chdir(cwd)
+  shutil.rmtree(d, ignore_errors=True)
+
 def oneline(x):
  parts = re.split(r'[\r\n]',x)
  y = ' '.join(parts)
@@ -259,10 +332,6 @@ def adjust(filein,fileout):
     continue  # skip header line
   rec = CFR(line,n)
   recsin.append(rec)
-  d = rec.dict.upper()
-  if d not in dictmap:
-   dictmap[d] = []
-  dictmap[d].append(rec)
  #print('check: dictmap keys=',dictmap.keys())
  f.close()
 
@@ -274,6 +343,19 @@ def adjust(filein,fileout):
   out = "%s,%s,%s" %(rec.sorttime,rec.n,rec.lnum)
   rec.case = rec.n  # new
   rec.n = j+1
+ # Dec 23, 2026 (H9286): policy (a) filter before any human-facing output.
+ # The raw TSV is never modified; cfr_ab.tsv (via update_cfr_ab.py) also
+ # reads the raw files, so the audit trail keeps every submission.
+ recs, nblank, njunk, ndup = public_recs(recs)
+ if nblank or njunk or ndup:
+  print("policy (a) filter: dropped %s blank, %s url-junk, %s duplicate submission(s)"
+        % (nblank, njunk, ndup))
+ dictmap = {}
+ for rec in recs:
+  d = rec.dict.upper()
+  if d not in dictmap:
+   dictmap[d] = []
+  dictmap[d].append(rec)
  knowndicts = ["AE","AP","AP90","BEN","BHS","BOR","BUR","CAE","CCS",
   "GRA","MW","MW72","PUI","PW","PWG",
   "SCH","SHS","SKD","STC","VCP","VEI","WIL","GST","PD","MD",
@@ -307,6 +389,9 @@ def adjust(filein,fileout):
 
 #-----------------------------------------------------
 if __name__=="__main__":
+ if "--selftest" in sys.argv[1:]:
+  selftest()
+  sys.exit(0)
  filein = sys.argv[1]
  fileout = sys.argv[2]
  ndata = validate_tsv(filein)

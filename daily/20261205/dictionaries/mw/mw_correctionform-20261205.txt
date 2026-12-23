@@ -1,0 +1,17 @@
+Sanskrit Lexicon Correction Form History for MW
+As of December 23, 2026
+2 correction records, with 2 PENDING
+
+Case 3: 12/05/2026 dict=MW, L=160334, hw=mahāmanas, user=jc
+old = (mahā-)
+new = (mahā́-)
+comment = Typo: OCR has missed the acute accent,
+status = PENDING
+------------------------------------------------------------------------
+
+Case 2: 12/05/2026 dict=MW, L=  , hw=Aham, user=
+old = 
+new = 
+status = PENDING
+------------------------------------------------------------------------
+

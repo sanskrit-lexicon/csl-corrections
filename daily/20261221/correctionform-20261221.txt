@@ -1,0 +1,23 @@
+Sanskrit Lexicon Correction Form History
+As of December 23, 2026
+3 correction records, with 3 PENDING
+
+Case 6: 12/21/2026 dict=MW, L=139285, hw=prāgāyata, user=srhodes
+old = east ward
+new = eastward
+status = PENDING
+------------------------------------------------------------------------
+
+Case 5: 12/21/2026 dict=MW, L=242869, hw=sāratva, user=srhodes
+old = man point
+new = main point
+status = PENDING
+------------------------------------------------------------------------
+
+Case 2: 12/21/2026 dict=MW, L=239709, hw=savyeṣṭha, user=srhodes
+old = (= savya-ṣṭha)
+new = (= savya-ṣṭhā)
+comment = Typo – This is a suggested Print Change in order to match the actual Headword Listing by MW, which is being cited here! There is no sense in citing a word-form that does not exist!
+status = PENDING
+------------------------------------------------------------------------
+
