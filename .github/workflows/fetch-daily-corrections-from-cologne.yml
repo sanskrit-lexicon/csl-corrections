@@ -16,7 +16,10 @@ concurrency:
 
 jobs:
   fetch-and-commit:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, csl-fetch]
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
