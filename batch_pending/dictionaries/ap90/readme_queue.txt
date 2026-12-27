@@ -13,3 +13,16 @@
 - if csl-orig PR #2884 has MERGED, delete this file (the change is upstream).
   If this copy ships in a new batch, strip its '; requeue-of:' header line.
 - disposition packet: docs/AUGUST_PR_DISPOSITION_PACKET_2026-12-27.md
+
+# ap90 corrections from Daily Corrections (27-12-2026) - change_ap90_3.txt
+
+- 4 records.
+- in each entry the printed page has the corrected reading, so the error is in the
+  digitization, not in the book:
+  L19325      p. 0720-a    pirpIMta -> piparti (csl-corrections#524)
+  L28783      p. 1074-c    snigDasaMhatanasya -> snigDasaMhananasya (csl-corrections#472)
+  L29765      p. 1106-b    saMpranyase'tiTiM -> saMmanyase'tiTiM (csl-corrections#518)
+- validated 27-12-2026 against csl-orig main 6fc1ae96 (dry-apply: 0 failed).
+  The XML gate was NOT run; it runs at drain time.
+- drain-time rule: re-verify against the delivery base first -
+      python scripts/august_disposition_audit.py dry-apply --main ap90=<ap90.txt at origin/main>

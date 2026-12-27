@@ -1,0 +1,15 @@
+; shs: errors of the digitization reported in Daily Corrections, 27-12-2026
+; every reading checked against the printed page; see readme_queue.txt
+; Bosterity -> Posterity, p. 192-a (csl-corrections#403)
+44817 old {#kulasantati#}¦ f. ({#-tiH#}) Bosterity, descendants. E. {#kula#}, and {#santati#} continuance.
+44817 new {#kulasantati#}¦ f. ({#-tiH#}) Posterity, descendants. E. {#kula#}, and {#santati#} continuance.
+; kulmAzABimuta -> kulmAzABisuta, p. 193-a (csl-corrections#405)
+45064 old <L>11006<pc>193-a<k1>kulmAzABimuta<k2>kulmAzABimuta
+45064 new <L>11006<pc>193-a<k1>kulmAzABisuta<k2>kulmAzABisuta
+45065 old {#kulmAzABimuta#}¦ n. ({#-taM#}) Sour gruel. See {#kulmAsa#}.
+45065 new {#kulmAzABisuta#}¦ n. ({#-taM#}) Sour gruel. See {#kulmAsa#}.
+; kumumADipa -> kusumADipa, p. 195-a (csl-corrections#420)
+45521 old <L>11113<pc>195-a<k1>kumumADipa<k2>kumumADipa
+45521 new <L>11113<pc>195-a<k1>kusumADipa<k2>kusumADipa
+45522 old {#kumumADipa#}¦ m. ({#-paH#}) The champa, a tree which bears a yellow fragrant
+45522 new {#kusumADipa#}¦ m. ({#-paH#}) The champa, a tree which bears a yellow fragrant

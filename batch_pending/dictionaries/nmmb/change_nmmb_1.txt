@@ -1,0 +1,8 @@
+; nmmb: errors of the digitization reported in Daily Corrections, 27-12-2026
+; two stray spaces in the list of synonyms; see readme_queue.txt
+; <syns> vinetf -> <syns>vinetf
+286 old <eid>68<syns> vinetf-puM,viGnarAja-puM,mudira-puM,modakASana-puM
+286 new <eid>68<syns>vinetf-puM,viGnarAja-puM,mudira-puM,modakASana-puM
+; , apPala -> ,apPala
+1073 old <eid>298<syns>nArikela-puM,lANgalin-puM,dAkziRAtya-puM, apPala-puM,abAla-puM,sutaNga-puM,kfcCrakesara-puM
+1073 new <eid>298<syns>nArikela-puM,lANgalin-puM,dAkziRAtya-puM,apPala-puM,abAla-puM,sutaNga-puM,kfcCrakesara-puM
