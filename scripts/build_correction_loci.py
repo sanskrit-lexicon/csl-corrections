@@ -15,6 +15,13 @@ Scope: every change_*.txt under batch_*/ and batches/*/ (47 files as of
 2026-12-17). The daily/ CFR stream is layer 5.2 and deliberately NOT
 processed here. csl-orig is never touched.
 
+Re-queue copies (H9009, 27-12-2026): a change file whose header carries a
+``; requeue-of: <dated change file>`` line is a queue copy of records already
+censused under that dated batch (a shipped batch PR that went stale and was
+re-queued). It is SKIPPED, so a correction is counted once and keeps its
+original batch/batch_date. Strip the header when the re-queued copy becomes
+the shipped record of a new batch (the /cologne-batch-pr drain).
+
 Census notes (measured 2026-12-17, frozen in --selftest):
   - 39,606 meta-headers `; <L>...<pc>...`, 100% carrying <pc>.
   - 63,650 records = 63,592 new + 4 del + 54 ins (all four del in
@@ -64,7 +71,10 @@ SEPARATOR_RE = re.compile(r'^;-{10,}')
 TAG_RE = re.compile(r'<(/?)([A-Za-z][A-Za-z0-9]*)([^>]*)>')
 
 
-def find_change_files():
+REQUEUE_MARK = '; requeue-of: '
+
+
+def all_change_files():
     files = []
     for top in sorted(REPO.glob('batch_*')):
         if top.is_dir():
@@ -75,6 +85,25 @@ def find_change_files():
             if sub.is_dir():
                 files.extend(sorted(sub.rglob('change_*.txt')))
     return files
+
+
+def is_requeue(path):
+    """True for a queue copy of an already-censused change file (header mark)."""
+    try:
+        with open(path, encoding='utf-8') as f:
+            for _ in range(12):
+                line = f.readline()
+                if not line:
+                    return False
+                if line.startswith(REQUEUE_MARK):
+                    return True
+    except OSError:
+        return False
+    return False
+
+
+def find_change_files():
+    return [p for p in all_change_files() if not is_requeue(p)]
 
 
 def batch_of(rel):
@@ -194,6 +223,7 @@ EXPECTED = {  # census snapshot 2026-12-17 (H3477 bump) — update when new batc
     'bor_bulk': 21990,
     'lrv_markhom_bulk': 8063,
     'rows_without_pc': 24119,  # 1 ap + 18 ap90 + 21817 mw (batch_20260804 markup changes) + 54 mw72 + 141 pw + 2080 pwg + 8 stc
+    'requeue_skipped': 7,  # H9009: August 2026 re-queue copies (mw x2, mw72 x3, ap90, pwg)
 }
 
 
@@ -225,6 +255,8 @@ def main():
     print(f'meta-headers        : {headers} ({headers_pc} with <pc>)')
     print(f'directives          : new={n_new} del={n_del} ins={n_ins}')
     print(f'rows without <pc>   : {no_pc}')
+    requeues = [p for p in all_change_files() if is_requeue(p)]
+    print(f're-queue copies skipped: {len(requeues)}')
     counts = {}
     for r in all_rows:
         key = (r[0], r[9])
@@ -245,6 +277,7 @@ def main():
             'lrv_markhom_bulk': per_file.get(
                 'batch_20250418/dictionaries/lrv/markhom/change_lrv_1.txt', 0),
             'rows_without_pc': no_pc,
+            'requeue_skipped': len(requeues),
         }
         failed = [k for k in EXPECTED if got[k] != EXPECTED[k]]
         assert headers_pc == headers, \

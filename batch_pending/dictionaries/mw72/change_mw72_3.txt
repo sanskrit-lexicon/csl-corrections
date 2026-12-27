@@ -1,0 +1,10 @@
+; requeue-of: batch_20260804/dictionaries/mw72/change_mw72_3.txt
+; H9009 27-12-2026 re-queued from csl-orig PR #2884 (open since 2026-08-04) — records re-verified against csl-orig main 6fc1ae96; see readme_queue.txt next to this file
+; COLOGNE#178 residual / H1523: dattiya third form on L=21818 (dattika, dattiya, and dattila)
+; Note: change_mw72_2 already inserts 21818.1=dattila; this uses 21818.2
+157919 old <LEND>
+157919 ins <L>21818.2<pc>0399-c<k1>dattiya<k2>dattiya
+157919 old <LEND>
+157919 ins {{Lbody=21818}}
+157919 old <LEND>
+157919 ins <LEND>

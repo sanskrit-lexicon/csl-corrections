@@ -1,0 +1,42 @@
+; requeue-of: batch_20260804/dictionaries/mw/change_mw_2.txt
+; H9009 27-12-2026 re-queued from csl-orig PR #2885 (open since 2026-08-04) — records re-verified against csl-orig main 6fc1ae96; see readme_queue.txt next to this file
+308876 old <s>dAsa—mi˚trAyaRa</s> & <s>dAsa—mi˚tri</s>, ¦ <lex>m.</lex> descendant of <s1>Dāsa-mitra</s1> (<s>-Bakta</s> <lex type="phw">n.</lex> the district inhabited by them <ab>g.</ab> <s>EzukAry-Adi</s>)<info phwchild="91949.2"/><info lex="m"/>
+308876 new <s>dAsa—mi˚trAyaRa</s> & <s>dAsa—mi˚tri</s>, ¦ <lex>m.</lex> descendant of <s1>Dāsa-mitra</s1> (<s>-Bakta</s> <lex type="phw">n.</lex> the district inhabited by them <ab>g.</ab> <s>EzukAry-Adi</s>)<info phwchild="91950"/><info phwchild="91950.1"/><info lex="m"/>
+308885 old <s>dAsa—mi˚tri—Bakta</s> ¦ <lex>n.</lex>, the district inhabited by descendants of <s>dAsa-mitra</s>, <ab>g.</ab> <s>EzukAry-Adi</s><info phwparent="91949.1,dAsamitri"/><info lex="n"/>
+308885 new <s>dAsa—mi˚tri—Bakta</s> ¦ <lex>n.</lex>, the district inhabited by descendants of <s>dAsa-mitra</s>, <ab>g.</ab> <s>EzukAry-Adi</s><info phwparent="91949,dAsamitri"/><info lex="n"/>
+313473 old <s>duH—sampAda</s> (<ls>Daś.</ls>) and <s>duH—sampA˚dya</s> (<ls>Śaṃk.</ls>, <s>-tva</s> <lex type="phw">n.</lex>), ¦ <lex>mfn.</lex> <ab n="difficult">d˚</ab> to be attained or arrived at.<info phwchild="93353.1"/><info lex="m:f:n"/>
+313473 new <s>duH—sampAda</s> (<ls>Daś.</ls>) and <s>duH—sampA˚dya</s> (<ls>Śaṃk.</ls>, <s>-tva</s> <lex type="phw">n.</lex>), ¦ <lex>mfn.</lex> <ab n="difficult">d˚</ab> to be attained or arrived at.<info phwchild="93354"/><info phwchild="93354.1"/><info lex="m:f:n"/>
+313482 old <s>duH—sampA˚dya—tva</s> ¦ <lex>n.</lex><info phwparent="933543.1duHsampAdya"/><info lex="n"/>
+313482 new <s>duH—sampA˚dya—tva</s> ¦ <lex>n.</lex><info phwparent="93353,duHsampAdya"/><info lex="n"/>
+315205 old <s>dur—gAQa</s> (<ls>Hariv.</ls>), <s>dur—gADa</s> (<ls>Suśr.</ls>), and <s>dur—gAhya</s> (<s>-tva</s> <lex type="phw">n.</lex>, <ls>Pañc. i, 317</ls>), ¦ <lex>mfn.</lex> unfathomable.<info lex="m:f:n"/>
+315205 new <s>dur—gAQa</s> (<ls>Hariv.</ls>), <s>dur—gADa</s> (<ls>Suśr.</ls>), and <s>dur—gAhya</s> (<s>-tva</s> <lex type="phw">n.</lex>, <ls>Pañc. i, 317</ls>), ¦ <lex>mfn.</lex> unfathomable.<info phwchild="93906.1"/><info lex="m:f:n"/>
+315211 old <s>dur—gAhya—tva</s> ¦ <lex>n.</lex>, <ls>Pañc. i, 317</ls><info phwparent="93904.2,durgAhya"/><info lex="n"/>
+315211 new <s>dur—gAhya—tva</s> ¦ <lex>n.</lex>, <ls>Pañc. i, 317</ls><info phwparent="93904,durgAhya"/><info lex="n"/>
+422891 old <s>purA—vftta—kaTA</s> ¦ <lex>f.</lex> an old story or legend, <ls>Hit.</ls> (also <s>˚ttA<srs/>KyAna</s> <lex type="phw">n.</lex>, <ls>W.</ls> <pb n="635,1"/>; <s>˚ttA<srs/>KyAna-kaTana</s> <lex type="phw">n.</lex> telling old stories, <ls>MW.</ls>)<info phwchild="125901.2"/><info phwchild="125901.3"/><info lex="f"/>
+422891 new <s>purA—vftta—kaTA</s> ¦ <lex>f.</lex> an old story or legend, <ls>Hit.</ls> (also <s>˚ttA<srs/>KyAna</s> <lex type="phw">n.</lex>, <ls>W.</ls> <pb n="635,1"/>; <s>˚ttA<srs/>KyAna-kaTana</s> <lex type="phw">n.</lex> telling old stories, <ls>MW.</ls>)<info phwchild="125979.1"/><info phwchild="125979.2"/><info lex="f"/>
+451340 old ¦ often translatable adverbially = <ab>ibc.</ab> (<ab>cf.</ab> below) and (<s>am</s> <lex type="phw">ind.</lex>) firstly, at first, for the first time<info phwchild="134516.1"/><info lex="inh"/>
+451340 new ¦ often translatable adverbially = <ab>ibc.</ab> (<ab>cf.</ab> below) and (<s>am</s> <lex type="phw">ind.</lex>) firstly, at first, for the first time<info lex="inh"/>
+482387 old <s>bahu—vAra</s> or <s>bahu—vAraka</s>, ¦ <lex>m.</lex> <bot>Cordia Myxa</bot>, <ls>Bhpr.</ls><info lex="m"/>
+482387 new <s>bahu—vAra</s> or <s>bahu—vAraka</s>, ¦ <lex>m.</lex> <bot>Cordia Myxa</bot>, <ls>Bhpr.</ls><info phwchild="143858.1"/><info lex="m"/>
+482393 old <s>bahu—vAraka-Pala</s> ¦ <lex>n.</lex>, fruit of <bot>Cordia Myxa</bot>, <ls>Kull.</ls><info phwparent="143858,bahuvAraka"/><info lex="n"/>
+482393 new <s>bahu—vAraka-Pala</s> ¦ <lex>n.</lex>, fruit of <bot>Cordia Myxa</bot>, <ls>Kull.</ls><info phwparent="143857,bahuvAraka"/><info lex="n"/>
+496176 old <div n="P"/> a wave, <ls>Naiṣ.</ls><info lex="f"/>
+496176 new <div n="P"/> a wave, <ls>Naiṣ.</ls><info phwchild="148012"/><info lex="f"/>
+523155 old <s>maDya—rAtrO</s> ¦ <lex>ind.</lex>, at midnight<info phwparent="156424,maDyarAtri"/><info lex="ind"/>
+523155 new <s>maDya—rAtrO</s> ¦ <lex>ind.</lex>, at midnight<info phwparent="156423,maDyarAtri"/><info lex="ind"/>
+560203 old <s>meWi</s> and <s>meWI</s>, ¦ <ab>v.l.</ab> for <s>meQI</s>, <s>meTi</s>, and <s>meTI</s>.
+560203 new <s>meWi</s> and <s>meWI</s>, ¦ <ab>v.l.</ab> for <s>meQI</s>, <s>meTi</s>, and <s>meTI</s>.<info phwparent="167783,meWi"/>
+560221 old <s>meQI</s> ¦ <lex>f.</lex> = <s>meTi</s>, <s>meTI</s>, <ab>q.v.</ab><info lex="f"/>
+560221 new <s>meQI</s> ¦ <lex>f.</lex> = <s>meTi</s>, <s>meTI</s>, <ab>q.v.</ab><info phwparent="167783,meQI"/><info lex="f"/>
+560224 old <s>meQI—BUta</s> ¦ <lex>mfn.</lex> being the central point round which everything turns, <ls>BhP.</ls><info lex="m:f:n"/>
+560224 new <s>meQI—BUta</s> ¦ <lex>mfn.</lex> being the central point round which everything turns, <ls>BhP.</ls><info phwparent="167783,meQIBUta"/><info lex="m:f:n"/>
+560323 old <s>meTI</s> ¦ See <s>meTi</s><info lex="f"/><info hui="b"/>
+560323 new <s>meTI</s> ¦ See <s>meTi</s><info phwparent="167783,meTI"/><info lex="f"/><info hui="b"/>
+560326 old ¦ See <s>meTi</s><info lex="f"/>
+560326 new ¦ See <s>meTi</s><info phwparent="167785,meTI"/><info lex="f"/>
+560833 old ¦ See <s>meTi</s><info lex="f"/>
+560833 new ¦ See <s>meTi</s><info phwparent="167783,meDi"/><info lex="f"/>
+560839 old ¦ See <s>meTi</s><info lex="f"/>
+560839 new ¦ See <s>meTi</s><info phwparent="167783,meDI"/><info lex="f"/>
+737105 old <s>SyAva/—danta—tA</s> ¦ <lex>f.</lex>, <ls>Mn.</ls>; <ls>Suśr.</ls><info phwparent="222221.1,SyAvadanta"/><info lex="f"/>
+737105 new <s>SyAva/—danta—tA</s> ¦ <lex>f.</lex>, <ls>Mn.</ls>; <ls>Suśr.</ls><info phwparent="222221,SyAvadanta"/><info lex="f"/>

@@ -1,6 +1,6 @@
 # batch_pending — Cologne correction queue
 
-_Created: 12-07-2026 · Last updated: 13-12-2026_
+_Created: 12-07-2026 · Last updated: 27-12-2026_
 
 Staging area for validated csl-orig corrections awaiting the next monthly
 `/cologne-batch-pr`. Drained into `batch_YYYYMMDD/` when shipped. Empty = queue clear.
@@ -23,6 +23,27 @@ Full recipe: [docs/BATCH_PENDING_DURABILITY.md](https://github.com/sanskrit-lexi
 
 ## Current queue (dict codes with change files)
 
+**Re-queued 27-12-2026 (H9009) — the August 2026 payload, 21,868 records, all still owed.**
+The 2026-08-04 drain opened two csl-orig PRs that are still unmerged. The December batch
+([#2927](https://github.com/sanskrit-lexicon/csl-orig/pull/2927), pw + pwg) superseded
+**none** of their changes (0 of 21,868), so every record is back in the queue with its
+August provenance — per-record evidence in the
+[disposition packet](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/docs/AUGUST_PR_DISPOSITION_PACKET_2026-12-27.md).
+
+| dict | change file(s) under `dictionaries/` | records | state on csl-orig `main` `6fc1ae96` |
+|---|---|---|---|
+| mw | [`change_mw_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/mw/change_mw_1.txt) + [`change_mw_2.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/mw/change_mw_2.txt) | 21,791 + 20 | **regenerated** from PR #2885 (the 2026-08-04 files carry stale line numbers); all 21,811 `old` lines match at their line number |
+| mw72 | [`change_mw72_1..3.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/mw72/readme_queue.txt) | 54 ins | copies of the 2026-08-04 files; mw72 unchanged upstream since |
+| ap90 | [`change_ap90_2.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/ap90/change_ap90_2.txt) | 2 | copy; both `old` lines at their original line numbers |
+| pwg | [`change_pwg_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/pwg/change_pwg_1.txt) | 1 | copy; line 13639 is outside #2927's 2,079 |
+
+Each change file opens with a `; requeue-of:` header naming its dated source. The loci
+census (`scripts/build_correction_loci.py`) skips marked copies, so these records stay
+counted once under `batch_20260804`. **If csl-orig #2884 or #2885 merges first, drop the
+matching queue directory** — every record would then fail its `old` match. Re-verify
+against the delivery base at drain time:
+`python scripts/august_disposition_audit.py dry-apply --main <dict>=<dict.txt at origin/main>`.
+
 **One repo_housekeeping item remains queued (04-09-2026)** —
 [`repo_housekeeping/etymology_stats_redteam_rows34/`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/repo_housekeeping/etymology_stats_redteam_rows34/readme.txt)
 (patch for csl-orig `v02/etymology_stats/` — PAPER_DRAFT set-equality column + strict
@@ -34,13 +55,9 @@ time). Two earlier `repo_housekeeping` items are **completed and archived** (ver
 22/22 changelog-casing normalization PRs in
 [`repo_housekeeping/readme.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/repo_housekeeping/readme.txt)
 are merged.
-One dictionary change file is queued:
-[`dictionaries/pw/change_pw_h3152_link_splitting.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/pw/change_pw_h3152_link_splitting.txt)
-(pw link-splitting, 141 lines / +181 `<ls>` addresses, clean pass 19-08-2026 —
-see [`readme_queue.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/pw/readme_queue.txt));
-[`dictionaries/pwg/`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/pwg/readme.txt)
-is the H3486 pass ledger only, 0 survivors queued. The 2026-08-04 drain sits in two
-open csl-orig PRs:
+
+The 2026-08-04 drain itself sits in two open csl-orig PRs — the carriers of the
+re-queued records above:
 
 | PR | contents |
 |---|---|
@@ -48,7 +65,6 @@ open csl-orig PRs:
 | [#2885](https://github.com/sanskrit-lexicon/csl-orig/pull/2885) | mw, 21,811 lines (`&c.` markup + phw graph) — split out because a diff that size should not ride inside a multi-dictionary batch |
 
 Both are `@WAITING` on a maintainer merge; auto-merge is off by policy.
-
 **Read [`batch_20260804/readme.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_20260804/readme.txt) before preparing the next batch** — it records four traps this drain hit, all of which will recur:
 
 1. **Change files are addressed to the base they were built against, and that may not be `origin/main`.** The mw files were prepared on a branch; 20,618 of 21,817 records failed against `main` after five upstream July commits shifted line numbers. Always re-verify every record against the *delivery* base, never the working tree.
