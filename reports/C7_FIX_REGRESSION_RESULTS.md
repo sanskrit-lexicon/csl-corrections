@@ -2,7 +2,7 @@
 
 Recomputable via `python scripts/eval_c7_fix_regression.py` (deduplicated by `(dict, L, old, new)`).
 
-- Total distinct `(dict, L)` loci: **51,846**
+- Total distinct `(dict, L)` loci: **51,847**
 - Loci touched in >= 2 distinct batches/dates: **1,716** (**3.31%**, 95% Wilson CI [3.16%, 3.47%])
 - Reverts vs refinements: **54** reverts / **1,662** refinements
 
@@ -10,14 +10,14 @@ Recomputable via `python scripts/eval_c7_fix_regression.py` (deduplicated by `(d
 
 | Process | Distinct Loci | Re-Touched | Rate |
 | :--- | ---: | ---: | ---: |
-| `human` | 31,732 | 1,683 | 5.30% |
+| `human` | 31,733 | 1,683 | 5.30% |
 | `bulk` | 20,114 | 33 | 0.16% |
 
 ## Re-Touch Rate by Tag Context (Top 6)
 
 | Tag Context | Distinct Loci | Re-Touched | Rate |
 | :--- | ---: | ---: | ---: |
-| `plain` | 23,462 | 1,139 | 4.85% |
+| `plain` | 23,463 | 1,139 | 4.85% |
 | `text` | 10,741 | 371 | 3.45% |
 | `div` | 8,665 | 9 | 0.10% |
 | `k2` | 7,650 | 23 | 0.30% |
@@ -38,7 +38,7 @@ Recomputable via `python scripts/eval_c7_fix_regression.py` (deduplicated by `(d
 | `gra` | 316 | 11 | 3.48% | [1.95%, 6.12%] |
 | `cae` | 1,282 | 11 | 0.86% | [0.48%, 1.53%] |
 | `bur` | 788 | 11 | 1.40% | [0.78%, 2.48%] |
-| `ap90` | 489 | 10 | 2.04% | [1.11%, 3.72%] |
+| `ap90` | 490 | 10 | 2.04% | [1.11%, 3.72%] |
 | `bor` | 12,501 | 10 | 0.08% | [0.04%, 0.15%] |
 | `pui` | 631 | 5 | 0.79% | [0.34%, 1.84%] |
 | `ben` | 459 | 4 | 0.87% | [0.34%, 2.22%] |
