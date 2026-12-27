@@ -1,0 +1,71 @@
+diff --git a/changelog_queue/2026-12-27-080000-gra-correction-in-reference.md b/changelog_queue/2026-12-27-080000-gra-correction-in-reference.md
+new file mode 100644
+index 0000000..5801f75
+--- /dev/null
++++ b/changelog_queue/2026-12-27-080000-gra-correction-in-reference.md
+@@ -0,0 +1 @@
++- **GRA corrections inside a verse reference:** `parse_print_changes` in `make_xml.py` now puts the braces of the reference around both the old and the new number. Before, one brace stayed open: `Bf`, `Sri`, `mahAyia`, `mahAyya`, `praBu` and `vfD` showed no entry, and 11 more showed a stray brace and an unlinked number. New `tests/test_print_changes.py`.
+diff --git a/tests/test_print_changes.py b/tests/test_print_changes.py
+new file mode 100644
+index 0000000..686ad32
+--- /dev/null
++++ b/tests/test_print_changes.py
+@@ -0,0 +1,38 @@
++"""Tests for parse_print_changes in the make_xml.py Mako template.
++
++The function has no Mako directives, so it is cut out of the template and run.
++"""
++import re
++from pathlib import Path
++
++import pytest
++
++TEMPLATE = Path(__file__).parent.parent / "v02" / "makotemplates" / "pywork" / "make_xml.py"
++SOURCE = re.search(r"^def parse_print_changes\(x\):\n(?:[ \t].*\n|\n)+",
++                   TEMPLATE.read_text(encoding="utf-8"), re.M).group(0)
++_scope = {}
++exec(SOURCE, _scope)
++parse = _scope["parse_print_changes"]
++
++
++@pytest.mark.parametrize("text, want", [
++    # the correction is inside the reference (GRA, headword Sri)
++    ("a {{{697,8->679,8||2018|JF|http://x|}}}. b",
++     'a <chg type="chg" src="cdsl" date="2018" user="JF" href="http://x">'
++     "<old>{697,8}</old><new>{679,8}</new></chg>. b"),
++    ("{{{88,9->188,9||2017|JF||wrong number}}}",
++     '<chg type="chg" src="cdsl" date="2017" user="JF" note="wrong number">'
++     "<old>{88,9}</old><new>{188,9}</new></chg>"),
++    ("{{{1,2->1,3}}}", '<chg type="chg" src="cdsl"><old>{1,2}</old><new>{1,3}</new></chg>'),
++    ("{{{->1,3||2017}}}", '<chg type="add" src="cdsl" date="2017"><old></old><new>{1,3}</new></chg>'),
++    ("{{{1,2->||2017}}}", '<chg type="del" src="cdsl" date="2017"><old>{1,2}</old><new></new></chg>'),
++    # each reading has its own braces: unchanged behaviour
++    ("{{{113,30}->{113,20}||2024|P|http://x|}} c",
++     '<chg type="chg" src="cdsl" date="2024" user="P" href="http://x">'
++     "<old>{113,30}</old><new>{113,20}</new></chg> c"),
++    ("{{<s>a</s>-><s>b</s>||2026}}",
++     '<chg type="chg" src="cdsl" date="2026"><old><s>a</s></old><new><s>b</s></new></chg>'),
++    ("{12,3} {{no change}} {{open", "{12,3} {{no change}} {{open"),
++])
++def test_print_change(text, want):
++    assert parse(text) == want
+diff --git a/v02/makotemplates/pywork/make_xml.py b/v02/makotemplates/pywork/make_xml.py
+index 108dcb8..033e7c0 100644
+--- a/v02/makotemplates/pywork/make_xml.py
++++ b/v02/makotemplates/pywork/make_xml.py
+@@ -537,6 +537,15 @@ def parse_print_changes(x):
+                     parts = change_part.split('->')
+                     old = parts[0]
+                     new = '->'.join(parts[1:])
++                    if old.startswith('{') and old.count('{') == old.count('}') + 1:
++                        # {{{697,8->679,8||...}}} corrects the number in the
++                        # reference {697,8}: the outer braces belong to both
++                        # readings, {697,8} and {679,8}.
++                        if meta_part is None:
++                            new = new[:-1]
++                        else:
++                            meta_part = meta_part[:-1]
++                        old, new = ['{%s}' % s if s else '' for s in (old[1:], new)]
+                     if old == '' and new != '':
+                         chg_type = 'add'
+                     elif old != '' and new == '':
