@@ -21,7 +21,24 @@
   drain time under /cologne-batch-pr against the isolated build tree.
 - drain-time rule: re-verify against the delivery base first —
       python scripts/august_disposition_audit.py dry-apply --main mw=<mw.txt at origin/main>
-  If csl-orig PR #2885 has MERGED, delete this directory: every record would fail its
+  If csl-orig PR #2885 has MERGED, delete change_mw_1.txt and change_mw_2.txt (NOT
+  change_mw_3.txt, which is not part of that PR): every record would fail its
   old-match and the change is already upstream. If this copy ships in a new batch,
   strip its '; requeue-of:' header line (the loci census skips marked copies).
 - disposition packet: docs/AUGUST_PR_DISPOSITION_PACKET_2026-12-27.md
+
+# mw text and tag corrections (27-12-2026) - change_mw_3.txt
+
+- 7 records, not part of csl-orig PR #2885 and still owed after it merges. None of the
+  7 lines occurs in change_mw_1.txt or change_mw_2.txt.
+- found while answering open issues; every reading was checked against the scanned page:
+  L47639  p. 270,1  Karka is a person: <bot> becomes <s1>
+  L55183  p. 306,3  Sinapis ramosa: whole plant name inside <bot>
+  L61009, L61020, L61058  p. 335,3  Scirpus maximus: whole plant name inside <bot>
+  L96608  p. 496,3  "regarded <bot>asa</bot> suffix" is printed "regarded as a suffix"
+  L127374 p. 641,1  "Areca-palin" is printed "Areca-palm"
+- validated 27-12-2026 against csl-orig main 6fc1ae96 with the dry-apply command above.
+  The XML gate was NOT run; it runs at drain time.
+- NOT queued: line 83414 (L23432 Atura, p. 135,1) "AV. xi, 101, 2". The book prints xi,
+  PWG gives 6,101,2, so this is a mistake in the printed MW, not in the digitization
+  (COLOGNE#446). That line also has a record in change_mw_1.txt.
