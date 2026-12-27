@@ -1,0 +1,20 @@
+; vcp headwords whose final u-sign was read as a comma, 27-12-2026 (csl-corrections#528)
+; every reading checked against the printed page; see readme_queue.txt
+; anAmayitna, -> anAmayitnu, p. 0159,a
+13079 old <L>1679<pc>0159,a<k1>anAmayitna<k2>anAmayitna
+13079 new <L>1679<pc>0159,a<k1>anAmayitnu<k2>anAmayitnu
+13080 old anAmayitna,¦ ama--Ric--bA0 itnuc na0 ta0 . vyaTakaBinne
+13080 new anAmayitnu¦ ama--Ric--bA0 itnuc na0 ta0 . vyaTakaBinne
+; kravizRa, -> kravizRu, p. 2309,a
+208803 old <L>15514<pc>2309,a<k1>kravizRa<k2>kravizRa
+208803 new <L>15514<pc>2309,a<k1>kravizRu<k2>kravizRu
+208804 old kravizRa,¦ tri0 kru--bA0 izRuc . kravyAde rAkzasAdO “kravyAt
+208804 new kravizRu¦ tri0 kru--bA0 izRuc . kravyAde rAkzasAdO “kravyAt
+; gaganasinDa, -> gaganasinDu, p. 2482,b
+224526 old <L>16687<pc>2482,b<k1>gaganasinDa<k2>gaganasinDa
+224526 new <L>16687<pc>2482,b<k1>gaganasinDu<k2>gaganasinDu
+224527 old gaganasinDa,¦ strI 6 ta0 . mandAkinyAm “gaganasinDuPena-
+224527 new gaganasinDu¦ strI 6 ta0 . mandAkinyAm “gaganasinDuPena-
+; drAvayitnu, -> drAvayitnu, p. 3783,b
+345717 old drAvayitnu,¦ tri0 dru--Ric--itnuc tnukaraRenEvewirUpasidDO
+345717 new drAvayitnu¦ tri0 dru--Ric--itnuc tnukaraRenEvewirUpasidDO

@@ -37,6 +37,7 @@ August provenance — per-record evidence in the
 | mw72 | [`change_mw72_1..3.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/mw72/readme_queue.txt) | 54 ins | copies of the 2026-08-04 files; mw72 unchanged upstream since |
 | ap90 | [`change_ap90_2.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/ap90/change_ap90_2.txt) | 2 | copy; both `old` lines at their original line numbers |
 | pwg | [`change_pwg_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/pwg/change_pwg_1.txt) | 1 | copy; line 13639 is outside #2927's 2,079 |
+| vcp | [`change_vcp_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/vcp/change_vcp_1.txt) | 7 | **new, not part of the August payload**: final `u` sign read as a comma in 4 headwords, checked against the scan |
 
 Each change file opens with a `; requeue-of:` header naming its dated source. The loci
 census (`scripts/build_correction_loci.py`) skips marked copies, so these records stay
