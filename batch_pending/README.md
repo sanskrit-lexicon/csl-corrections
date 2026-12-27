@@ -55,6 +55,9 @@ August provenance — per-record evidence in the
 | fri | [`change_fri_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/fri/change_fri_1.txt) | 1 | **new, not part of the August payload**: a misread letter reported by readers, checked against the scan |
 | ae | [`change_ae_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/ae/change_ae_1.txt) | 1 | **new, not part of the August payload**: a misread letter reported by readers, checked against the scan |
 | nmmb | [`change_nmmb_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/nmmb/change_nmmb_1.txt) | 2 | **new, not part of the August payload**: two stray spaces between synonyms |
+| pw | [`change_pw_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/pw/change_pw_1.txt) | 1 | **new, not part of the August payload**: a page mark inside Sanskrit text, which was transliterated with it |
+| pwkvn | [`change_pwkvn_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/pwkvn/change_pwkvn_1.txt) | 2 | **new, not part of the August payload**: page marks inside Sanskrit text, which were transliterated with it |
+| ieg | [`change_ieg_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/ieg/change_ieg_1.txt) | 81 | **new, not part of the August payload**: keys that disagree with their printed headword; 25 of them were ??? |
 
 Each change file opens with a `; requeue-of:` header naming its dated source. The loci
 census (`scripts/build_correction_loci.py`) skips marked copies, so these records stay
