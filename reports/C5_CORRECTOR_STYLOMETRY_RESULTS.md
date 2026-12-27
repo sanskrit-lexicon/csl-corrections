@@ -2,7 +2,7 @@
 
 Recomputable via `python scripts/eval_c5_corrector_stylometry.py`. Identities are pseudonymized (`C-<hash>`).
 
-- Distinct pseudonymized correctors: **1,961**
+- Distinct pseudonymized correctors: **1,964**
 
 ## Top 15 Correctors by Volume
 
