@@ -1,0 +1,245 @@
+; ieg: keys that disagree with their printed headword; 25 of them were ???, 27-12-2026
+; see readme_queue.txt
+; key follows the headword
+410 old <L>26<pc>002<k1>aBizekamaRdapa<k2>aBizeka-maRdapa
+410 new <L>26<pc>002<k1>aBizekamaRqapa<k2>aBizeka-maRqapa
+; key ??? -> headword
+883 old <L>137.1<pc>556<k1>???<k2>???
+883 new <L>137.1<pc>556<k1>Adyastamba<k2>Adya-stamba
+; key follows the headword
+1077 old <L>184<pc>011<k1>agrapra<k2>agra-pra, Ada
+1077 new <L>184<pc>011<k1>agraprasAda<k2>agra-prasAda
+; key ??? -> headword
+1455 old <L>276.1<pc>556<k1>???<k2>???
+1455 new <L>276.1<pc>556<k1>AmA<k2>A-mA
+; key follows the headword
+2889 old <L>624<pc>035<k1>atijagalI<k2>atijagalI
+2889 new <L>624<pc>035<k1>atijagatI<k2>atijagatI
+; key follows the headword
+2917 old <L>631<pc>036<k1>atIlarAjya<k2>atIla-rAjya
+2917 new <L>631<pc>036<k1>atItarAjya<k2>atIta-rAjya
+; key ??? -> headword
+3603 old <L>796.1<pc>556<k1>???<k2>???
+3603 new <L>796.1<pc>556<k1>balisADaka<k2>balisADaka
+; key follows the headword
+4254 old <L>951<pc>054<k1>BitaraBaRqAraaDikArin<k2>Bitara-BaRqAra-aDikArin
+4254 new <L>951<pc>054<k1>BItaraBaRqAraaDikArin<k2>BItara-BaRqAra-aDikArin
+; key ??? -> headword
+4831 old <L>1087.1<pc>557<k1>???<k2>???
+4831 new <L>1087.1<pc>557<k1>bfhadaSvavAra<k2>bfhad-aSvavAra
+; key follows the headword
+5109 old <L>1153<pc>066<k1>caRdeSvarapperuvilE<k2>caRdeSvara-pperuvilE
+5109 new <L>1153<pc>066<k1>caRqeSvarapperuvilE<k2>caRqeSvara-pperuvilE
+; key follows the headword
+5727 old <L>1301<pc>075<k1>cIvarika<k2>cIvarika
+5727 new <L>1301<pc>075<k1>cIvarikA<k2>cIvarikA
+; key ??? -> headword
+5889 old <L>1340.1<pc>557<k1>???<k2>???
+5889 new <L>1340.1<pc>557<k1>dEvaka<k2>dEvaka
+; key follows the headword
+6242 old <L>1422<pc>082<k1>daRqa<k2>daRqa
+6242 new <L>1422<pc>082<k1>daRqu<k2>daRqu
+; key ??? -> headword
+6633 old <L>1513.1<pc>557<k1>???<k2>???
+6633 new <L>1513.1<pc>557<k1>devahala<k2>deva-hala
+; key ??? -> headword
+7254 old <L>1661.1<pc>557<k1>???<k2>???
+7254 new <L>1661.1<pc>557<k1>digvijayin<k2>digvijayin
+; key ??? -> headword
+7624 old <L>1749.1<pc>557<k1>???<k2>???
+7624 new <L>1749.1<pc>557<k1>dukra<k2>dukra
+; key follows the headword
+8016 old <L>1844<pc>108<k1>gadyARa<k2>gadyARa
+8016 new <L>1844<pc>108<k1>gaqyARa<k2>gaqyARa
+; key follows the headword
+8020 old <L>1845<pc>108<k1>gadyAnaka<k2>gadyAnaka
+8020 new <L>1845<pc>108<k1>gaqyAnaka<k2>gaqyAnaka
+; key follows the headword
+8385 old <L>1933<pc>113<k1>gOda<k2>gOda
+8385 new <L>1933<pc>113<k1>gOqa<k2>gOqa
+; key follows the headword
+8520 old <L>1966<pc>114<k1>CAYcika<k2>CAYcika
+8520 new <L>1966<pc>114<k1>GAYcika<k2>GAYcika
+; key ??? -> headword
+9336 old <L>2160.1<pc>125<k1>???<k2>???
+9336 new <L>2160.1<pc>125<k1>halanyAya<k2>hala-nyAya
+; key follows the headword
+9551 old <L>2213<pc>128<k1>hawwavyavaharamARa<k2>hawwa-vyavaharamARa
+9551 new <L>2213<pc>128<k1>hawwavyavahAramARa<k2>hawwa-vyavahAramARa
+; key follows the headword
+10021 old <L>2328<pc>133<k1>janIno<k2>janIno
+10021 new <L>2328<pc>133<k1>janIna<k2>janIna
+; key follows the headword
+10523 old <L>2449<pc>139<k1>kalasikA<k2>kalasikA
+10523 new <L>2449<pc>139<k1>kalaSikA<k2>kalaSikA
+; key follows the headword
+10527 old <L>2450<pc>139<k1>kalasikAvApa<k2>kalasikAvApa
+10527 new <L>2450<pc>139<k1>kalaSikAvApa<k2>kalaSikAvApa
+; key follows the headword
+10867 old <L>2534<pc>143<k1>kaRkARi<k2>kaRkARi
+10867 new <L>2534<pc>143<k1>kaNkARi<k2>kaNkARi
+; key follows the headword
+10883 old <L>2538<pc>144<k1>kannadiga<k2>kannadiga
+10883 new <L>2538<pc>144<k1>kannaqiga<k2>kannaqiga
+; key follows the headword
+11525 old <L>2687<pc>153<k1>KadgaDara<k2>KadgaDara
+11525 new <L>2687<pc>153<k1>KaqgaDara<k2>KaqgaDara
+; key follows the headword
+11624 old <L>2711<pc>154<k1>KaRda<k2>KaRda
+11624 new <L>2711<pc>154<k1>KaRqa<k2>KaRqa
+; key ??? -> headword
+11841 old <L>2762.1<pc>158<k1>???<k2>???
+11841 new <L>2762.1<pc>158<k1>kedAra<k2>kedAra
+; key ??? -> headword
+12849 old <L>3002.1<pc>558<k1>???<k2>???
+12849 new <L>3002.1<pc>558<k1>laNkA<k2>laNkA
+; key follows the headword
+13937 old <L>3264<pc>187<k1>mahASAit<k2>mahASAit
+13937 new <L>3264<pc>187<k1>mahASAli<k2>mahASAli
+; key follows the headword
+14566 old <L>3412<pc>197<k1>maNgalakalasa<k2>maNgala-kalasa
+14566 new <L>3412<pc>197<k1>maNgalakalaSa<k2>maNgala-kalaSa
+; key follows the headword
+14570 old <L>3413<pc>197<k1>maNgAlihA<k2>maNgAlihA
+14570 new <L>3413<pc>197<k1>maNgAlikA<k2>maNgAlikA
+; key follows the headword
+15472 old <L>3631<pc>208<k1>nAqugOda<k2>nAqu-gOda
+15472 new <L>3631<pc>208<k1>nAqugOqa<k2>nAqu-gOqa
+; key follows the headword
+16062 old <L>3771<pc>216<k1>nidrAkalasa<k2>nidrA-kalasa
+16062 new <L>3771<pc>216<k1>nidrAkalaSa<k2>nidrA-kalaSa
+; key ??? -> headword
+16078 old <L>3774.1<pc>558<k1>???<k2>???
+16078 new <L>3774.1<pc>558<k1>nigrAhaka<k2>nigrAhaka
+; key ??? -> headword
+16364 old <L>3842.1<pc>558<k1>???<k2>???
+16364 new <L>3842.1<pc>558<k1>nivAta<k2>nivAta
+; key ??? -> headword
+17174 old <L>4034.1<pc>559<k1>???<k2>???
+17174 new <L>4034.1<pc>559<k1>paYcANgula<k2>paYcANgula
+; key follows the headword
+17543 old <L>4125<pc>237<k1>paramalATAgata<k2>parama-lATAgata
+17543 new <L>4125<pc>237<k1>paramatATAgata<k2>parama-tATAgata
+; key ??? -> headword
+18077 old <L>4250.1<pc>559<k1>???<k2>???
+18077 new <L>4250.1<pc>559<k1>pAwIpati<k2>pAwIpati
+; key follows the headword
+18435 old <L>4334<pc>249<k1>peqArpAta<k2>peqArpAta
+18435 new <L>4334<pc>249<k1>peqArpAla<k2>peqArpAla
+; key follows the headword
+18727 old <L>4405<pc>252<k1>porapAYjiDaraparIkzA<k2>pora-pAYjiDara-parIkzA
+18727 new <L>4405<pc>252<k1>porapAYjIDaraparIkzA<k2>pora-pAYjIDara-parIkzA
+; key follows the headword
+19013 old <L>4473<pc>256<k1>pranaptrika<k2>pranaptrika
+19013 new <L>4473<pc>256<k1>pranaptfka<k2>pranaptfka
+; key ??? -> headword
+19137 old <L>4502.1<pc>559<k1>???<k2>???
+19137 new <L>4502.1<pc>559<k1>prasUtiSAlA<k2>prasUti-SAlA
+; key follows the headword
+19685 old <L>4635<pc>265<k1>pujAri<k2>pujAri
+19685 new <L>4635<pc>265<k1>pUjAri<k2>pUjAri
+; key ??? -> headword
+19929 old <L>4694.1<pc>559<k1>???<k2>???
+19929 new <L>4694.1<pc>559<k1>putra<k2>putra
+; key follows the headword
+21626 old <L>5105<pc>290<k1>sAmavAjIn<k2>sAmavAjIn
+21626 new <L>5105<pc>290<k1>sAmavAjin<k2>sAmavAjin
+; key ??? -> headword
+23202 old <L>5488.1<pc>559<k1>???<k2>???
+23202 new <L>5488.1<pc>559<k1>siMhakara<k2>siMhakara
+; key follows the headword
+23734 old <L>5618<pc>319<k1>SrImal<k2>SrImal
+23734 new <L>5618<pc>319<k1>SrImat<k2>SrImat
+; key follows the headword
+24463 old <L>5791<pc>329<k1>suvarRavITyaDikta<k2>suvarRavITy-aDikta
+24463 new <L>5791<pc>329<k1>suvarRavITyaDikfta<k2>suvarRavITy-aDikfta
+; key follows the headword
+24841 old <L>5882<pc>335<k1>tAmbulika<k2>tAmbulika
+24841 new <L>5882<pc>335<k1>tAmbUlika<k2>tAmbUlika
+; key follows the headword
+25248 old <L>5979<pc>341<k1>tImmira<k2>tImmira
+25248 new <L>5979<pc>341<k1>timmIra<k2>timmIra
+; key ??? -> headword
+26368 old <L>6251.1<pc>559<k1>???<k2>???
+26368 new <L>6251.1<pc>559<k1>utpratikara<k2>utpratikara
+; key follows the headword
+26413 old <L>6262<pc>355<k1>uttAnadvAdaSi<k2>uttAna-dvAdaSi
+26413 new <L>6262<pc>355<k1>uttAnadvAdaSI<k2>uttAna-dvAdaSI
+; key ??? -> headword
+26417 old <L>6262.1<pc>559<k1>???<k2>???
+26417 new <L>6262.1<pc>559<k1>utTApita<k2>utTApita
+; key follows the headword
+26852 old <L>6368<pc>361<k1>valisyati<k2>valisyati
+26852 new <L>6368<pc>361<k1>valizyati<k2>valizyati
+; key follows the headword
+27374 old <L>6492<pc>367<k1>vAla<k2>vAla
+27374 new <L>6492<pc>367<k1>vAta<k2>vAta
+; key ??? -> headword
+28416 old <L>6743.1<pc>559<k1>???<k2>???
+28416 new <L>6743.1<pc>559<k1>vfndAvana<k2>vfndAvana
+; key ??? -> headword
+28505 old <L>6763.1<pc>559<k1>???<k2>???
+28505 new <L>6763.1<pc>559<k1>vyantara<k2>vyantara
+; key ??? -> headword
+28661 old <L>6799.1<pc>559<k1>???<k2>???
+28661 new <L>6799.1<pc>559<k1>yAmacewI<k2>yAma-cewI
+; key ??? -> headword
+28666 old <L>6799.2<pc>560<k1>???<k2>???
+28666 new <L>6799.2<pc>560<k1>yAmakinI<k2>yAmakinI
+; key follows the headword
+29211 old <L>6931<pc>393<k1>caluHsImAvacCinna<k2>caluH-sIm-AvacCinna
+29211 new <L>6931<pc>393<k1>catuHsImAvacCinna<k2>catuH-sIm-AvacCinna
+; key follows the headword
+29243 old <L>6938<pc>394<k1>deSamaryAdAruvaRAnvila<k2>deSa-maryAd-AruvaR-Anvila
+29243 new <L>6938<pc>394<k1>deSamaryAdAruvaRAnvita<k2>deSa-maryAd-AruvaR-Anvita
+; key follows the headword
+29651 old <L>7036<pc>401<k1>samhalAlamakasamanvita<k2>samhalAlamaka-samanvita
+29651 new <L>7036<pc>401<k1>samhalAtamakasamanvita<k2>samhalAtamaka-samanvita
+; key follows the headword
+29675 old <L>7042<pc>402<k1>samuCitadeyaBAgaBogakarahiraRyAdi<k2>samuCita-deya-BAga-Boga-kara-hiraRy-Adi
+29675 new <L>7042<pc>402<k1>samucitadeyaBAgaBogakarahiraRyAdi<k2>samucita-deya-BAga-Boga-kara-hiraRy-Adi
+; key follows the headword
+30565 old <L>7257<pc>414<k1>kadirkkARam<k2>kadir-kkARam
+30565 new <L>7257<pc>414<k1>kaqirkkARam<k2>kaqir-kkARam
+; key follows the headword
+30762 old <L>7305<pc>416<k1>kudirEmArru<k2>kudirE-mArru
+30762 new <L>7305<pc>416<k1>kuqirEmArru<k2>kuqirE-mArru
+; key follows the headword
+30766 old <L>7306<pc>416<k1>kudirEppandi<k2>kudirE-ppandi
+30766 new <L>7306<pc>416<k1>kuqirEppandi<k2>kuqirE-ppandi
+; key follows the headword
+30770 old <L>7307<pc>416<k1>kudirEvari<k2>kudirE-vari
+30770 new <L>7307<pc>416<k1>kuqirEvari<k2>kuqirE-vari
+; key follows the headword
+30774 old <L>7308<pc>416<k1>kudirEvilAqam<k2>kudirEv-ilAqam
+30774 new <L>7308<pc>416<k1>kuqirEvilAqam<k2>kuqirEv-ilAqam
+; key follows the headword
+30810 old <L>7317<pc>416<k1>mAdAppaqi<k2>mAdA-ppaqi
+30810 new <L>7317<pc>416<k1>mAqAppaqi<k2>mAqA-ppaqi
+; key follows the headword
+30903 old <L>7340<pc>418<k1>melviwwiyavaqdAravula<k2>melviwwiya-vaqdAravula
+30903 new <L>7340<pc>418<k1>melviwwiyavaqqAravula<k2>melviwwiya-vaqqAravula
+; key follows the headword
+31786 old <L>7559<pc>428<k1>aRdika<k2>aRdika, aRqikA
+31786 new <L>7559<pc>428<k1>aRqika<k2>aRqika, aRqikA
+; key follows the headword
+31798 old <L>7562<pc>428<k1>arDakakinI<k2>arDa-kakinI
+31798 new <L>7562<pc>428<k1>arDakAkinI<k2>arDa-kAkinI
+; key follows the headword
+32306 old <L>7687<pc>433<k1>kakinI<k2>kakinI
+32306 new <L>7687<pc>433<k1>kAkinI<k2>kAkinI
+; key follows the headword
+32798 old <L>7810<pc>439<k1>SAnapAda<k2>SAna-pAda
+32798 new <L>7810<pc>439<k1>SARapAda<k2>SARa-pAda
+; key follows the headword
+32802 old <L>7811<pc>439<k1>SAnaka<k2>SAnaka
+32802 new <L>7811<pc>439<k1>SARaka<k2>SARaka
+; key ??? -> headword
+32851 old <L>7821.1<pc>560<k1>???<k2>???
+32851 new <L>7821.1<pc>560<k1>zaqvoqqikadramma<k2>zaq-voqqika-dramma
+; key follows the headword
+32860 old <L>7823<pc>439<k1>soqaSikA<k2>soqaSikA
+32860 new <L>7823<pc>439<k1>zoqaSikA<k2>zoqaSikA
+; key follows the headword
+32912 old <L>7836<pc>440<k1>tANk<k2>tANk
+32912 new <L>7836<pc>440<k1>wANk<k2>wANk

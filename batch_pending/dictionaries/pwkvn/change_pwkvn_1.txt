@@ -1,0 +1,8 @@
+; pwkvn: page marks inside Sanskrit text, which were transliterated with it, 27-12-2026
+; see readme_queue.txt
+; the page mark stood inside {#...#}
+11273 old {#akzikUwa#}¦ <ls>VIṢṆUS. 96,92</ls>. Nach dem <ab>Comm.</ab> {#˚kUwe [Page3-247-a] = pakzmaRI#}, nach Andern {#netranAsAsaMDI#}.
+11273 new {#akzikUwa#}¦ <ls>VIṢṆUS. 96,92</ls>. Nach dem <ab>Comm.</ab> {#˚kUwe#} [Page3-247-a] {#= pakzmaRI#}, nach Andern {#netranAsAsaMDI#}.
+; the page mark stood inside {#...#} (cologne-stardict#46)
+51680 old <hom>1.</hom> {#ka#}¦ mit {#cid#} und {#cana#} II. Bemerkensworth ist die Verbindung {#na te kaSciddaSaraTastvaM [Page7-328-d] ca tasya na kaScana#} so <ab>v. a.</ab> {%du und%} <is>Daśaratha</is> {%haben Nichts mit einander zu thun%} <ls>R. 2,108,10</ls>.
+51680 new <hom>1.</hom> {#ka#}¦ mit {#cid#} und {#cana#} II. Bemerkensworth ist die Verbindung {#na te kaSciddaSaraTastvaM#} [Page7-328-d] {#ca tasya na kaScana#} so <ab>v. a.</ab> {%du und%} <is>Daśaratha</is> {%haben Nichts mit einander zu thun%} <ls>R. 2,108,10</ls>.

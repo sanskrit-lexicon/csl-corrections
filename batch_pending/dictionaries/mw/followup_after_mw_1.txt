@@ -1,0 +1,21 @@
+; mw: HELD follow-up to change_mw_1.txt, 27-12-2026 (reported in Daily Corrections)
+; the "old" text is the line after change_mw_1.txt is applied; do not apply before it
+; every reading checked against the printed page
+; happen take place -> happen, take place, L16973, p. 96,2 (csl-corrections#389)
+61008 old ¦ room, occasion, opportunity, (<s>avakAsA<srs/>M</s> √ <hom>1.</hom> <s>kf</s> or <s>dA</s> to make room, give way, admit, <ls>ŚBr.</ls> <ab>&c.</ab>; <s>avakASaM √ laB</s> or <s>Ap</s>, to get a footing, obtain a favourable opportunity, <ls>Śak.</ls> <ab>&c.</ab>; to find scope, happen take place; <s>avakASaM √ ruD</s>, not to give way, hinder, <ls>Megh.</ls>). <info lex="inh"/>
+61008 new ¦ room, occasion, opportunity, (<s>avakAsA<srs/>M</s> √ <hom>1.</hom> <s>kf</s> or <s>dA</s> to make room, give way, admit, <ls>ŚBr.</ls> <ab>&c.</ab>; <s>avakASaM √ laB</s> or <s>Ap</s>, to get a footing, obtain a favourable opportunity, <ls>Śak.</ls> <ab>&c.</ab>; to find scope, happen, take place; <s>avakASaM √ ruD</s>, not to give way, hinder, <ls>Megh.</ls>). <info lex="inh"/>
+; Daśa-ratha</s1> <ab>patr. -> Daśa-ratha</s1>, <ab>patr., L91887, p. 477,1 (csl-corrections#454)
+308684 old <s>dASa—raTi</s> ¦ <lex>m.</lex> a descendant of <s1>Daśa-ratha</s1> <ab>patr.</ab> of <s1>Rāma</s1>, <ls>MBh.</ls>; <ls>R.</ls> <ab>&c.</ab><info lex="m"/>
+308684 new <s>dASa—raTi</s> ¦ <lex>m.</lex> a descendant of <s1>Daśa-ratha</s1>, <ab>patr.</ab> of <s1>Rāma</s1>, <ls>MBh.</ls>; <ls>R.</ls> <ab>&c.</ab><info lex="m"/>
+; ardarcA<srs/>di -> arDarcA<srs/>di, L126702, p. 638,1 (csl-corrections#369)
+425311 old <s>pulina</s> ¦ <lex>m.</lex> <lex>n.</lex> (<ab>g.</ab> <s>ardarcA<srs/>di</s>) a sandbank, a small island or bank in the middle of a river, an islet, a sandy beach (<ab>ifc.</ab> <lex type="hwifc">f(<s>A</s>). </lex>), <ls>MBh.</ls>; <ls>Kāv.</ls> <ab>&c.</ab><info lex="m:f#A:n"/>
+425311 new <s>pulina</s> ¦ <lex>m.</lex> <lex>n.</lex> (<ab>g.</ab> <s>arDarcA<srs/>di</s>) a sandbank, a small island or bank in the middle of a river, an islet, a sandy beach (<ab>ifc.</ab> <lex type="hwifc">f(<s>A</s>). </lex>), <ls>MBh.</ls>; <ls>Kāv.</ls> <ab>&c.</ab><info lex="m:f#A:n"/>
+; purified refined corrected -> purified, refined, corrected, L221573, p. 1092,1 (csl-corrections#428)
+735098 old <s>SoDita</s> ¦ <lex>mfn.</lex> (<ab>fr.</ab> <ab>id.</ab>) cleansed, purified refined corrected <ab>&c.</ab><info lex="m:f:n"/>
+735098 new <s>SoDita</s> ¦ <lex>mfn.</lex> (<ab>fr.</ab> <ab>id.</ab>) cleansed, purified, refined, corrected <ab>&c.</ab><info lex="m:f:n"/>
+; Dvārakā</s1> wish -> Dvārakā</s1> with, L248024.26, p. 1229,3 (csl-corrections#448)
+822925 old ¦ <ab>N.</ab> of a younger sister of <s1>Kṛṣṇa</s1> and wife of <s1>Arjuna</s1> (she was forcibly carried off by <s1>Arjuna</s1> from <s1>Dvārakā</s1> wish <s1>Kṛṣṇa</s1>'s permission, as described in <ls>MBh. i, <ab>ch.</ab> 219; 220</ls>; her image is borne in procession with those of <s1>Jagannātha</s1> and <s1>Bala-rāma</s1>), <ls>MBh.</ls>; <ls>Hariv.</ls> <ab>&c.</ab><info lex="inh"/>
+822925 new ¦ <ab>N.</ab> of a younger sister of <s1>Kṛṣṇa</s1> and wife of <s1>Arjuna</s1> (she was forcibly carried off by <s1>Arjuna</s1> from <s1>Dvārakā</s1> with <s1>Kṛṣṇa</s1>'s permission, as described in <ls>MBh. i, <ab>ch.</ab> 219; 220</ls>; her image is borne in procession with those of <s1>Jagannātha</s1> and <s1>Bala-rāma</s1>), <ls>MBh.</ls>; <ls>Hariv.</ls> <ab>&c.</ab><info lex="inh"/>
+; devoted to performing -> devoted to, performing, L255323.1, p. 1262,3 (csl-corrections#464)
+846290 old ¦ occupied with, engaged in, devoted to performing, practising (see <s>DyAna-</s>, <s>yajYa-</s>, <s>yoga-</s>, <s>savana-sTa</s> <ab>&c.</ab>)<info lex="inh"/>
+846290 new ¦ occupied with, engaged in, devoted to, performing, practising (see <s>DyAna-</s>, <s>yajYa-</s>, <s>yoga-</s>, <s>savana-sTa</s> <ab>&c.</ab>)<info lex="inh"/>

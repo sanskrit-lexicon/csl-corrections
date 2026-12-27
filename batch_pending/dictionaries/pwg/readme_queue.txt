@@ -31,3 +31,14 @@
 - drain-time rule: re-verify against the delivery base first -
       python scripts/august_disposition_audit.py dry-apply --main pwg=<pwg.txt at origin/main>
   This file is not part of csl-orig PR #2884 or #2885 and is still owed after they merge.
+
+# pwg corrections from Daily Corrections (27-12-2026) - change_pwg_3.txt
+
+- 1 records.
+- in each entry the printed page has the corrected reading, so the error is in the
+  digitization, not in the book:
+  L52395      p. 5-0064    {#bIBatsata#} {%widerlich -> {#bIBatsita#} {%widerlich (csl-corrections#412)
+- validated 27-12-2026 against csl-orig main 6fc1ae96 (dry-apply: 0 failed).
+  The XML gate was NOT run; it runs at drain time.
+- drain-time rule: re-verify against the delivery base first -
+      python scripts/august_disposition_audit.py dry-apply --main pwg=<pwg.txt at origin/main>

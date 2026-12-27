@@ -1,0 +1,13 @@
+; ap90: errors of the digitization reported in Daily Corrections, 27-12-2026
+; every reading checked against the printed page; see readme_queue.txt
+; pirpIMta -> piparti, p. 0720-a (csl-corrections#524)
+167138 old {#pF#}¦ {c3c} {c9c} <ab>P.</ab> ({#pirpIMta, pfRAti, papAra, apArIt#},
+167138 new {#pF#}¦ {c3c} {c9c} <ab>P.</ab> ({#piparti, pfRAti, papAra, apArIt#},
+; snigDasaMhatanasya -> snigDasaMhananasya, p. 1074-c (csl-corrections#472)
+248967 old {@--2@} The body, person;  <lbinfo n="amftADmA#tajImUtasnigDasaMhatanasya"/>
+248967 new {@--2@} The body, person;  <lbinfo n="amftADmA#tajImUtasnigDasaMhananasya"/>
+248968 old {#amftADmAtajImUtasnigDasaMhatanasya te#} <ls>U. 6. 21</ls>;
+248968 new {#amftADmAtajImUtasnigDasaMhananasya te#} <ls>U. 6. 21</ls>;
+; saMpranyase'tiTiM -> saMmanyase'tiTiM, p. 1106-b (csl-corrections#518)
+256459 old {#kaccidagnimivAnAyyaM kAle saMpranyase'tiTiM#}
+256459 new {#kaccidagnimivAnAyyaM kAle saMmanyase'tiTiM#}

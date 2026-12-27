@@ -55,6 +55,30 @@
       python scripts/august_disposition_audit.py dry-apply --main mw=<mw.txt at origin/main>
   This file is not part of csl-orig PR #2884 or #2885 and is still owed after they merge.
 
+# mw corrections from Daily Corrections (27-12-2026) - change_mw_6.txt
+
+- 9 records.
+- in each entry the printed page has the corrected reading, so the error is in the
+  digitization, not in the book:
+  L27021      p. 155,1     inevitable <ab>Comm.</ab> -> inevitable, <ab>Comm.</ab> (csl-corrections#370)
+  L64175.1    p. 1326,2    arrogance, l.<info -> arrogance, <ls>L.</ls><info (csl-corrections#453)
+  L73983      p. 397,3     15979 ( -> <ls n="Hariv.">15979</ls> ( (csl-corrections#466)
+  L73984      p. 397,3     , 8952.<info -> , <ls n="Hariv.">8952</ls>.<info (csl-corrections#466)
+  L81543      p. 431,2     causing <s>w</s> to -> causing <s>t</s> to (csl-corrections#458)
+  L139285     p. 704,1     east ward -> eastward (csl-corrections#517)
+  L160334     p. 798,3     (<s>mahA-</s>) -> (<s>mahA/-</s>) (csl-corrections#512)
+  L216839     p. 1071,1    SfNKaRikA -> SfNKARikA (csl-corrections#369)
+  L242869     p. 1208,2    the man point -> the main point (csl-corrections#517)
+- validated 27-12-2026 against csl-orig main 6fc1ae96 (dry-apply: 0 failed).
+  The XML gate was NOT run; it runs at drain time.
+- drain-time rule: re-verify against the delivery base first -
+      python scripts/august_disposition_audit.py dry-apply --main mw=<mw.txt at origin/main>
+  This file is not part of csl-orig PR #2884 or #2885 and is still owed after they merge.
+- HELD, not a change file: followup_after_mw_1.txt. Six more errors of the same kind are on
+  lines that already have a record (the "&c." wrap) in change_mw_1.txt. Two records for one
+  line are not allowed, so the "old" text there is the line AFTER change_mw_1.txt. Once
+  csl-orig PR #2885 or change_mw_1.txt is applied, rename it to the next change_mw_N.txt.
+
 # mw tag correction (27-12-2026) - change_mw_5.txt
 
 - 1 record, from MWS#45: L254821.1 stumB, p. 1260,1. The English word "stump" was tagged as

@@ -1,0 +1,5 @@
+; bur: errors of the digitization reported in Daily Corrections, 27-12-2026
+; every reading checked against the printed page; see readme_queue.txt
+; pādvavika -> pādavika, p. 406,1 (csl-corrections#414)
+53095 old <P>{%pādvavika%} <ab>m.</ab> {%(padavi)%} voyageur.
+53095 new <P>{%pādavika%} <ab>m.</ab> {%(padavi)%} voyageur.

@@ -1,0 +1,5 @@
+; fri: errors of the digitization reported in Daily Corrections, 27-12-2026
+; every reading checked against the printed page; see readme_queue.txt
+; Žluě -> Žluč, p. 173 (csl-corrections#369)
+23751 old <div n="1"/>1 <lang n="czech">Žluě</lang>
+23751 new <div n="1"/>1 <lang n="czech">Žluč</lang>

@@ -1,0 +1,5 @@
+; pw: a page mark inside Sanskrit text, which was transliterated with it, 27-12-2026
+; see readme_queue.txt
+; the page mark stood inside {#...#} (cologne-stardict#46)
+619490 old <hom>1.</hom> {#ka#}¦ mit {#cid#} und {#cana#} II. Bemerkensworth ist die Verbindung {#na te kaSciddaSaraTastvaM [Page7-328-d] ca tasya na kaScana#} so <ab>v. a.</ab> {%du und%} <is>Daśaratha</is> {%haben Nichts mit einander zu thun%} <ls>R. 2,108,10</ls>.<info n="sup_7"/>
+619490 new <hom>1.</hom> {#ka#}¦ mit {#cid#} und {#cana#} II. Bemerkensworth ist die Verbindung {#na te kaSciddaSaraTastvaM#} [Page7-328-d] {#ca tasya na kaScana#} so <ab>v. a.</ab> {%du und%} <is>Daśaratha</is> {%haben Nichts mit einander zu thun%} <ls>R. 2,108,10</ls>.<info n="sup_7"/>

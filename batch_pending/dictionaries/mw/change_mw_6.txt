@@ -1,0 +1,29 @@
+; mw: errors of the digitization reported in Daily Corrections, 27-12-2026
+; every reading checked against the printed page; see readme_queue.txt
+; inevitable <ab>Comm.</ab> -> inevitable, <ab>Comm.</ab>, p. 155,1 (csl-corrections#370)
+95600 old <s>AvaSyaka</s> ¦ <lex>mfn.</lex> (<ab>fr.</ab> <s>avaSya</s>), necessary, inevitable <ab>Comm.</ab> on <ls>Kum.</ls> & <ls>Ragh.</ls><info lex="m:f:n"/>
+95600 new <s>AvaSyaka</s> ¦ <lex>mfn.</lex> (<ab>fr.</ab> <s>avaSya</s>), necessary, inevitable, <ab>Comm.</ab> on <ls>Kum.</ls> & <ls>Ragh.</ls><info lex="m:f:n"/>
+; arrogance, l.<info -> arrogance, <ls>L.</ls><info, p. 1326,2 (csl-corrections#453)
+218123 old <s>garvi</s> ¦ <lex>f.</lex> arrogance, l.<info n="sup"/><info lex="f"/>
+218123 new <s>garvi</s> ¦ <lex>f.</lex> arrogance, <ls>L.</ls><info n="sup"/><info lex="f"/>
+; 15979 ( -> <ls n="Hariv.">15979</ls> (, p. 397,3 (csl-corrections#466)
+250172 old ¦ a particular manner of fighting (<ab>cf.</ab> <s>˚tra-hasta</s>), 15979 (<ab>v.l.</ab> <s>cakraka</s>)<info lex="inh"/>
+250172 new ¦ a particular manner of fighting (<ab>cf.</ab> <s>˚tra-hasta</s>), <ls n="Hariv.">15979</ls> (<ab>v.l.</ab> <s>cakraka</s>)<info lex="inh"/>
+; , 8952.<info -> , <ls n="Hariv.">8952</ls>.<info, p. 397,3 (csl-corrections#466)
+250175 old ¦ <ab>N.</ab> of a wood near the mountain <s1>Raivataka</s1>, 8952.<info lex="inh"/>
+250175 new ¦ <ab>N.</ab> of a wood near the mountain <s1>Raivataka</s1>, <ls n="Hariv.">8952</ls>.<info lex="inh"/>
+; causing <s>w</s> to -> causing <s>t</s> to, p. 431,2 (csl-corrections#458)
+274584 old <s>ta—para—karaRa</s> ¦ <lex>n.</lex> causing <s>w</s> to follow, <ls n="Pāṇ.">vi, 1, 91</ls>, <ls>Kāś.</ls><info lex="n"/>
+274584 new <s>ta—para—karaRa</s> ¦ <lex>n.</lex> causing <s>t</s> to follow, <ls n="Pāṇ.">vi, 1, 91</ls>, <ls>Kāś.</ls><info lex="n"/>
+; east ward -> eastward, p. 704,1 (csl-corrections#517)
+467378 old <s>prAg—Ayata</s> ¦ <lex>mf(<s>A</s>)n.</lex> extending east ward, <ls>ĀśvŚr.</ls>; <ls>MBh.</ls><info lex="m:f#A:n"/>
+467378 new <s>prAg—Ayata</s> ¦ <lex>mf(<s>A</s>)n.</lex> extending eastward, <ls>ĀśvŚr.</ls>; <ls>MBh.</ls><info lex="m:f#A:n"/>
+; (<s>mahA-</s>) -> (<s>mahA/-</s>), p. 798,3 (csl-corrections#512)
+536070 old <s>mahA—manas</s> ¦ <lex>mfn.</lex> (<s>mahA-</s>) <ab n="great">gr˚</ab>-minded, high-<ab n="minded">m˚</ab>, magnanimous, <ls>RV.</ls>; <ls>MBh.</ls>; <ls>R.</ls>; <ls>Śiś.</ls> arrogant-minded, proud, haughty, <ls>ChUp.</ls>; <ls>MBh.</ls><info lex="m:f:n"/>
+536070 new <s>mahA—manas</s> ¦ <lex>mfn.</lex> (<s>mahA/-</s>) <ab n="great">gr˚</ab>-minded, high-<ab n="minded">m˚</ab>, magnanimous, <ls>RV.</ls>; <ls>MBh.</ls>; <ls>R.</ls>; <ls>Śiś.</ls> arrogant-minded, proud, haughty, <ls>ChUp.</ls>; <ls>MBh.</ls><info lex="m:f:n"/>
+; SfNKaRikA -> SfNKARikA, p. 1071,1 (csl-corrections#369)
+720157 old <s>SiNGARikA</s> ¦ <lex>f.</lex> (also written <s>siNG˚</s>) <ab>id.</ab> (<ab>cf.</ab> <s>SfNKaRikA</s>). <info lex="f"/>
+720157 new <s>SiNGARikA</s> ¦ <lex>f.</lex> (also written <s>siNG˚</s>) <ab>id.</ab> (<ab>cf.</ab> <s>SfNKARikA</s>). <info lex="f"/>
+; the man point -> the main point, p. 1208,2 (csl-corrections#517)
+806347 old ¦ the being the man point or principal matter, <ls>Sāh.</ls><info lex="inh"/>
+806347 new ¦ the being the main point or principal matter, <ls>Sāh.</ls><info lex="inh"/>

@@ -1,0 +1,11 @@
+; stc: errors of the digitization reported in Daily Corrections, 27-12-2026
+; every reading checked against the printed page; see readme_queue.txt
+; (<ab>fig.</ab> ; -> (<ab>fig.</ab>) ;, p. 502,2 (csl-corrections#398)
+96521 old (<ab>fig.</ab> ; effet, résultat <lbinfo n="3"/>
+96521 new (<ab>fig.</ab>) ; effet, résultat <lbinfo n="3"/>
+; élément, élément. -> élément, élément, p. 558,1 (csl-corrections#361)
+105349 old <P>{%˚bhūta-%} <ab>a.</ab> grand ; <ab>m.</ab> grand être ; <ab>nt.</ab> grand élément, élément.
+105349 new <P>{%˚bhūta-%} <ab>a.</ab> grand ; <ab>m.</ab> grand être ; <ab>nt.</ab> grand élément, élément
+; au point. -> au point, p. 866,1 (csl-corrections#516)
+159230 old {@stambhita-@}¦ <ab>a. v.</ab> figé, paralysé ; arrêté, supprimé, amené au point.
+159230 new {@stambhita-@}¦ <ab>a. v.</ab> figé, paralysé ; arrêté, supprimé, amené au point

@@ -16,3 +16,16 @@
   The XML gate was NOT run; it runs at drain time.
 - drain-time rule: re-verify against the delivery base first -
       python scripts/august_disposition_audit.py dry-apply --main shs=<shs.txt at origin/main>
+
+# shs corrections from Daily Corrections (27-12-2026) - change_shs_2.txt
+
+- 5 records.
+- in each entry the printed page has the corrected reading, so the error is in the
+  digitization, not in the book:
+  L10943      p. 192-a     Bosterity -> Posterity (csl-corrections#403)
+  L11006      p. 193-a     kulmAzABimuta -> kulmAzABisuta (csl-corrections#405)
+  L11113      p. 195-a     kumumADipa -> kusumADipa (csl-corrections#420)
+- validated 27-12-2026 against csl-orig main 6fc1ae96 (dry-apply: 0 failed).
+  The XML gate was NOT run; it runs at drain time.
+- drain-time rule: re-verify against the delivery base first -
+      python scripts/august_disposition_audit.py dry-apply --main shs=<shs.txt at origin/main>

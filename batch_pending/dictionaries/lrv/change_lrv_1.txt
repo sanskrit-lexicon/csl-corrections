@@ -1,0 +1,23 @@
+; lrv: errors of the digitization reported in Daily Corrections, 27-12-2026
+; every reading checked against the printed page; see readme_queue.txt
+; 9. insincere -> 3. insincere, p. 192-31 (csl-corrections#361)
+35426 old {#kuwila#}¦ {%a. (f. {#lA#})%} 1. Crooked, bent, curved, curled, <ls>R.</ls>vi.82, xix.17; 2. tortuous; 9. insincere, fraudulent, dishonest.
+35426 new {#kuwila#}¦ {%a. (f. {#lA#})%} 1. Crooked, bent, curved, curled, <ls>R.</ls>vi.82, xix.17; 2. tortuous; 3. insincere, fraudulent, dishonest.
+; caturviDA b hikzavaste … paramahaMSaSca -> caturviDA Bikzavaste … paramahaMsaSca, p. 193-02 (csl-corrections#361)
+35447 old {#kuwI-caka#}¦ {%m.%} a religious mendicant of a particular order ({#caturviDA b hikzavaste kuwIcakabahUdakO . haMsaH paramahaMSaSca yo'tra paScAt sa uttamaH#} <ls>Bh.</ls>).
+35447 new {#kuwI-caka#}¦ {%m.%} a religious mendicant of a particular order ({#caturviDA Bikzavaste kuwIcakabahUdakO . haMsaH paramahaMsaSca yo'tra paScAt sa uttamaH#} <ls>Bh.</ls>).
+; inseet -> insect, p. 194-23 (csl-corrections#368)
+35771 old {#kuMta#}¦ {%m.%} 1. A lance, a barbed dart, {#virahinikfMtanakuMtamaKAkftiketakidaMturitASe#} <ls>Git.G.</ls>i.; 2. a small animal, an inseet.
+35771 new {#kuMta#}¦ {%m.%} 1. A lance, a barbed dart, {#virahinikfMtanakuMtamaKAkftiketakidaMturitASe#} <ls>Git.G.</ls>i.; 2. a small animal, an insect.
+; same as {#kurdana#} -> same as {#kUrdana#}, p. 196-31 (csl-corrections#382)
+36206 old {#kurdana#}¦ {%n.%} The same as {#kurdana#} q.v.
+36206 new {#kurdana#}¦ {%n.%} The same as {#kUrdana#} q.v.
+; batching -> hatching, p. 197-05 (csl-corrections#388)
+36506 old {#kulAya-nilAya#}¦ {%m.%} the act or sitting in a nest, batching, brooding.
+36506 new {#kulAya-nilAya#}¦ {%m.%} the act or sitting in a nest, hatching, brooding.
+; segment of oil -> sediment of oil, p. 198-34 (csl-corrections#412)
+36731 old {#kuSika#}¦ {%(II) m.%} 1. Name of the grandfather of Viśvāmitra; 2. a plough-share; 3. segment of oil.
+36731 new {#kuSika#}¦ {%(II) m.%} 1. Name of the grandfather of Viśvāmitra; 2. a plough-share; 3. sediment of oil.
+; a rosegay -> a nosegay, p. 199-14 (csl-corrections#422)
+36881 old {#kusuma-stabaka#}¦ {%m.%} a rosegay, a bouquet, {#kusumastabakasyeva dve gatI sto manasvinAm#} <ls>Bhartr.</ls>ii.33.
+36881 new {#kusuma-stabaka#}¦ {%m.%} a nosegay, a bouquet, {#kusumastabakasyeva dve gatI sto manasvinAm#} <ls>Bhartr.</ls>ii.33.

@@ -1,0 +1,5 @@
+; ae: errors of the digitization reported in Daily Corrections, 27-12-2026
+; every reading checked against the printed page; see readme_queue.txt
+; nIqaH-qaH -> nIqaH-qaM, p. 306 (csl-corrections#414)
+41520 old {@Nest@}¦,Ⓒ<lex>s.</lex>Ⓓ<s>nIqaH-qaH, kulAyaH, nilayaH, pakzisTAnaM-gfhaM</s>.
+41520 new {@Nest@}¦,Ⓒ<lex>s.</lex>Ⓓ<s>nIqaH-qaM, kulAyaH, nilayaH, pakzisTAnaM-gfhaM</s>.
