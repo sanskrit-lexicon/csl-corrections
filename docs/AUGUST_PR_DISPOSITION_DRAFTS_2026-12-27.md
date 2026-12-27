@@ -7,6 +7,11 @@ been closed or commented on by this wave: posting and closing are human/host act
 `sanskrit-lexicon` repositories. Evidence for every statement below is in the
 [disposition packet](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/docs/AUGUST_PR_DISPOSITION_PACKET_2026-12-27.md).
 
+One automatic trace exists, disclosed 27-12-2026: because csl-corrections PR #525 links
+csl-orig #2884 and #2885 by URL, GitHub added a `cross-referenced` timeline entry to
+each of them (packet §8). It is not a post, and nothing from this file has been
+published.
+
 ## 1. What the drafts say, and what they deliberately do not say
 
 The audit found **nothing superseded**: 0 of 21,868 August changes are in

@@ -55,6 +55,10 @@ python scripts/check_batch_pending_tracked.py --list
   the PR's merge commit, which is always "ahead" of `origin/main`, and it was fetched
   from the remote — so the unpushed-commit test is skipped there with a printed note.
   The test still binds locally and on `push` runs.
+  The skip needs both runner variables (`GITHUB_ACTIONS=true` and
+  `GITHUB_EVENT_NAME=pull_request`), so one exported variable in a local shell cannot
+  switch it off; and a comparison ref that cannot be resolved prints `WARN … NOT
+  evaluated` instead of passing silently.
 - `--list` is unconditionally exit 0 (a dry inventory), even with a dirty working
   tree — dirt is printed as a note on stderr, never turns `--list` into a failure.
 

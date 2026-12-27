@@ -531,6 +531,8 @@ def cmd_dry_apply(a: argparse.Namespace) -> int:
     """
     rows = queue_rows(Path(a.queue))
     bad = 0
+    if a.out_dir:
+        Path(a.out_dir).mkdir(parents=True, exist_ok=True)
     for dct in sorted({r["dict"] for r in rows}):
         recs = [r for r in rows if r["dict"] == dct]
         if dct not in a.main_spec:

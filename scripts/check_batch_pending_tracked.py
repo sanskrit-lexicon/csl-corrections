@@ -52,6 +52,16 @@ def _upstream_ref() -> str:
     return "origin/main"
 
 
+def _ci_pull_request() -> bool:
+    """True only on a GitHub Actions runner serving a ``pull_request`` event.
+
+    Both variables are set by the runner. Requiring both keeps a local shell
+    from switching the unpushed-commit test off with one exported variable.
+    """
+    return (os.environ.get("GITHUB_ACTIONS") == "true"
+            and os.environ.get("GITHUB_EVENT_NAME") == "pull_request")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument(
@@ -111,13 +121,20 @@ def main() -> int:
     # 2026-12-12 and 2026-12-13 PR runs both failed this way). That runner's tree
     # was fetched FROM the remote, so local-only work cannot be what is tested;
     # unpushed commits never reach the PR.
-    if os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
-        print("note: pull_request run — tree fetched from origin; "
+    if _ci_pull_request():
+        print("note: pull_request run on a GitHub runner — tree fetched from origin; "
               "unpushed-commit check not applicable")
     else:
         upstream = _upstream_ref()
         ahead = _run(["git", "rev-list", "--count", f"{upstream}..HEAD"])
-        if ahead.returncode == 0:
+        if ahead.returncode != 0:
+            # Loud, not silent: an unusable comparison ref means "not evaluated",
+            # never a pass (the pre-H9009 behaviour passed quietly).
+            print(f"WARN: could not compare HEAD with {upstream} — "
+                  "unpushed-commit check NOT evaluated "
+                  f"({(ahead.stderr or '').strip()[:120] or 'rev-list failed'})",
+                  file=sys.stderr)
+        else:
             try:
                 n_ahead = int((ahead.stdout or "0").strip() or "0")
             except ValueError:

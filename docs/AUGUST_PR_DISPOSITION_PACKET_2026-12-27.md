@@ -10,6 +10,11 @@ wave 1, executed as handoff H9009 by GLM 5.4 (zai-coding-plan/glm-5.4). Audit-on
 by SHA-256 only). Companion drafts:
 [AUGUST_PR_DISPOSITION_DRAFTS_2026-12-27.md](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/docs/AUGUST_PR_DISPOSITION_DRAFTS_2026-12-27.md).
 
+**Correction (27-12-2026, verifier round):** read "zero writes" above as *no writes by
+this wave* — commits, branches, comments, reviews, labels, closes, merges: zero — plus
+one automatic GitHub cross-reference on csl-orig #2884 and #2885, disclosed in §8. The
+sentence above is kept as first written so the correction stays visible.
+
 ## 1. Verdicts
 
 | csl-orig PR | payload | superseded-landed | still-owed | conflict | unclassifiable | verdict |
@@ -183,11 +188,44 @@ fail the same lookup and are recorded for completeness only.
 
 - `csl-orig` writes: **0** (read-only `gh pr diff` / contents API calls; no clone
   written, no branch, no commit).
+- **Scope of that "0", corrected 27-12-2026:** it counts acts by this wave — no comment,
+  review, label, close or merge either (independent verifier: issue comments, review
+  comments and reviews on #2884 and #2885 are 0/0/0; both still `OPEN` at `33a2354f` /
+  `8c0f434b`). **One automatic side effect is disclosed:** the body of this repository's
+  PR #525 links csl-orig #2884 and #2885 by URL, so GitHub added a `cross-referenced`
+  timeline entry to each of them (2026-12-27T00:45:19Z) showing the #525 title. It is
+  not a post, it cannot be removed, and none of the draft texts was published. The
+  independent verifier flagged the unqualified wording; the bullet above is kept as
+  written at `8f01459`.
 - Payload vendored: **none** — the diff files and `main` extracts stayed in the scratch
   directory; this repository received the 8 MB queue files that *are* the changefiles
   (regenerated mw + 5 copies), the audit script, this packet and the evidence files.
 - Stop conditions of the autonomy contract: none triggered — no unclassifiable record,
   no conflict, every November issue decided as "unverified → listed".
+
+## 9. Independent verification (27-12-2026)
+
+Verifier distinct from the executor: an OpenCode `general` subagent in a fresh session
+(model GLM-5.4, `zai-coding-plan/glm-5.4` — the same model family as the executor in a
+separate context), which re-ran every check itself in a fresh clone at `8f01459`.
+**Verdict: pass** on all six claims — CI green; selftest 47 files / 63,650 rows / 7
+re-queue copies skipped; ruff F821 clean; classification reproduced (#2884 57 and
+#2885 21,811, all still-owed) with a `summary.json` byte-identical to the committed
+one; dry-apply 0 failed for all four dictionaries; fence 25 files in the expected
+paths; queue 21,868 records with the five copies byte-identical. It also found four
+things:
+
+| finding | what was done |
+|---|---|
+| "zero `csl-orig` writes" ignored the automatic cross-reference entries | correction bullets added here (§8) and in the drafts doc; the original lines are kept so the correction stays visible |
+| the unpushed-commit test could be switched off by one exported variable | the skip now needs `GITHUB_ACTIONS=true` **and** `GITHUB_EVENT_NAME=pull_request` (runner only) |
+| a comparison ref that cannot be resolved passed silently (pre-existing) | prints `WARN … NOT evaluated` on stderr instead (exit code unchanged) |
+| `dry-apply --out-dir` crashed on a missing directory | the directory is created |
+| `classify` prints ~1.1 MB of stale-record references to stdout (cosmetic; `summary.json` is unaffected) | not changed: that line is inside the stale-base guard's 3-day window, so a rewrite needs a human override — left for a later pass |
+
+Unchanged, by design: in a clone whose branch tracks its already-pushed upstream the
+local check exits 0 — nothing is unpushed there. "Still binding locally" means *with
+unpushed commits*, which the verifier confirmed (exit 1).
 
 _Dr. Mārcis Gasūns_
 
