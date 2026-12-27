@@ -44,7 +44,13 @@ matching queue directory** — every record would then fail its `old` match. Re-
 against the delivery base at drain time:
 `python scripts/august_disposition_audit.py dry-apply --main <dict>=<dict.txt at origin/main>`.
 
-**One repo_housekeeping item remains queued (04-09-2026)** —
+**Code patches for 14 blank entries in PWG and GRA (queued 27-12-2026)** —
+[`repo_housekeeping/display_blank_entries_pwg_gra/`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/repo_housekeeping/display_blank_entries_pwg_gra/readme.txt):
+one patch each for csl-pywork, csl-websanlexicon and csl-apidev. Read its section "Overlap"
+first: csl-websanlexicon [PR #203](https://github.com/sanskrit-lexicon/csl-websanlexicon/pull/203)
+and csl-apidev [PR #247](https://github.com/sanskrit-lexicon/csl-apidev/pull/247) fix only the PWG part.
+
+**One older repo_housekeeping item remains queued (04-09-2026)** —
 [`repo_housekeeping/etymology_stats_redteam_rows34/`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/repo_housekeeping/etymology_stats_redteam_rows34/readme.txt)
 (patch for csl-orig `v02/etymology_stats/` — PAPER_DRAFT set-equality column + strict
 redefinition, rows R3–R4 of review sheet `h3537-delta-redteam_26-08-26`, prepared by
