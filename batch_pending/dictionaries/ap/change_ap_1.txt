@@ -1,0 +1,137 @@
+; ap: keys of alternate headwords that kept only the printed ending (AP#15), 27-12-2026
+; see readme_queue.txt
+; agrevanam + ending -> agrevaRam
+5264 old <L>260.036<pc>0020-2<k1>agreRam<k2>agreRam<e>2
+5264 new <L>260.036<pc>0020-2<k1>agrevaRam<k2>agrevaRam<e>2
+; adridroRi + ending -> adridroRI
+14144 old <L>986.054<pc>0057-2<k1>adriRI<k2>adriRI<e>2
+14144 new <L>986.054<pc>0057-2<k1>adridroRI<k2>adridroRI<e>2
+; avayAjaH + ending -> avayAjO
+60302 old <L>5160.002<pc>0252-1<k1>yAjO<k2>yAjO<e>1
+60302 new <L>5160.002<pc>0252-1<k1>avayAjO<k2>avayAjO<e>1
+; uttararAmacaritam + ending -> uttararAmacaritram
+101010 old <L>8677.168<pc>0409-1<k1>uttaratram<k2>uttaratram<e>2
+101010 new <L>8677.168<pc>0409-1<k1>uttararAmacaritram<k2>uttararAmacaritram<e>2
+; uttaravayasam + ending -> uttaravayas
+101030 old <L>8677.178<pc>0409-1<k1>uttaras<k2>uttaras<e>2
+101030 new <L>8677.178<pc>0409-1<k1>uttaravayas<k2>uttaravayas<e>2
+; udakIrRaH + ending -> udakIryaH
+103503 old <L>8897.026<pc>0419-2<k1>udaryaH<k2>udaryaH<e>2
+103503 new <L>8897.026<pc>0419-2<k1>udakIryaH<k2>udakIryaH<e>2
+; ftasadanam + ending -> ftasadanI
+120323 old <L>10568.058<pc>0489-2<k1>ftanI<k2>ftanI<e>2
+120323 new <L>10568.058<pc>0489-2<k1>ftasadanI<k2>ftasadanI<e>2
+; kaWinapfzWaH + ending -> kaWinapfzWakaH
+129217 old <L>11251.022<pc>0521-2<k1>kaWinakaH<k2>kaWinakaH<e>2
+129217 new <L>11251.022<pc>0521-2<k1>kaWinapfzWakaH<k2>kaWinapfzWakaH<e>2
+; karakaRwakaH + ending -> karakaRwakam
+133457 old <L>11537.040<pc>0534-1<k1>karakam<k2>karakam<e>2
+133457 new <L>11537.040<pc>0534-1<k1>karakaRwakam<k2>karakaRwakam<e>2
+; karRaSUlaH + ending -> karRaSUlam
+135215 old <L>11615.166<pc>0539-2<k1>karRalam<k2>karRalam<e>2
+135215 new <L>11615.166<pc>0539-2<k1>karRaSUlam<k2>karRaSUlam<e>2
+; karmakArmukaH + ending -> karmakArmukam
+135955 old <L>11667.072<pc>0542-1<k1>karmakam<k2>karmakam<e>2
+135955 new <L>11667.072<pc>0542-1<k1>karmakArmukam<k2>karmakArmukam<e>2
+; koSapewakaH + ending -> koSapewakam
+156637 old <L>13002.046<pc>0609-1<k1>koSakam<k2>koSakam<e>2
+156637 new <L>13002.046<pc>0609-1<k1>koSapewakam<k2>koSapewakam<e>2
+; kzmAvalayaH + ending -> kzmAvalayam
+163048 old <L>13478.032<pc>0631-1<k1>kzmAyam<k2>kzmAyam<e>2
+163048 new <L>13478.032<pc>0631-1<k1>kzmAvalayam<k2>kzmAvalayam<e>2
+; goSAlam + ending -> goSAlA
+176279 old <L>14268.396<pc>0674-1<k1>golA<k2>golA<e>2
+176279 new <L>14268.396<pc>0674-1<k1>goSAlA<k2>goSAlA<e>2
+; cucukaH + ending -> cucukam
+187963 old <L>15028.002<pc>0712-2<k1>kam<k2>kam<e>1
+187963 new <L>15028.002<pc>0712-2<k1>cucukam<k2>cucukam<e>1
+; cutaH + ending -> cutiH
+188052 old <L>15042.002<pc>0712-2<k1>tiH<k2>tiH<e>1
+188052 new <L>15042.002<pc>0712-2<k1>cutiH<k2>cutiH<e>1
+; tundaparimArja + ending -> tundaparimfja
+207932 old <L>16560.028<pc>0778-1<k1>tundamfja<k2>tundamfja<e>2
+207932 new <L>16560.028<pc>0778-1<k1>tundaparimfja<k2>tundaparimfja<e>2
+; dEnam + ending -> dEnyam
+228158 old <L>17573.002<pc>0838-1<k1>nyam<k2>nyam<e>1
+228158 new <L>17573.002<pc>0838-1<k1>dEnyam<k2>dEnyam<e>1
+; DurIRaH + ending -> DurIyaH
+236341 old <L>18049.006<pc>0864-1<k1>DuryaH<k2>DuryaH,<e>1
+236341 new <L>18049.006<pc>0864-1<k1>DurIyaH<k2>DurIyaH,<e>1
+; navasaraH + ending -> navasaram
+242248 old <L>18400.094<pc>0882-2<k1>navaram<k2>navaram<e>2
+242248 new <L>18400.094<pc>0882-2<k1>navasaram<k2>navasaram<e>2
+; nidarSaka + ending -> nidarSanam
+246741 old <L>18758.002<pc>0898-2<k1>nam<k2>nam<e>1
+246741 new <L>18758.002<pc>0898-2<k1>nidarSanam<k2>nidarSanam<e>1
+; nirvyaTa + ending -> nirvyaTana
+250612 old <L>18923.662<pc>0911-1<k1>nirna<k2>nirna<e>2
+250612 new <L>18923.662<pc>0911-1<k1>nirvyaTana<k2>nirvyaTana<e>2
+; pakzapAtitA + ending -> pakzapAtitvam
+259809 old <L>19673.064<pc>0945-2<k1>pakzatvam<k2>pakzatvam<e>2
+259809 new <L>19673.064<pc>0945-2<k1>pakzapAtitvam<k2>pakzapAtitvam<e>2
+; paraBftaH + ending -> paraBftA
+266201 old <L>19937.246<pc>0965-1<k1>paratA<k2>paratA<e>2
+266201 new <L>19937.246<pc>0965-1<k1>paraBftA<k2>paraBftA<e>2
+; pAdakawakaH + ending -> pAdakawakam
+277327 old <L>21041.092<pc>1007-2<k1>pAdakam<k2>pAdakam<e>2
+277327 new <L>21041.092<pc>1007-2<k1>pAdakawakam<k2>pAdakawakam<e>2
+; pAdavezwanikaH + ending -> pAdavezwanikam
+277631 old <L>21041.216<pc>1008-1<k1>pAdakam<k2>pAdakam<e>2
+277631 new <L>21041.216<pc>1008-1<k1>pAdavezwanikam<k2>pAdavezwanikam<e>2
+; pArSvaSUlaH + ending -> pArSvaSUlam
+279922 old <L>21235.072<pc>1015-1<k1>pArSvalam<k2>pArSvalam<e>2
+279922 new <L>21235.072<pc>1015-1<k1>pArSvaSUlam<k2>pArSvaSUlam<e>2
+; maDupuram + ending -> maDupurI
+344182 old <L>25646.188<pc>1229-2<k1>maDurI<k2>maDurI<e>2
+344182 new <L>25646.188<pc>1229-2<k1>maDupurI<k2>maDupurI<e>2
+; mahAruj + ending -> mahAruja
+352662 old <L>25943.758<pc>1252-2<k1>mahAja<k2>mahAja<e>2
+352662 new <L>25943.758<pc>1252-2<k1>mahAruja<k2>mahAruja<e>2
+; mUtraSUlaH + ending -> mUtraSUlam
+361762 old <L>26504.074<pc>1281-1<k1>mUtralam<k2>mUtralam<e>2
+361762 new <L>26504.074<pc>1281-1<k1>mUtraSUlam<k2>mUtraSUlam<e>2
+; mfdusArA + ending -> mfdusAram
+364063 old <L>26602.074<pc>1287-2<k1>mfduram<k2>mfduram<e>2
+364063 new <L>26602.074<pc>1287-2<k1>mfdusAram<k2>mfdusAram<e>2
+; yOvanakaRwakaH + ending -> yOvanakaRwakam
+373868 old <L>27169.034<pc>1320-2<k1>yOvanakam<k2>yOvanakam<e>2
+373868 new <L>27169.034<pc>1320-2<k1>yOvanakaRwakam<k2>yOvanakaRwakam<e>2
+; raktavAlukam + ending -> raktavAlukA
+374536 old <L>27187.194<pc>1322-1<k1>raktakA<k2>raktakA<e>2
+374536 new <L>27187.194<pc>1322-1<k1>raktavAlukA<k2>raktavAlukA<e>2
+; raRaraRakaH + ending -> raRaraRakam
+375865 old <L>27248.078<pc>1326-1<k1>raRakam<k2>raRakam<e>2
+375865 new <L>27248.078<pc>1326-1<k1>raRaraRakam<k2>raRaraRakam<e>2
+; latAvalayaH + ending -> latAvalayam
+386266 old <L>27806.074<pc>1358-1<k1>latAyam<k2>latAyam<e>2
+386266 new <L>27806.074<pc>1358-1<k1>latAvalayam<k2>latAvalayam<e>2
+; leKAvalayaH + ending -> leKAvalayam
+389761 old <L>28101.022<pc>1370-2<k1>leKAyam<k2>leKAyam<e>2
+389761 new <L>28101.022<pc>1370-2<k1>leKAvalayam<k2>leKAvalayam<e>2
+; vAjapeyaH + ending -> vAjapeyam
+402578 old <L>28862.022<pc>1409-2<k1>vAjayam<k2>vAjayam<e>2
+402578 new <L>28862.022<pc>1409-2<k1>vAjapeyam<k2>vAjapeyam<e>2
+; viwapewakaH + ending -> viwapewakam
+410220 old <L>29483.024<pc>1435-1<k1>viwakam<k2>viwakam<e>2
+410220 new <L>29483.024<pc>1435-1<k1>viwapewakam<k2>viwapewakam<e>2
+; vizwapaH + ending -> vizwapam
+421753 old <L>30471.002<pc>1479-1<k1>pam<k2>pam<e>1
+421753 new <L>30471.002<pc>1479-1<k1>vizwapam<k2>vizwapam<e>1
+; SatamAnaH + ending -> SatamAnam
+435802 old <L>31610.158<pc>1530-1<k1>Satanam<k2>Satanam<e>2
+435802 new <L>31610.158<pc>1530-1<k1>SatamAnam<k2>SatamAnam<e>2
+; SAlAjiraH + ending -> SAlAjiram
+441225 old <L>31959.022<pc>1547-1<k1>SAlAram<k2>SAlAram<e>2
+441225 new <L>31959.022<pc>1547-1<k1>SAlAjiram<k2>SAlAjiram<e>2
+; SAlyodanaH + ending -> SAlyodanam
+441304 old <L>31965.022<pc>1547-2<k1>SAlinam<k2>SAlinam<e>2
+441304 new <L>31965.022<pc>1547-2<k1>SAlyodanam<k2>SAlyodanam<e>2
+; samacaturBujaH + ending -> samacaturBujam
+464724 old <L>33688.070<pc>1628-2<k1>samajam<k2>samajam<e>2
+464724 new <L>33688.070<pc>1628-2<k1>samacaturBujam<k2>samacaturBujam<e>2
+; samatriBujaH + ending -> samatriBujam
+464754 old <L>33688.084<pc>1628-2<k1>samajam<k2>samajam<e>2
+464754 new <L>33688.084<pc>1628-2<k1>samatriBujam<k2>samatriBujam<e>2
+; samatA + ending -> samatvam
+464983 old <L>33689.002<pc>1629-1<k1>tvam<k2>tvam<e>1
+464983 new <L>33689.002<pc>1629-1<k1>samatvam<k2>samatvam<e>1

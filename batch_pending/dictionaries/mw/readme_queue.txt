@@ -87,3 +87,13 @@
 - validated 27-12-2026 against csl-orig main 6fc1ae96 (dry-apply: 0 failed).
   The XML gate was NOT run; it runs at drain time.
 - not part of csl-orig PR #2885 and still owed after it merges.
+
+# mw headword correction (27-12-2026) - change_mw_7.txt
+
+- 1 record, from COLOGNE#226: L236558, p. 1176,1 had the key "sanaprokta". The record is of type
+  2A, so it continues the record before it, L236557 "samprokta"; both are about "samprokta"
+  ("declared, announced, proclaimed"). Found by a rule check over the whole file; NOT compared
+  with the scan.
+- validated 27-12-2026 against csl-orig main 6fc1ae96 (dry-apply: 0 failed).
+  The XML gate was NOT run; it runs at drain time.
+- not part of csl-orig PR #2885 and still owed after it merges.

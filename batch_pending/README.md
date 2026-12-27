@@ -59,6 +59,8 @@ August provenance — per-record evidence in the
 | pw | [`change_pw_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/pw/change_pw_1.txt) | 1 | **new, not part of the August payload**: a page mark inside Sanskrit text, which was transliterated with it |
 | pwkvn | [`change_pwkvn_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/pwkvn/change_pwkvn_1.txt) | 2 | **new, not part of the August payload**: page marks inside Sanskrit text, which were transliterated with it |
 | ieg | [`change_ieg_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/ieg/change_ieg_1.txt) | 81 | **new, not part of the August payload**: keys that disagree with their printed headword; 25 of them were ??? |
+| ap | [`change_ap_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/ap/change_ap_1.txt) | 45 | **new, not part of the August payload**: keys of alternate headwords that kept only the printed ending (AP#15) |
+| mw | [`change_mw_7.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/mw/change_mw_7.txt) | 1 | **new, not part of the August payload**: a mistyped headword found by a rule check; not compared with the scan |
 
 Each change file opens with a `; requeue-of:` header naming its dated source. The loci
 census (`scripts/build_correction_loci.py`) skips marked copies, so these records stay
