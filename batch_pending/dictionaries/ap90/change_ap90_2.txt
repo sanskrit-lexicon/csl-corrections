@@ -1,0 +1,8 @@
+; requeue-of: batch_20260804/dictionaries/ap90/change_ap90_2.txt
+; H9009 27-12-2026 re-queued from csl-orig PR #2884 (open since 2026-08-04) — records re-verified against csl-orig main 6fc1ae96; see readme_queue.txt next to this file
+; CORRECTIONS#434 residual / H1523: bare --Comp./--COMP. -> proper {@--Comp.@}
+; so make_xml emits Comp. header not leftover -Comp. text
+182439 old {@--2@} A frog. --Comp. {#--iMduH#} an <lbinfo n="epi+thet"/>
+182439 new {@--2@} A frog. {@--Comp.@} {#--iMduH#} an <lbinfo n="epi+thet"/>
+270173 old senses). --COMP. {#--aMtaH#} the end of the
+270173 new senses). {@--Comp.@} {#--aMtaH#} the end of the

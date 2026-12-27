@@ -87,3 +87,15 @@ will hit the same thing:
 Validated: "All records parsed by ET", isolated tempparent build, csl-orig never written
 to, build confirmed to have consumed the corrected text. No BOM (3c4c3e). Line count
 unchanged (877,235). Diff scope exactly 21,811 lines and nothing else.
+
+--- ADDENDUM 27-12-2026: RE-QUEUED (H9009) ---
+PRs #2884 and #2885 are still open; the December batch (#2927, pw + pwg) superseded
+none of their changes. All 21,868 records are re-queued in batch_pending/dictionaries/
+with August provenance — see docs/AUGUST_PR_DISPOSITION_PACKET_2026-12-27.md.
+TRAP, do not re-copy from this folder: dictionaries/mw/change_mw_1.txt and change_mw_2.txt
+here keep the PRE-relocation line numbers (1,199 of 21,791 records at their own number,
+20,584 at number+1; the July deletion at line 59923). They record what was queued in
+July, not what #2885 carries. The queue copies were regenerated from the PR payload
+against csl-orig main 6fc1ae96 (mw blob e72bbf56): every 'old' line matches at its
+line number. ap90 / mw72 / pwg files here are exact and were copied byte-identically.
+GLM 5.4 (zai-coding-plan/glm-5.4)

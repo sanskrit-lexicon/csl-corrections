@@ -1,6 +1,6 @@
 # batch_pending durability — never leave validated changefiles local-only
 
-_Created: 01-08-2026 · Last updated: 09-08-2026_
+_Created: 01-08-2026 · Last updated: 27-12-2026_
 
 **Why this exists (H2086):** agent-validated `updateByLine` changefiles for the next
 monthly csl-orig batch sit in `batch_pending/`. If they are only on one machine,
@@ -51,6 +51,14 @@ python scripts/check_batch_pending_tracked.py --list
   failure this check exists to catch, so it is now a hard failure, not a note.
 - The check runs `git fetch origin` first, so the comparison reflects current remote
   state, not a stale local view of the tracking branch.
+- Not applicable in a GitHub `pull_request` run (H9009, 27-12-2026): the runner holds
+  the PR's merge commit, which is always "ahead" of `origin/main`, and it was fetched
+  from the remote — so the unpushed-commit test is skipped there with a printed note.
+  The test still binds locally and on `push` runs.
+  The skip needs both runner variables (`GITHUB_ACTIONS=true` and
+  `GITHUB_EVENT_NAME=pull_request`), so one exported variable in a local shell cannot
+  switch it off; and a comparison ref that cannot be resolved prints `WARN … NOT
+  evaluated` instead of passing silently.
 - `--list` is unconditionally exit 0 (a dry inventory), even with a dirty working
   tree — dirt is printed as a note on stderr, never turns `--list` into a failure.
 

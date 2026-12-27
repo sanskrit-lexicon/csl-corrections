@@ -8,6 +8,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -49,6 +50,16 @@ def _upstream_ref() -> str:
     if r.returncode == 0 and ref:
         return ref
     return "origin/main"
+
+
+def _ci_pull_request() -> bool:
+    """True only on a GitHub Actions runner serving a ``pull_request`` event.
+
+    Both variables are set by the runner. Requiring both keeps a local shell
+    from switching the unpushed-commit test off with one exported variable.
+    """
+    return (os.environ.get("GITHUB_ACTIONS") == "true"
+            and os.environ.get("GITHUB_EVENT_NAME") == "pull_request")
 
 
 def main() -> int:
@@ -103,18 +114,36 @@ def main() -> int:
     # Unpushed commits containing batch_pending work — a FAIL, not a soft warn.
     # (H2306: was WARN+exit-0; that silently passes a local-only queue, the exact
     # durability failure H2086 exists to prevent.)
-    upstream = _upstream_ref()
-    ahead = _run(["git", "rev-list", "--count", f"{upstream}..HEAD"])
-    if ahead.returncode == 0:
-        try:
-            n_ahead = int((ahead.stdout or "0").strip() or "0")
-        except ValueError:
-            n_ahead = 0
-        if n_ahead > 0 and tracked_set:
-            problems.append(
-                f"HEAD is {n_ahead} commit(s) ahead of {upstream} — "
-                f"push so batch_pending is off-machine durable"
-            )
+    #
+    # Not applicable in a ``pull_request`` run (H9009): GitHub checks out the PR's
+    # MERGE commit, which is always "ahead" of origin/main, so the test turned the
+    # gate red for every PR that adds a tracked queue file — durable or not (the
+    # 2026-12-12 and 2026-12-13 PR runs both failed this way). That runner's tree
+    # was fetched FROM the remote, so local-only work cannot be what is tested;
+    # unpushed commits never reach the PR.
+    if _ci_pull_request():
+        print("note: pull_request run on a GitHub runner — tree fetched from origin; "
+              "unpushed-commit check not applicable")
+    else:
+        upstream = _upstream_ref()
+        ahead = _run(["git", "rev-list", "--count", f"{upstream}..HEAD"])
+        if ahead.returncode != 0:
+            # Loud, not silent: an unusable comparison ref means "not evaluated",
+            # never a pass (the pre-H9009 behaviour passed quietly).
+            print(f"WARN: could not compare HEAD with {upstream} — "
+                  "unpushed-commit check NOT evaluated "
+                  f"({(ahead.stderr or '').strip()[:120] or 'rev-list failed'})",
+                  file=sys.stderr)
+        else:
+            try:
+                n_ahead = int((ahead.stdout or "0").strip() or "0")
+            except ValueError:
+                n_ahead = 0
+            if n_ahead > 0 and tracked_set:
+                problems.append(
+                    f"HEAD is {n_ahead} commit(s) ahead of {upstream} — "
+                    f"push so batch_pending is off-machine durable"
+                )
 
     if problems:
         print("FAIL — batch_pending not durable yet:", file=sys.stderr)

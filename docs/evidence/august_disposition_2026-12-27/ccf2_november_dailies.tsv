@@ -1,0 +1,9 @@
+issue	date_for	state	open_records_in_issue	dict	L	headword	lookup_in_batch_20261213
+#470	2026-11-25	OPEN	8	n/a (form spam: 8 bot submissions, no dictionary content)	n/a	n/a	not verifiable as a correction; nothing batched
+#471	2026-11-26	OPEN	1	none (blank record)	none	none	blank record; nothing batched
+#472	2026-11-27	OPEN	1	AP90	28783	saMhananaM	ap90 has 0 records in batch_20261213 -> NOT batched
+#473	2026-11-28	OPEN	2	AP (+ 1 blank record)	5709.002	avyathaḥ	ap has 0 records in batch_20261213 -> NOT batched
+#474	2026-11-29	OPEN	1	AP90	029a	अतंद्रित	ap90 has 0 records in batch_20261213 -> NOT batched
+#477	2026-11-30	OPEN	1	MW	(blank)	इतिहासम्	mw has 0 records in batch_20261213 -> NOT batched
+#468	2026-11-23	OPEN	1	ap	(blank)	avyaktam	outside the ruled #470-#477 range; ap has 0 records -> NOT batched
+#469	2026-11-24	OPEN	1	MWE	134B	conveyance	outside the ruled #470-#477 range; MWE has 0 records -> NOT batched
