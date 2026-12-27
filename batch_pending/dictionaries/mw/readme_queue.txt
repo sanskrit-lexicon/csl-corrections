@@ -78,3 +78,12 @@
   lines that already have a record (the "&c." wrap) in change_mw_1.txt. Two records for one
   line are not allowed, so the "old" text there is the line AFTER change_mw_1.txt. Once
   csl-orig PR #2885 or change_mw_1.txt is applied, rename it to the next change_mw_N.txt.
+
+# mw tag correction (27-12-2026) - change_mw_5.txt
+
+- 1 record, from MWS#45: L254821.1 stumB, p. 1260,1. The English word "stump" was tagged as
+  Sanskrit (<s>); it becomes <etym>, like "stop" before it. Checked against the scan. No other
+  line of mw.txt has this pattern.
+- validated 27-12-2026 against csl-orig main 6fc1ae96 (dry-apply: 0 failed).
+  The XML gate was NOT run; it runs at drain time.
+- not part of csl-orig PR #2885 and still owed after it merges.
