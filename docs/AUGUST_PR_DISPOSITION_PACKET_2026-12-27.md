@@ -106,7 +106,7 @@ unclassifiable always re-queues.
 ## 4. What was re-queued, and why the mw files are regenerated
 
 Queue entries under [`batch_pending/dictionaries/`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/README.md)
-()21,868 records = 21,791 (`mw/change_mw_1.txt`) + 20
+21,868 records = 21,791 (`mw/change_mw_1.txt`) + 20
 (`mw/change_mw_2.txt`) + 54 (`mw72/change_mw72_1..3.txt`) + 2 (`ap90/change_ap90_2.txt`)
 + 1 (`pwg/change_pwg_1.txt`). Each file opens with a `; requeue-of:` header naming its
 dated source.
@@ -212,7 +212,7 @@ separate context), which re-ran every check itself in a fresh clone at `8f01459`
 re-queue copies skipped; ruff F821 clean; classification reproduced (#2884 57 and
 #2885 21,811, all still-owed) with a `summary.json` byte-identical to the committed
 one; dry-apply 0 failed for all four dictionaries; fence 25 files in the expected
-paths; queue 21,868 records with the five copies byte-identical. It also found four
+paths; queue 21,868 records with the five copies byte-identical. It also found five
 things:
 
 | finding | what was done |
@@ -291,4 +291,6 @@ Full columns (old/new briefs, evidence text): `ledger_2884.tsv` in the evidence 
 | 2884 | mw72 | ins | — | 316032 | old-at-line | `new` <L>39526.1<pc>0846-c<k1>reBilaka<k2>reBilaka |
 | 2884 | mw72 | ins | — | 316033 | old-at-line | `new` {{Lbody=39526}} |
 | 2884 | mw72 | ins | — | 316034 | old-at-line | `new` <LEND> |
-| 2884 | pwg | repl | 13639 | 13639 | old-at-line | `new` <div n="1">— 2〉 {%das Zeichen für den nasalen … |
+| 2884 | pwg | repl | 13639 | 13639 | old-at-line | `new` &lt;div n="1">— 2〉 &#123;%das Zeichen für den nasalen … |
+
+In the pwg row the leading `<` and the `{` before `%` are written as HTML entities, so the rendered text is unchanged while the GitHub Pages build stops reading a Liquid tag there. The literal form broke that build on `main` from #525 until this fix (the pages-build-deployment runs on `f3bdb6f` and `04a471c` both end with "Tag '&#123;%' was not properly terminated"); `scripts/check_liquid_literals.py` now refuses it at the pull request.
