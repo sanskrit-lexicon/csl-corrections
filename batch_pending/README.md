@@ -33,6 +33,7 @@ August provenance — per-record evidence in the
 | dict | change file(s) under `dictionaries/` | records | state on csl-orig `main` `6fc1ae96` |
 |---|---|---|---|
 | mw | [`change_mw_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/mw/change_mw_1.txt) + [`change_mw_2.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/mw/change_mw_2.txt) | 21,791 + 20 | **regenerated** from PR #2885 (the 2026-08-04 files carry stale line numbers); all 21,811 `old` lines match at their line number |
+| mw | [`change_mw_3.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/mw/change_mw_3.txt) | 7 | **new, not part of the August payload**: three text/tag errors and four split plant names, each checked against the scan |
 | mw72 | [`change_mw72_1..3.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/mw72/readme_queue.txt) | 54 ins | copies of the 2026-08-04 files; mw72 unchanged upstream since |
 | ap90 | [`change_ap90_2.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/ap90/change_ap90_2.txt) | 2 | copy; both `old` lines at their original line numbers |
 | pwg | [`change_pwg_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/pwg/change_pwg_1.txt) | 1 | copy; line 13639 is outside #2927's 2,079 |
@@ -40,7 +41,7 @@ August provenance — per-record evidence in the
 Each change file opens with a `; requeue-of:` header naming its dated source. The loci
 census (`scripts/build_correction_loci.py`) skips marked copies, so these records stay
 counted once under `batch_20260804`. **If csl-orig #2884 or #2885 merges first, drop the
-matching queue directory** — every record would then fail its `old` match. Re-verify
+matching queue directory** (for mw only `change_mw_1.txt` and `change_mw_2.txt`; `change_mw_3.txt` stays) — every record would then fail its `old` match. Re-verify
 against the delivery base at drain time:
 `python scripts/august_disposition_audit.py dry-apply --main <dict>=<dict.txt at origin/main>`.
 

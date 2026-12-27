@@ -1,0 +1,23 @@
+; mw text and tag corrections found while answering open issues, 27-12-2026
+; every reading checked against the printed page (MWScanpdf); see readme_queue.txt
+; L47639 kAtyAyanasUtraBAzya, p. 270,1: Karka is a commentator, not a plant
+165296 old <s>kAtyAyana—sUtra—BAzya</s> ¦ <lex>n.</lex> a commentary on the same by <bot>Karka</bot>.<info lex="n"/>
+165296 new <s>kAtyAyana—sUtra—BAzya</s> ¦ <lex>n.</lex> a commentary on the same by <s1>Karka</s1>.<info lex="n"/>
+; L55183 kfzRA, p. 306,3: split plant name
+189506 old ¦ <ab>N.</ab> of several plants (<bot>Piper longum</bot>, <ls>L.</ls>; the Indigo plant, <ls>L.</ls>; a grape, <ls>L.</ls>; a <s1>Punar-navā</s1> with dark blossoms, <ls>L.</ls>; <bot>Gmelina arborea</bot>, <ls>L.</ls>; <bot>Nigella indica</bot>, <ls>L.</ls>; <bot>Sinapis</bot> ramosa, <ls>L.</ls>; <bot>Vernonia anthelminthica</bot>, <ls>L.</ls>; = <s>kAkolI</s>, <ls>L.</ls>; a sort of <s1>Sārivā</s1>, <ls>L.</ls>), <ls>Suśr.</ls><info lex="inh"/>
+189506 new ¦ <ab>N.</ab> of several plants (<bot>Piper longum</bot>, <ls>L.</ls>; the Indigo plant, <ls>L.</ls>; a grape, <ls>L.</ls>; a <s1>Punar-navā</s1> with dark blossoms, <ls>L.</ls>; <bot>Gmelina arborea</bot>, <ls>L.</ls>; <bot>Nigella indica</bot>, <ls>L.</ls>; <bot>Sinapis ramosa</bot>, <ls>L.</ls>; <bot>Vernonia anthelminthica</bot>, <ls>L.</ls>; = <s>kAkolI</s>, <ls>L.</ls>; a sort of <s1>Sārivā</s1>, <ls>L.</ls>), <ls>Suśr.</ls><info lex="inh"/>
+; L61009 KaqgakoSa, p. 335,3: split plant name
+208000 old ¦ <bot>Scirpus</bot> maximus, <ls>L.</ls><info lex="inh"/>
+208000 new ¦ <bot>Scirpus maximus</bot>, <ls>L.</ls><info lex="inh"/>
+; L61020 Kaqgapattra, p. 335,3: split plant name
+208033 old <s>Kaqga—pattra</s> ¦ <lex>m.</lex> (<ab>cf.</ab> <s>asi-p˚</s>) ‘sword-leaved’, <bot>Scirpus</bot> maximus (= <s>-koSa</s>), <ls>L.</ls><info lex="m"/>
+208033 new <s>Kaqga—pattra</s> ¦ <lex>m.</lex> (<ab>cf.</ab> <s>asi-p˚</s>) ‘sword-leaved’, <bot>Scirpus maximus</bot> (= <s>-koSa</s>), <ls>L.</ls><info lex="m"/>
+; L61058 KaqgimAra, p. 335,3: split plant name
+208171 old <s>Kaqgi—mAra</s> ¦ <lex>m.</lex> <bot>Scirpus</bot> maximus, <ls>L.</ls><info lex="m"/>
+208171 new <s>Kaqgi—mAra</s> ¦ <lex>m.</lex> <bot>Scirpus maximus</bot>, <ls>L.</ls><info lex="m"/>
+; L96608 deSIya, p. 496,3: "as a" was read as a plant name
+324037 old ¦ bordering on, resembling, almost, nearly (<ab>ifc.</ab> and regarded <bot>asa</bot> suffix, <ls>Pāṇ. v, 3, 67</ls>; <ab>cf.</ab> <s>paYca-varzaka-</s>., <s>pawu-</s>, <s>zaqvarza</s>.). <info lex="inh"/>
+324037 new ¦ bordering on, resembling, almost, nearly (<ab>ifc.</ab> and regarded as a suffix, <ls>Pāṇ. v, 3, 67</ls>; <ab>cf.</ab> <s>paYca-varzaka-</s>., <s>pawu-</s>, <s>zaqvarza</s>.). <info lex="inh"/>
+; L127374 pUgIlatA, p. 641,1: palin, printed "palm"
+427479 old <s>pUgI—latA</s> ¦ <lex>f.</lex> the <bot>Areca</bot>-palin, <ls>Kād.</ls><info lex="f"/>
+427479 new <s>pUgI—latA</s> ¦ <lex>f.</lex> the <bot>Areca</bot>-palm, <ls>Kād.</ls><info lex="f"/>
