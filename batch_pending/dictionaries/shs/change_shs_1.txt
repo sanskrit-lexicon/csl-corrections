@@ -1,0 +1,47 @@
+; shs headwords that differ from the printed book, 27-12-2026 (csl-corrections#527)
+; every reading checked against the printed page; see readme_queue.txt
+; jalarupa -> jalarUpa, p. 285-a
+66143 old <L>16026<pc>285-a<k1>jalarupa<k2>jalarupa
+66143 new <L>16026<pc>285-a<k1>jalarUpa<k2>jalarUpa
+66144 old {#jalarupa#}¦ m. ({#-paH#}) The fish of KĀMADEVA. E. {#jala#}, and {#rUpa#} form. {#jalasya rUzam#}
+66144 new {#jalarUpa#}¦ m. ({#-paH#}) The fish of KĀMADEVA. E. {#jala#}, and {#rUpa#} form. {#jalasya rUzam#}
+; diDizupati -> diDizUpati, p. 340-a
+78588 old <L>18947<pc>340-a<k1>diDizupati<k2>diDizupati
+78588 new <L>18947<pc>340-a<k1>diDizUpati<k2>diDizUpati
+78589 old {#diDizupati#}¦ m. ({#-tiH#}) The husband of a woman remarried. E. {#diDizU#} as
+78589 new {#diDizUpati#}¦ m. ({#-tiH#}) The husband of a woman remarried. E. {#diDizU#} as
+; ninittakAla -> nimittakAla, p. 392-a
+90457 old <L>21772<pc>392-a<k1>ninittakAla<k2>ninittakAla
+90457 new <L>21772<pc>392-a<k1>nimittakAla<k2>nimittakAla
+90458 old {#ninittakAla#}¦ m. ({#-laH#}) Any given or specific time. E. {#nimitta#}, and {#kAla#} time.
+90458 new {#nimittakAla#}¦ m. ({#-laH#}) Any given or specific time. E. {#nimitta#}, and {#kAla#} time.
+; nyaNkuBUrUha -> nyaNkuBUruha, p. 409-a
+94312 old <L>22657<pc>409-a<k1>nyaNkuBUrUha<k2>nyaNkuBUrUha
+94312 new <L>22657<pc>409-a<k1>nyaNkuBUruha<k2>nyaNkuBUruha
+94313 old {#nyaNkuBUrUha#}¦ m. ({#-haH#}) A tree, (Cassia fistula.) E. {#nyaNku#} a deer, and {#BUruha#}
+94313 new {#nyaNkuBUruha#}¦ m. ({#-haH#}) A tree, (Cassia fistula.) E. {#nyaNku#} a deer, and {#BUruha#}
+; BadraballI -> BadravallI, p. 525-a
+121117 old <L>29099<pc>525-a<k1>BadraballI<k2>BadraballI
+121117 new <L>29099<pc>525-a<k1>BadravallI<k2>BadravallI
+121118 old {#BadraballI#}¦ f. ({#-llI#}) 1. Arabian jasmine, (Jasminum zambac.) 2. The large
+121118 new {#BadravallI#}¦ f. ({#-llI#}) 1. Arabian jasmine, (Jasminum zambac.) 2. The large
+; BUnaya -> BUmaya, p. 535-a
+123464 old <L>29667<pc>535-a<k1>BUnaya<k2>BUnaya
+123464 new <L>29667<pc>535-a<k1>BUmaya<k2>BUmaya
+123465 old {#BUnaya#}¦ mfn. ({#-yaH-yI-yaM#}) Made of or consisting the earth. f. ({#-yI#}) A name
+123465 new {#BUmaya#}¦ mfn. ({#-yaH-yI-yaM#}) Made of or consisting the earth. f. ({#-yI#}) A name
+; vArttayana -> vArttAyana, p. 646-b
+149762 old <L>36103<pc>646-b<k1>vArttayana<k2>vArttayana
+149762 new <L>36103<pc>646-b<k1>vArttAyana<k2>vArttAyana
+149763 old {#vArttayana#}¦ m. ({#-naH#}) A spy, an emissary, an agent, an ambassador, an
+149763 new {#vArttAyana#}¦ m. ({#-naH#}) A spy, an emissary, an agent, an ambassador, an
+; SilAbalkA -> SilAvalkA, p. 719-b
+166867 old <L>40234<pc>719-b<k1>SilAbalkA<k2>SilAbalkA
+166867 new <L>40234<pc>719-b<k1>SilAvalkA<k2>SilAvalkA
+166868 old {#SilAbalkA#}¦ f. ({#-lkA#}) A medicinal substance said to be of cooling and
+166868 new {#SilAvalkA#}¦ f. ({#-lkA#}) A medicinal substance said to be of cooling and
+; svarRabalkala -> svarRavalkala, p. 823-a
+191360 old <L>46268<pc>823-a<k1>svarRabalkala<k2>svarRabalkala
+191360 new <L>46268<pc>823-a<k1>svarRavalkala<k2>svarRavalkala
+191361 old {#svarRabalkala#}¦ m. ({#-laH#}) A plant, (Bignonia Indica.) E. {#svarRa#} gold, {#valkala#} bark.
+191361 new {#svarRavalkala#}¦ m. ({#-laH#}) A plant, (Bignonia Indica.) E. {#svarRa#} gold, {#valkala#} bark.

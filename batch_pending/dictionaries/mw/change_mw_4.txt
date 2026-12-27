@@ -1,0 +1,7 @@
+; mw headwords that differ from the printed book, 27-12-2026 (csl-corrections#527)
+; every reading checked against the printed page; see readme_queue.txt
+; prativoDavya -> prativoQavya, p. 670,1
+446521 old <L>133060<pc>670,1<k1>prativoDavya<k2>prati-voDavya<e>3
+446521 new <L>133060<pc>670,1<k1>prativoQavya<k2>prati-voQavya<e>3
+446522 old <s>prati-˚voDavya</s> ¦ <lex>mfn.</lex> to be carried home, <ls>R.</ls><info lex="m:f:n"/>
+446522 new <s>prati-˚voQavya</s> ¦ <lex>mfn.</lex> to be carried home, <ls>R.</ls><info lex="m:f:n"/>

@@ -1,0 +1,17 @@
+; mci headwords that differ from the printed book, 27-12-2026 (csl-corrections#527)
+; every reading checked against the printed page; see readme_queue.txt
+; supratika -> supratIka, p. 072-a
+7624 old <L>386<pc>072-a<k1>supratika<k2>supratika
+7624 new <L>386<pc>072-a<k1>supratIka<k2>supratIka
+7625 old {@Supratika,@}¦ with the openings of his
+7625 new {@Supratīka,@}¦ with the openings of his
+; brahmopanisad -> brahmopanizad, p. 192-b
+18379 old <L>749<pc>192-b<k1>brahmopanisad<k2>brahmopanisad
+18379 new <L>749<pc>192-b<k1>brahmopanizad<k2>brahmopanizad
+18380 old {@Brahmopanisad@}¦ f.: Name of a text (?)
+18380 new {@Brahmopaniṣad@}¦ f.: Name of a text (?)
+; arunDatIvAwa -> arunDatIvawa, p. 289-b
+26862 old <L>998<pc>289-b<k1>arunDatIvAwa<k2>arunDatIvAwa
+26862 new <L>998<pc>289-b<k1>arunDatIvawa<k2>arunDatIvawa
+26863 old {@Arundhatīvāṭa@}¦ m.: Name of a {%tīrtha (?)%}
+26863 new {@Arundhatīvaṭa@}¦ m.: Name of a {%tīrtha (?)%}

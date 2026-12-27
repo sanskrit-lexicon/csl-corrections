@@ -1,0 +1,17 @@
+; skd headwords that differ from the printed book, 27-12-2026 (csl-corrections#527)
+; every reading checked against the printed page; see readme_queue.txt
+; pUzaBAzA -> pUzaBAsA, p. 3-224-b
+275453 old <L>22262<pc>3-224-b<k1>pUzaBAzA<k2>pUzaBAzA
+275453 new <L>22262<pc>3-224-b<k1>pUzaBAsA<k2>pUzaBAsA
+275454 old pUzaBAzA¦, strI, (pUzeva sUryya iva BAsate iti .
+275454 new pUzaBAsA¦, strI, (pUzeva sUryya iva BAsate iti .
+; vfzaBAzA -> vfzaBAsA, p. 4-489-a
+463097 old <L>33878<pc>4-489-a<k1>vfzaBAzA<k2>vfzaBAzA
+463097 new <L>33878<pc>4-489-a<k1>vfzaBAsA<k2>vfzaBAsA
+463098 old vfzaBAzA¦, strI, (vfzeRa DarmmeRa BAsate iti . BAsa
+463098 new vfzaBAsA¦, strI, (vfzeRa DarmmeRa BAsate iti . BAsa
+; hitAbalI -> hitAvalI, p. 5-537-b
+576239 old <L>41790<pc>5-537-b<k1>hitAbalI<k2>hitAbalI
+576239 new <L>41790<pc>5-537-b<k1>hitAvalI<k2>hitAvalI
+576240 old hitAbalI¦, strI, (hitAnAM AvalI yatra .)
+576240 new hitAvalI¦, strI, (hitAnAM AvalI yatra .)

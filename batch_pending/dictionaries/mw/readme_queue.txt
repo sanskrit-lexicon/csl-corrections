@@ -42,3 +42,15 @@
 - NOT queued: line 83414 (L23432 Atura, p. 135,1) "AV. xi, 101, 2". The book prints xi,
   PWG gives 6,101,2, so this is a mistake in the printed MW, not in the digitization
   (COLOGNE#446). That line also has a record in change_mw_1.txt.
+
+# mw headword corrections (27-12-2026) - change_mw_4.txt
+
+- 2 records in 1 entry (meta line and headword in the text), from csl-corrections#527.
+- in each entry the printed page has the corrected spelling, so the error is in the
+  digitization, not in the book:
+  L133060  p. 670,1     prativoDavya -> prativoQavya
+- validated 27-12-2026 against csl-orig main 6fc1ae96 (dry-apply: 0 failed).
+  The XML gate was NOT run; it runs at drain time.
+- drain-time rule: re-verify against the delivery base first -
+      python scripts/august_disposition_audit.py dry-apply --main mw=<mw.txt at origin/main>
+  This file is not part of csl-orig PR #2884 or #2885 and is still owed after they merge.

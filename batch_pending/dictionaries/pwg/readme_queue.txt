@@ -9,6 +9,25 @@
   2,079 Varttika-composite lines on the same base blob c82bdaf8. Line 13639 is outside
   that set, so the record is still exact: dry-apply 1 record checked, 0 failed,
   593,597 lines unchanged. The December batch therefore superseded nothing here.
-- if csl-orig PR #2884 has MERGED, delete this file (the change is upstream).
+- if csl-orig PR #2884 has MERGED, delete change_pwg_1.txt (NOT change_pwg_2.txt; the change is upstream).
   If this copy ships in a new batch, strip its '; requeue-of:' header line.
 - disposition packet: docs/AUGUST_PR_DISPOSITION_PACKET_2026-12-27.md
+
+# pwg headword corrections (27-12-2026) - change_pwg_2.txt
+
+- 16 records in 8 entries (meta line and headword in the text), from csl-corrections#527.
+- in each entry the printed page has the corrected spelling, so the error is in the
+  digitization, not in the book:
+  L36472   p. 3-0900    Dabalapakza -> Davalapakza
+  L41732   p. 4-0389    paRavanDa -> paRabanDa
+  L52706   p. 5-0087    biBedayisu -> biBedayizu
+  L54718   p. 5-0263    BAvavanDana -> BAvabanDana
+  L65124   p. 5-1046    arTavanDa -> arTabanDa
+  L65329   p. 5-1056    avakaSa -> avakASa
+  L74994   p. 5-1468    tarAvalI -> tArAvalI
+  L80987   p. 6-0019    yajYamus -> yajYamuz
+- validated 27-12-2026 against csl-orig main 6fc1ae96 (dry-apply: 0 failed).
+  The XML gate was NOT run; it runs at drain time.
+- drain-time rule: re-verify against the delivery base first -
+      python scripts/august_disposition_audit.py dry-apply --main pwg=<pwg.txt at origin/main>
+  This file is not part of csl-orig PR #2884 or #2885 and is still owed after they merge.
