@@ -1,0 +1,1 @@
+- **Queued PWG/GRA display patches updated:** the csl-websanlexicon patch in `batch_pending/repo_housekeeping/display_blank_entries_pwg_gra/` now applies on top of csl-websanlexicon PR #203, and its test also covers GRA. The open decision in the readme is settled: the queued patches are used.

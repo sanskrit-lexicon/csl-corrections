@@ -1,9 +1,9 @@
 # Blank entries in PWG and GRA: three patches for the next batch
 
-_Queued: 27-12-2026 · Prepared by Claude Opus 5.6 (claude-opus-5-6)_
+_Queued: 27-12-2026 · Updated: 27-12-2026, after csl-websanlexicon PR #203 · Prepared by Claude Opus 5.6 (claude-opus-5-6)_
 _Task: https://github.com/sanskrit-lexicon/csl-observatory/issues/407 , part 2_
 
-Status: 🟡 validated. One decision at batch time: see "Overlap" below.
+Status: 🟡 validated, ready to apply. No open decision: see "Relation to PR #203 and #247" below.
 
 Fourteen entries exist in the data, but their page says "could not be displayed
 (malformed record data)". There are two separate causes.
@@ -12,8 +12,8 @@ Fourteen entries exist in the data, but their page says "could not be displayed
 
 | File | Repository | Base commit | Fixes |
 |---|---|---|---|
-| csl-websanlexicon.patch | csl-websanlexicon | d08bc642e9e5416f9fd6f3b10f6779ef76bd7bd0 | PWG kim, tAra, vart; GRA A, aBi, pari, pra, upa |
-| csl-apidev.patch | csl-apidev | 1044f46ad1b809f1eb3312a3d3c9fe03b22b41aa | the same change in its copy of basicadjust.php |
+| csl-websanlexicon.patch | csl-websanlexicon | a56ff4ce2dee42a87f69d9128949b95ab8bbcb1a | GRA A, aBi, pari, pra, upa (PWG kim, tAra, vart: already in main) |
+| csl-apidev.patch | csl-apidev | 1044f46ad1b809f1eb3312a3d3c9fe03b22b41aa | all eight entries in its copy of basicadjust.php |
 | csl-pywork.patch | csl-pywork | e640b5614003a16527d6d3cb7ac6613b134ec469 | GRA Bf, Sri, mahAyia, mahAyya, praBu, vfD |
 
 Each patch contains the code change and a changelog_queue note. The csl-pywork and
@@ -23,7 +23,8 @@ csl-websanlexicon patches also contain a test that fails on the old code.
 
 The step that removes <hom> from the head of an entry searched the whole record.
 In long entries with <hom> in their text it exceeded PHP's backtracking limit,
-and the text was lost. The search now stops at <body>.
+and the text was lost. The search now stops at <body>. PR #203 already does this for PWG;
+the patch does it for every dictionary.
 
 ## Cause 2: parse_print_changes in make_xml.py (csl-pywork)
 
@@ -40,7 +41,9 @@ with a stray brace, an unlinked number and the note "}".
   Red, because it lists every difference. Changed: 17 GRA records, pages of GRA and of
   PWG kim and vart, and the file basicadjust.php itself. The four "missing" and four
   "new" GRA pages are a changed choice of samples, not lost entries.
-  After that run only a comment and the changelog notes in the patches were reworded.
+  After that run the csl-websanlexicon patch was rebuilt on top of PR #203. It still gives
+  the same basicadjust.php, byte for byte (blob 93da26b). Its test now covers GRA as well
+  as PWG: the GRA case fails on csl-websanlexicon main and passes with the patch.
 - Old and new parse_print_changes on all 50,134 lines with {{ in the 45 dictionaries:
   15 lines change, all in GRA.
 - Entries with <hom>, rendered with old and new basicadjust.php (PHP 8.3, limit
@@ -60,15 +63,15 @@ with a stray brace, an unlinked number and the note "}".
 - The csl-pywork tests: 298 pass, 1 fails with and without the patch
   (test_empty_diff_produces_no_commits_and_does_not_push needs bash; run on Windows).
 
-## Overlap: decide before applying
+## Relation to PR #203 and #247
 
-https://github.com/sanskrit-lexicon/csl-websanlexicon/pull/203 and
-https://github.com/sanskrit-lexicon/csl-apidev/pull/247 fix cause 1 for PWG only.
-With them, GRA A, aBi, pari, pra and upa stay blank. They were limited to PWG because
-the pages of GRA A and pra also changed; that change is the repair.
-- Recommended: apply the patches here and close both pull requests.
-- If they are merged first, csl-websanlexicon.patch and csl-apidev.patch no longer
-  apply. Then remove the PWG condition, so that every dictionary uses the new pattern.
+Decided on 27-12-2026: use the patches here.
+- https://github.com/sanskrit-lexicon/csl-websanlexicon/pull/203 fixes PWG only. It was merged
+  on 27-12-2026 at 04:33 UTC, before the decision. The patch here replaces its PWG condition.
+- https://github.com/sanskrit-lexicon/csl-apidev/pull/247 is the same PWG-only change for
+  csl-apidev. It is closed without a merge; csl-apidev.patch covers it.
+- Until csl-apidev.patch is applied, basicadjust.php differs between the two repositories, so
+  the "Twin drift guard" check of csl-apidev fails. That is expected.
 
 ## Apply
 
