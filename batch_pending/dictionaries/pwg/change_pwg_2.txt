@@ -1,0 +1,42 @@
+; pwg headwords that differ from the printed book, 27-12-2026 (csl-corrections#527)
+; every reading checked against the printed page; see readme_queue.txt
+; Dabalapakza -> Davalapakza, p. 3-0900
+182345 old <L>36472<pc>3-0900<k1>Dabalapakza<k2>Dabalapakza
+182345 new <L>36472<pc>3-0900<k1>Davalapakza<k2>Davalapakza
+182346 old {#Dabalapakza#}¦ ({#Da˚#} + {#pakza#}) <lex>m.</lex> {%Gans%} <ls>RĀJAN.</ls>_im_<ls>ŚKDR.</ls> — Nach <ls>ŚKDR.</ls> und <ls>WILS.</ls> auch {%die lichte Hälfte eines Mondmonats, die Zeit des zunehmenden Mondes%}.
+182346 new {#Davalapakza#}¦ ({#Da˚#} + {#pakza#}) <lex>m.</lex> {%Gans%} <ls>RĀJAN.</ls>_im_<ls>ŚKDR.</ls> — Nach <ls>ŚKDR.</ls> und <ls>WILS.</ls> auch {%die lichte Hälfte eines Mondmonats, die Zeit des zunehmenden Mondes%}.
+; paRavanDa -> paRabanDa, p. 4-0389
+208741 old <L>41732<pc>4-0389<k1>paRavanDa<k2>paRavanDa
+208741 new <L>41732<pc>4-0389<k1>paRabanDa<k2>paRabanDa
+208742 old {#paRavanDa#}¦ ({#paRa#} + {#ba˚#}) <lex>m.</lex> {%das Abschliessen eines Vertrags%} <ls>RAGH. 8,21</ls>. <ls n="RAGH.">10,87</ls>. <ab>Schol.</ab> zu <ls>P. 3,4,8</ls>. <ls n="P.">6,2,154</ls>.
+208742 new {#paRabanDa#}¦ ({#paRa#} + {#ba˚#}) <lex>m.</lex> {%das Abschliessen eines Vertrags%} <ls>RAGH. 8,21</ls>. <ls n="RAGH.">10,87</ls>. <ab>Schol.</ab> zu <ls>P. 3,4,8</ls>. <ls n="P.">6,2,154</ls>.
+; biBedayisu -> biBedayizu, p. 5-0087
+261806 old <L>52706<pc>5-0087<k1>biBedayisu<k2>biBedayisu
+261806 new <L>52706<pc>5-0087<k1>biBedayizu<k2>biBedayizu
+261807 old {#biBedayisu#}¦ (vom <ab>desid.</ab> des <ab>caus.</ab> von {#Bid#}) <lex>adj.</lex> {%zu entzweien beabsichtigend%} <ls>MBH. 5,5822</ls>.
+261807 new {#biBedayizu#}¦ (vom <ab>desid.</ab> des <ab>caus.</ab> von {#Bid#}) <lex>adj.</lex> {%zu entzweien beabsichtigend%} <ls>MBH. 5,5822</ls>.
+; BAvavanDana -> BAvabanDana, p. 5-0263
+271460 old <L>54718<pc>5-0263<k1>BAvavanDana<k2>BAvavanDana
+271460 new <L>54718<pc>5-0263<k1>BAvabanDana<k2>BAvabanDana
+271461 old {#BAvavanDana#}¦ ({#BAva#} + {#ba˚#}) <lex>adj.</lex> {%die Herzen verbindend%}: {#preman#} <ls>RAGH. 3,24</ls>.
+271461 new {#BAvabanDana#}¦ ({#BAva#} + {#ba˚#}) <lex>adj.</lex> {%die Herzen verbindend%}: {#preman#} <ls>RAGH. 3,24</ls>.
+; arTavanDa -> arTabanDa, p. 5-1046
+320911 old <L>65124<pc>5-1046<k1>arTavanDa<k2>arTavanDa
+320911 new <L>65124<pc>5-1046<k1>arTabanDa<k2>arTabanDa
+320912 old {#arTavanDa#}¦, {#lalitArTabanDaM pattre niveSitamudAharaRaM priyAyAH#} <ls>VIKR. 32</ls>.
+320912 new {#arTabanDa#}¦, {#lalitArTabanDaM pattre niveSitamudAharaRaM priyAyAH#} <ls>VIKR. 32</ls>.
+; avakaSa -> avakASa, p. 5-1056
+321826 old <L>65329<pc>5-1056<k1>avakaSa<k2>avakaSa
+321826 new <L>65329<pc>5-1056<k1>avakASa<k2>avakASa
+321827 old {#avakaSa#}¦ {%das Herableuchten%}: {#nakzatrARAmavakASena puRqarIkaM jAyate#} <ls>PAÑCAV. BR. 18,9,6</ls>.
+321827 new {#avakASa#}¦ {%das Herableuchten%}: {#nakzatrARAmavakASena puRqarIkaM jAyate#} <ls>PAÑCAV. BR. 18,9,6</ls>.
+; tarAvalI -> tArAvalI, p. 5-1468
+364504 old <L>74994<pc>5-1468<k1>tarAvalI<k2>tarAvalI
+364504 new <L>74994<pc>5-1468<k1>tArAvalI<k2>tArAvalI
+364505 old {#tarAvalI#}¦ 1〉 {%eine Menge von Sternen%} <ls>KATHĀS. 73,340</ls>.
+364505 new {#tArAvalI#}¦ 1〉 {%eine Menge von Sternen%} <ls>KATHĀS. 73,340</ls>.
+; yajYamus -> yajYamuz, p. 6-0019
+390348 old <L>80987<pc>6-0019<k1>yajYamus<k2>yajYamu/s
+390348 new <L>80987<pc>6-0019<k1>yajYamuz<k2>yajYamu/z
+390349 old {#yajYamu/s#}¦ ({#yajYa#} + <hom>2.</hom> {#muz#}) <lex>adj.</lex> {%das Opfer raubend%}; <lex>m.</lex> {%ein dem Opfer nachstellender Dämon%} <ls>TS. 3,5,4,1</ls>. <ls>KĀṬH. 32,6</ls>. <ls>MBH. 3,14165. fg.</ls> <ls>VARĀH. BṚH. S. 19,13</ls>.
+390349 new {#yajYamu/z#}¦ ({#yajYa#} + <hom>2.</hom> {#muz#}) <lex>adj.</lex> {%das Opfer raubend%}; <lex>m.</lex> {%ein dem Opfer nachstellender Dämon%} <ls>TS. 3,5,4,1</ls>. <ls>KĀṬH. 32,6</ls>. <ls>MBH. 3,14165. fg.</ls> <ls>VARĀH. BṚH. S. 19,13</ls>.

@@ -38,11 +38,18 @@ August provenance — per-record evidence in the
 | ap90 | [`change_ap90_2.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/ap90/change_ap90_2.txt) | 2 | copy; both `old` lines at their original line numbers |
 | pwg | [`change_pwg_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/pwg/change_pwg_1.txt) | 1 | copy; line 13639 is outside #2927's 2,079 |
 | vcp | [`change_vcp_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/vcp/change_vcp_1.txt) | 7 | **new, not part of the August payload**: final `u` sign read as a comma in 4 headwords, checked against the scan |
+| shs | [`change_shs_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/shs/change_shs_1.txt) | 18 | **new, not part of the August payload**: 9 headwords where the print has another spelling, checked against the scan |
+| acc | [`change_acc_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/acc/change_acc_1.txt) | 14 | **new, not part of the August payload**: 7 headwords where the print has another spelling, checked against the scan |
+| mci | [`change_mci_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/mci/change_mci_1.txt) | 6 | **new, not part of the August payload**: 3 headwords where the print has another spelling, checked against the scan |
+| pwg | [`change_pwg_2.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/pwg/change_pwg_2.txt) | 16 | **new, not part of the August payload**: 8 headwords where the print has another spelling, checked against the scan |
+| mw | [`change_mw_4.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/mw/change_mw_4.txt) | 2 | **new, not part of the August payload**: 1 headword where the print has another spelling, checked against the scan |
+| skd | [`change_skd_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/skd/change_skd_1.txt) | 6 | **new, not part of the August payload**: 3 headwords where the print has another spelling, checked against the scan |
+| gst | [`change_gst_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/gst/change_gst_1.txt) | 2 | **new, not part of the August payload**: 1 headword where the print has another spelling, checked against the scan |
 
 Each change file opens with a `; requeue-of:` header naming its dated source. The loci
 census (`scripts/build_correction_loci.py`) skips marked copies, so these records stay
 counted once under `batch_20260804`. **If csl-orig #2884 or #2885 merges first, drop the
-matching queue directory** (for mw only `change_mw_1.txt` and `change_mw_2.txt`; `change_mw_3.txt` stays) — every record would then fail its `old` match. Re-verify
+matching queue directory** (for mw only `change_mw_1.txt` and `change_mw_2.txt`, for pwg only `change_pwg_1.txt`; the later files stay) — every record would then fail its `old` match. Re-verify
 against the delivery base at drain time:
 `python scripts/august_disposition_audit.py dry-apply --main <dict>=<dict.txt at origin/main>`.
 

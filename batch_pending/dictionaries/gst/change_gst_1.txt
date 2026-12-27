@@ -1,0 +1,7 @@
+; gst headwords that differ from the printed book, 27-12-2026 (csl-corrections#527)
+; every reading checked against the printed page; see readme_queue.txt
+; aprakaraRika -> aprAkaraRika, p. 218-b
+41820 old <L>5597<pc>218-b<k1>aprakaraRika<k2>aprakaraRika
+41820 new <L>5597<pc>218-b<k1>aprAkaraRika<k2>aprAkaraRika
+41821 old {#aprakaraRika#}¦ Tatpur. m. f. n. ({#-kaH-kI-kam#}) Not being, or
+41821 new {#aprAkaraRika#}¦ Tatpur. m. f. n. ({#-kaH-kI-kam#}) Not being, or

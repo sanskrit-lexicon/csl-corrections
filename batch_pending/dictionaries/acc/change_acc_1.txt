@@ -1,0 +1,37 @@
+; acc headwords that differ from the printed book, 27-12-2026 (csl-corrections#527)
+; every reading checked against the printed page; see readme_queue.txt
+; QuRqi -> QuRQi, p. 1-214,2
+38222 old <L>8455<pc>1-214,2<k1>QuRqi<k2>QuRqi
+38222 new <L>8455<pc>1-214,2<k1>QuRQi<k2>QuRQi
+38223 old {#QuRqi#}¦ Mahārāja, patron of Viśvanātha (Dhuṇḍhipratāpa). 
+38223 new {#QuRQi#}¦ Mahārāja, patron of Viśvanātha (Dhuṇḍhipratāpa). 
+; rupagosvAmin -> rUpagosvAmin, p. 1-533,1
+94378 old <L>20624<pc>1-533,1<k1>rupagosvAmin<k2>rupa gosvAmin
+94378 new <L>20624<pc>1-533,1<k1>rUpagosvAmin<k2>rUpa gosvAmin
+94379 old {#rupa gosvAmin#}¦ brother of Sanātana and Vallabha, son
+94379 new {#rUpa gosvAmin#}¦ brother of Sanātana and Vallabha, son
+; rAsayAtraviveka -> rAsayAtrAviveka, p. 2-123,2
+164189 old <L>36476<pc>2-123,2<k1>rAsayAtraviveka<k2>rAsayAtraviveka
+164189 new <L>36476<pc>2-123,2<k1>rAsayAtrAviveka<k2>rAsayAtrAviveka
+164190 old {#rAsayAtraviveka#}¦ by Śūlapāṇi. L. 4059.
+164190 new {#rAsayAtrAviveka#}¦ by Śūlapāṇi. L. 4059.
+; SAkawayanavyAkaraRa -> SAkawAyanavyAkaraRa, p. 2-151,2
+169313 old <L>37662<pc>2-151,2<k1>SAkawayanavyAkaraRa<k2>SAkawayanavyAkaraRa
+169313 new <L>37662<pc>2-151,2<k1>SAkawAyanavyAkaraRa<k2>SAkawAyanavyAkaraRa
+169314 old {#SAkawayanavyAkaraRa#}¦ the grammar of the pseudo Śāka-
+169314 new {#SAkawAyanavyAkaraRa#}¦ the grammar of the pseudo Śāka-
+; SakawAyanasmfti -> SAkawAyanasmfti, p. 2-151,2
+169323 old <L>37663<pc>2-151,2<k1>SakawAyanasmfti<k2>SakawAyanasmfti
+169323 new <L>37663<pc>2-151,2<k1>SAkawAyanasmfti<k2>SAkawAyanasmfti
+169324 old {#SakawAyanasmfti#}¦ Quoted by Devaṇṇa in Smṛticandrikā.
+169324 new {#SAkawAyanasmfti#}¦ Quoted by Devaṇṇa in Smṛticandrikā.
+; vivekacUqAmaRI -> vivekacUqAmaRi, p. 2-225,2
+183483 old <L>41139<pc>2-225,2<k1>vivekacUqAmaRI<k2>vivekacUqAmaRI
+183483 new <L>41139<pc>2-225,2<k1>vivekacUqAmaRi<k2>vivekacUqAmaRi
+183484 old {#vivekacUqAmaRI#}¦ by Śaṅkarācārya. Ulwar 560.
+183484 new {#vivekacUqAmaRi#}¦ by Śaṅkarācārya. Ulwar 560.
+; viSvarUpanivanDa -> viSvarUpanibanDa, p. 2-226,1
+183567 old <L>41161<pc>2-226,1<k1>viSvarUpanivanDa<k2>viSvarUpanivanDa
+183567 new <L>41161<pc>2-226,1<k1>viSvarUpanibanDa<k2>viSvarUpanibanDa
+183568 old {#viSvarUpanivanDa#}¦ from the Bhaviṣyottarapurāṇa. Ulwar
+183568 new {#viSvarUpanibanDa#}¦ from the Bhaviṣyottarapurāṇa. Ulwar
