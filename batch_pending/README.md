@@ -46,9 +46,10 @@ against the delivery base at drain time:
 
 **Code patches for 14 blank entries in PWG and GRA (queued 27-12-2026)** —
 [`repo_housekeeping/display_blank_entries_pwg_gra/`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/repo_housekeeping/display_blank_entries_pwg_gra/readme.txt):
-one patch each for csl-pywork, csl-websanlexicon and csl-apidev. Read its section "Overlap"
-first: csl-websanlexicon [PR #203](https://github.com/sanskrit-lexicon/csl-websanlexicon/pull/203)
-and csl-apidev [PR #247](https://github.com/sanskrit-lexicon/csl-apidev/pull/247) fix only the PWG part.
+one patch each for csl-pywork, csl-websanlexicon and csl-apidev. Ready to
+apply. csl-websanlexicon [PR #203](https://github.com/sanskrit-lexicon/csl-websanlexicon/pull/203) (merged)
+fixed only the PWG part; the patches extend it to every dictionary and replace csl-apidev
+[PR #247](https://github.com/sanskrit-lexicon/csl-apidev/pull/247) (closed).
 
 **One older repo_housekeeping item remains queued (04-09-2026)** —
 [`repo_housekeeping/etymology_stats_redteam_rows34/`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/repo_housekeeping/etymology_stats_redteam_rows34/readme.txt)

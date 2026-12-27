@@ -13,14 +13,14 @@ index b419528..dbae2b5 100644
        - name: CI invariants (workflow SHA-pin enforcement)
 diff --git a/changelog_queue/2026-12-27-080000-pwg-hom-head-limit.md b/changelog_queue/2026-12-27-080000-pwg-hom-head-limit.md
 new file mode 100644
-index 0000000..3d56fed
+index 0000000..7a752d1
 --- /dev/null
 +++ b/changelog_queue/2026-12-27-080000-pwg-hom-head-limit.md
 @@ -0,0 +1 @@
-+- **Eight blank entries show again (PWG `kim`, `tAra`, `vart`; GRA `A`, `aBi`, `pari`, `pra`, `upa`):** in `basicadjust.php`, the step that removes `<hom>` from the head searched the whole record. In long entries with `<hom>` in the text it exceeded PHP's backtracking limit, and the text was lost. The search now stops at `<body>`. New `tests/hom_head_limit_smoke.php`.
++- **Five blank GRA entries show again (`A`, `aBi`, `pari`, `pra`, `upa`):** in `basicadjust.php`, the step that removes `<hom>` from the head searched the whole record. In long entries with `<hom>` in the text it exceeded PHP's backtracking limit, and the text was lost. PR #203 stopped the search at `<body>` for PWG (`kim`, `tAra`, `vart`); now it stops there in every dictionary. New `tests/hom_head_limit_smoke.php`.
 diff --git a/tests/hom_head_limit_smoke.php b/tests/hom_head_limit_smoke.php
 new file mode 100644
-index 0000000..604e649
+index 0000000..378e013
 --- /dev/null
 +++ b/tests/hom_head_limit_smoke.php
 @@ -0,0 +1,35 @@
@@ -35,8 +35,6 @@ index 0000000..604e649
 +ini_set('pcre.jit', '0'); // as parm.php does on the site; the limit needs it
 +
 +$ba = (new ReflectionClass('BasicAdjust'))->newInstanceWithoutConstructor();
-+$ba->dict = 'pwg';
-+$ba->getParms = (object) array('dict' => 'pwg');
 +$ba->pagecol = '';
 +
 +$long = str_repeat('Wort <hom>1.</hom> ' . str_repeat('und so weiter ', 700), 12);
@@ -47,17 +45,19 @@ index 0000000..604e649
 +  'short body keeps its hom' => array('<key1>a</key1><key2>a</key2><hom>2</hom>', 'x <hom>1.</hom> y', '<key2>a</key2>'),
 +);
 +$fail = 0;
-+foreach ($cases as $name => $case) {
++foreach (array('pwg', 'gra') as $dict) foreach ($cases as $name => $case) {
++  $ba->dict = $dict;
++  $ba->getParms = (object) array('dict' => $dict);
 +  list($head, $body, $want) = $case;
 +  $got = $ba->line_adjust("<H1><h>$head</h><body>$body</body><tail><L>1</L><pc>1</pc></tail></H1>");
 +  $at = strpos((string) $got, '<body>');
 +  $gothead = substr((string) $got, 0, (int) $at);
 +  if ($at === false || strpos($gothead, $want) === false || strpos($gothead, '<hom>') !== false
 +      || substr_count($got, '<hom>') !== substr_count($body, '<hom>')) {
-+    echo "FAIL $name\n  head '$gothead', length " . strlen((string) $got) . "\n"; $fail = 1;
++    echo "FAIL $dict: $name\n  head '$gothead', length " . strlen((string) $got) . "\n"; $fail = 1;
 +  }
 +}
-+echo $fail ? "hom head limit smoke FAIL\n" : 'hom head limit smoke OK (' . count($cases) . " cases)\n";
++echo $fail ? "hom head limit smoke FAIL\n" : 'hom head limit smoke OK (' . 2 * count($cases) . " cases)\n";
 +exit($fail);
 diff --git a/tests/local_gate.sh b/tests/local_gate.sh
 index f431a31..ec9b418 100644
@@ -74,14 +74,21 @@ index f431a31..ec9b418 100644
  "$PYBIN" tests/test_ci_invariants.py || fail=1
  
 diff --git a/v02/makotemplates/web/webtc/basicadjust.php b/v02/makotemplates/web/webtc/basicadjust.php
-index 434aa26..93da26b 100644
+index d199322..93da26b 100644
 --- a/v02/makotemplates/web/webtc/basicadjust.php
 +++ b/v02/makotemplates/web/webtc/basicadjust.php
-@@ -252,13 +252,13 @@ class BasicAdjust {
+@@ -252,20 +252,13 @@ class BasicAdjust {
  			"mw", "mw72", "pe", "pui", "pwg","pw","pwkvn",
  			"stc", "vei", "lan","ap","lrv");
    if (in_array($this->getParms->dict, $dicts_with_h)) {
--   $line = preg_replace("|<key2>(.*?)<hom>.*?</hom>(.*?<body>)|","<key2>$1$2",$line);
+-   if ($this->getParms->dict == "pwg") {
+-    // H9388: pwg hom-less headers (kim, vart) sent the lazy .*? through the
+-    // whole body, hit the PCRE backtrack limit, and preg_replace returned
+-    // null; tempered dots ((?:(?!<body>).)*) keep the match inside the head.
+-    $line = preg_replace("|<key2>((?:(?!<body>).)*?)<hom>(?:(?!<body>).)*?</hom>((?:(?!<body>).)*?<body>)|","<key2>$1$2",$line);
+-   } else {
+-    $line = preg_replace("|<key2>(.*?)<hom>.*?</hom>(.*?<body>)|","<key2>$1$2",$line);
+-   }
 +   $line = preg_replace("~<key2>((?:(?!<body>).)*?)<hom>(?:(?!<body>).)*?</hom>((?:(?!<body>).)*<body>)~","<key2>$1$2",$line);
    }
    //
