@@ -1,0 +1,28 @@
+name: Liquid literal guard
+
+# A literal tag opener in a Jekyll-processed file is a fatal Liquid error in
+# pages-build-deployment (main went red after #525). Fail here, on the PR,
+# before the Pages build does.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  liquid-literals:
+    name: Liquid literals — no unescaped tag opener
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        if: runner.os == 'Linux'
+        with:
+          python-version: "3.12"
+      - run: python scripts/check_liquid_literals.py --selftest
+      - run: python scripts/check_liquid_literals.py
