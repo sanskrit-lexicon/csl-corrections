@@ -97,3 +97,24 @@
 - validated 27-12-2026 against csl-orig main 6fc1ae96 (dry-apply: 0 failed).
   The XML gate was NOT run; it runs at drain time.
 - not part of csl-orig PR #2885 and still owed after it merges.
+
+# mw text correction (28-12-2026) - change_mw_8.txt
+
+- 1 record, from csl-orig#923: L12831 abhisampad (p. 73,2) carries a dangling `<ab>id.</ab>`
+  referring to the previous entry abhisampatti. Expanded per the markup funderburkjim
+  proposed in the issue thread - `<ab>id.</ab> (same as <s>aBisampatti</s>)` - which the
+  gasyoun agent research findings in the same issue endorsed as the fix.
+- 🟡 caveat worth a human glance at batch time: the added phrase is an issue-thread markup
+  proposal, not a scan-verified print change (the print shows bare "id.").
+- validated 28-12-2026 against csl-orig main 6fc1ae96 (v02/mw/mw.txt blob e72bbf56,
+  877,235 lines): updateByLine 1 change transaction; +29 B = intended delta; no BOM;
+  LF-only; exactly 1 line differs; XML gate on the isolated tempparent/mw build:
+  "All records parsed by ET" + xmllint --noout clean; staged orig/ confirmed to carry the
+  corrected line. Full-lane ledger: batch_pending/LEDGER_H9304_28-12-2026.md.
+- dry-apply receipt: python3 scripts/august_disposition_audit.py dry-apply
+  --main mw=<mw.txt at origin/main> -> "mw: 21,832 records checked, 0 failed;
+  lines 877235 -> 877235; <LEND> 286525 -> 286525".
+- drain-time rule: re-verify against the delivery base first (same command). The record is
+  an in-place edit (no line-count shift), so csl-orig PR #2885 merging does not move line
+  46377, and the locus is absent from all other pending mw change files.
+- GLM 5.3 Flash (zai-coding-plan/glm-5.3-flash) H9304 lane
