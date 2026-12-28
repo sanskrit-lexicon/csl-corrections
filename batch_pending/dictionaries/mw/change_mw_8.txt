@@ -1,0 +1,4 @@
+; H9304 csl-orig issue 923 (mw L12831 abhisampad): resolve dangling "id."
+; markup per funderburkjim proposal in issue comment + gasyoun agent research 2026-12-28
+46377 old <hom>2.</hom> <s>aBi-sampa/d</s> ¦ <lex>f.</lex> <ab>id.</ab>, <ls>ŚBr.</ls><info lex="f"/>
+46377 new <hom>2.</hom> <s>aBi-sampa/d</s> ¦ <lex>f.</lex> <ab>id.</ab> (same as <s>aBisampatti</s>), <ls>ŚBr.</ls><info lex="f"/>
