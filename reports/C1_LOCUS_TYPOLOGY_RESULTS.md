@@ -6,18 +6,18 @@ Source: `data/derived/correction_loci.tsv` (recomputable via `python scripts/eva
 
 | Process | Records |
 | :--- | ---: |
-| `human` | 33,840 |
+| `human` | 33,841 |
 | `bulk` | 30,053 |
 
 ## Human-Process Tag-Context Contingency (dicts with >= 50 human records)
 
 - Dictionaries tested: 10
 - Tag contexts: `text`, `div`, `k2`, `ls`, `k1`, `pc`
-- Pearson $\chi^2$ = **43,694.66** (df = 45), Cramér's $V$ = **0.5137**
+- Pearson $\chi^2$ = **43,696.00** (df = 45), Cramér's $V$ = **0.5137**
 
 | Dict | Total | text | div | k2 | ls | k1 | pc |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `mw` | 23,024 | 22618 | 0 | 26 | 16 | 30 | 3 |
+| `mw` | 23,025 | 22619 | 0 | 26 | 16 | 30 | 3 |
 | `shs` | 3,478 | 3359 | 0 | 0 | 0 | 119 | 0 |
 | `ap` | 2,344 | 2249 | 0 | 1 | 6 | 88 | 0 |
 | `lrv` | 2,242 | 1841 | 0 | 5 | 36 | 21 | 160 |
