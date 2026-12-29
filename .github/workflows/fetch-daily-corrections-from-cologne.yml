@@ -14,6 +14,10 @@ concurrency:
   group: daily-corrections-fetch
   cancel-in-progress: false
 
+permissions:
+  contents: write
+  issues: write
+
 jobs:
   fetch-and-commit:
     runs-on: [self-hosted, csl-fetch]
