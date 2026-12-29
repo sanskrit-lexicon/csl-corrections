@@ -213,16 +213,16 @@ def parse_file(path):
     return rows, headers_seen, headers_with_pc
 
 
-EXPECTED = {  # census snapshot 2026-12-28 (nightly gate bump: 25 queue change files landed in batch_pending/ on 27-12, PRs #532-#537; re-derived locally on ee1638c8) — update when new batches land
-    'files': 72,
-    'rows': 63893,
+EXPECTED = {  # census snapshot 2026-12-29 (nightly gate bump: 1 queue change file landed in batch_pending/ with the 28-12 daily CRON, commit 4586c97; re-derived locally on 4586c97, exact CI match) — update when new batches land
+    'files': 73,
+    'rows': 63894,
     'headers': 39606,
-    'new': 63835,
+    'new': 63836,
     'del': 4,
     'ins': 54,
     'bor_bulk': 21990,
     'lrv_markhom_bulk': 8063,
-    'rows_without_pc': 24362,  # 24119 (17-12 snapshot) + 243 rows added by the 27-12 queue landings
+    'rows_without_pc': 24363,  # 24362 (28-12 snapshot) + 1 row added by the 28-12 daily CRON landing
     'requeue_skipped': 7,  # H9009: August 2026 re-queue copies (mw x2, mw72 x3, ap90, pwg)
 }
 
