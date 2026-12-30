@@ -1,6 +1,6 @@
 # batch_pending — Cologne correction queue
 
-_Created: 12-07-2026 · Last updated: 27-12-2026_
+_Created: 12-07-2026 · Last updated: 30-12-2026_
 
 Staging area for validated csl-orig corrections awaiting the next monthly
 `/cologne-batch-pr`. Drained into `batch_YYYYMMDD/` when shipped. Empty = queue clear.
@@ -57,6 +57,7 @@ August provenance — per-record evidence in the
 | ae | [`change_ae_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/ae/change_ae_1.txt) | 1 | **new, not part of the August payload**: a misread letter reported by readers, checked against the scan |
 | nmmb | [`change_nmmb_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/nmmb/change_nmmb_1.txt) | 2 | **new, not part of the August payload**: two stray spaces between synonyms |
 | pw | [`change_pw_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/pw/change_pw_1.txt) | 1 | **new, not part of the August payload**: a page mark inside Sanskrit text, which was transliterated with it |
+| pw | [`change_pw_2.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/pw/change_pw_2.txt) | 1 | **new 30-12-2026 (H9313 / PWG #199)**: `ṚV. PRĀT. Einl. 6` -> `ṚV. PRĀT. 1,6` (PW `SvAsa`, line 484438); clean XML pass |
 | pwkvn | [`change_pwkvn_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/pwkvn/change_pwkvn_1.txt) | 2 | **new, not part of the August payload**: page marks inside Sanskrit text, which were transliterated with it |
 | ieg | [`change_ieg_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/ieg/change_ieg_1.txt) | 81 | **new, not part of the August payload**: keys that disagree with their printed headword; 25 of them were ??? |
 | ap | [`change_ap_1.txt`](https://github.com/sanskrit-lexicon/csl-corrections/blob/main/batch_pending/dictionaries/ap/change_ap_1.txt) | 45 | **new, not part of the August payload**: keys of alternate headwords that kept only the printed ending (AP#15) |
