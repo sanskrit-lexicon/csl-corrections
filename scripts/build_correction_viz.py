@@ -16,7 +16,9 @@ Usage: python scripts/build_correction_viz.py
 """
 
 import csv
+import os
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -32,6 +34,12 @@ REPO = Path(__file__).resolve().parent.parent
 LOCI = REPO / 'data' / 'derived' / 'correction_loci.tsv'
 ENTRIES = REPO / 'data' / 'derived' / 'dict_entry_counts.tsv'
 IMG = REPO / 'docs' / 'img'
+OUTPUTS = (
+    'correction_velocity_timeline.svg',
+    'correction_density_per_dict.svg',
+    'correction_batch_treemap.svg',
+    'correction_tag_context.svg',
+)
 
 # Reference palette (dataviz skill): categorical slots 1–2, chrome inks.
 HUMAN, BULK = '#2a78d6', '#1baf7a'
@@ -66,7 +74,7 @@ def style_axes(ax):
     ax.set_axisbelow(True)
 
 
-def viz_timeline(rows):
+def viz_timeline(rows, output_dir=IMG):
     months = sorted({r['batch_date'][:7] for r in rows})
     per = {m: Counter() for m in months}
     for r in rows:
@@ -91,11 +99,11 @@ def viz_timeline(rows):
     ax.set_ylim(0, max(h[i] + b[i] for i in x) * 1.18)
     style_axes(ax)
     fig.tight_layout()
-    fig.savefig(IMG / 'correction_velocity_timeline.svg')
+    fig.savefig(output_dir / 'correction_velocity_timeline.svg')
     plt.close(fig)
 
 
-def viz_density(rows, entries):
+def viz_density(rows, entries, output_dir=IMG):
     per = {}
     for r in rows:
         per.setdefault(r['dict'], Counter())[r['process']] += 1
@@ -127,7 +135,7 @@ def viz_density(rows, entries):
         ax.spines[side].set_visible(False)
     ax.set_axisbelow(True)
     fig.tight_layout()
-    fig.savefig(IMG / 'correction_density_per_dict.svg')
+    fig.savefig(output_dir / 'correction_density_per_dict.svg')
     plt.close(fig)
 
 
@@ -146,7 +154,7 @@ def slice_dice(items, x, y, w, h, vertical):
     return out
 
 
-def viz_treemap(rows):
+def viz_treemap(rows, output_dir=IMG):
     per_batch = {}
     for r in rows:
         per_batch.setdefault(r['batch'], Counter())[
@@ -188,11 +196,11 @@ def viz_treemap(rows):
     ax.legend(handles, ['human', 'bulk (machine batch)'], frameon=False,
               fontsize=8, loc='upper left', bbox_to_anchor=(0, -0.10))
     fig.tight_layout()
-    fig.savefig(IMG / 'correction_batch_treemap.svg', bbox_inches='tight')
+    fig.savefig(output_dir / 'correction_batch_treemap.svg', bbox_inches='tight')
     plt.close(fig)
 
 
-def viz_tag_context(rows):
+def viz_tag_context(rows, output_dir=IMG):
     """C1 tag-context distribution split by human vs bulk."""
     h_counts = Counter(r['tag_context'] or 'plain' for r in rows if r['process'] == 'human')
     b_counts = Counter(r['tag_context'] or 'plain' for r in rows if r['process'] != 'human')
@@ -216,18 +224,33 @@ def viz_tag_context(rows):
     ax.spines['right'].set_visible(False)
     ax.legend(frameon=False, fontsize=8, loc='lower right')
     fig.tight_layout()
-    fig.savefig(IMG / 'correction_tag_context.svg', bbox_inches='tight')
+    fig.savefig(output_dir / 'correction_tag_context.svg', bbox_inches='tight')
     plt.close(fig)
+
+
+def publish_outputs(staging_dir, output_dir=IMG):
+    staged = [Path(staging_dir) / name for name in OUTPUTS]
+    missing = [path for path in staged if not path.is_file()]
+    if missing:
+        names = ', '.join(path.name for path in missing)
+        raise FileNotFoundError(f'missing staged visualisations: {names}')
+
+    for source in staged:
+        os.replace(source, Path(output_dir) / source.name)
 
 
 def main():
     IMG.mkdir(parents=True, exist_ok=True)
     rows = load_rows()
     entries = load_entries()
-    viz_timeline(rows)
-    viz_density(rows, entries)
-    viz_treemap(rows)
-    viz_tag_context(rows)
+    with tempfile.TemporaryDirectory(
+            prefix='.build-correction-viz-', dir=IMG) as staging:
+        staging_dir = Path(staging)
+        viz_timeline(rows, staging_dir)
+        viz_density(rows, entries, staging_dir)
+        viz_treemap(rows, staging_dir)
+        viz_tag_context(rows, staging_dir)
+        publish_outputs(staging_dir)
     print(f'wrote 4 SVGs to {IMG.relative_to(REPO)} from {len(rows):,} rows')
 
 
